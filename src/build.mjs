@@ -1,4 +1,6 @@
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
+import { basename } from 'node:path';
 import { build } from 'esbuild';
 import { catalog } from './module-pages.mjs';
 import { pages } from './templates.mjs';
@@ -24,7 +26,7 @@ fs.writeFileSync(
   assets + '/site.css',
   ['site', 'modules'].map((name) => fs.readFileSync('src/' + name + '.css', 'utf8')).join('\n'),
 );
-await build({
+const { outputFiles } = await build({
   entryPoints: ['src/viewer.js', 'src/carousel.js', 'src/film.js'],
   outdir: assets,
   format: 'esm',
@@ -33,7 +35,37 @@ await build({
   bundle: true,
   minify: true,
   target: 'es2020',
+  write: false,
 });
+
+// Pages and the browser can cache each URL separately. Fingerprint imports
+// before their parents so a changed shared chunk also refreshes both viewers
+// and the film's lazy 3D fallback. Keep the public filenames stable for links.
+const bundles = new Map(outputFiles.map((file) => [basename(file.path), file]));
+const published = new Map();
+function assetURL(name) {
+  if (published.has(name)) return published.get(name);
+  const path = assets + '/' + name;
+  const bundle = bundles.get(name);
+  if (bundle) {
+    const code = bundle.text.replace(
+      /(["'])\.\/([\w.-]+\.(?:js|ply))\1/g,
+      (_, quote, child) => quote + './' + assetURL(child) + quote,
+    );
+    fs.writeFileSync(path, code);
+  }
+  const version = createHash('sha256').update(fs.readFileSync(path)).digest('hex').slice(0, 12);
+  const url = name + '?v=' + version;
+  published.set(name, url);
+  return url;
+}
+for (const file of bundles.keys()) assetURL(file);
+function versionAssets(html) {
+  return html.replace(
+    /"\.\.\/assets\/([\w.-]+\.(?:css|js|mp4|ply|webp))"/g,
+    (_, name) => '"../assets/' + assetURL(name) + '"',
+  );
+}
 const years = fs
   .readdirSync('terms')
   .filter((y) => /^\d{4}$/.test(y))
@@ -52,7 +84,7 @@ for (const year of years) {
   for (const [name, body] of Object.entries(
     pages(term, years, events, data('readings'), getSections(term, modules), modules),
   ))
-    fs.writeFileSync(path + name + '.html', body.replace(/[ \t]+$/gm, ''));
+    fs.writeFileSync(path + name + '.html', versionAssets(body).replace(/[ \t]+$/gm, ''));
   fs.writeFileSync(
     path + 'schedule.ics',
     buildCalendar(

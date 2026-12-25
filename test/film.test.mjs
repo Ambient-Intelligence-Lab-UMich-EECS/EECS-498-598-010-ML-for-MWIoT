@@ -4,6 +4,7 @@ import { pages } from '../src/templates.mjs';
 import { catalog } from '../src/module-pages.mjs';
 import { getSections } from '../terms/2027/content.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 const read = (file) => readFileSync(file, 'utf8');
 const term = JSON.parse(read('terms/2027/term.json'));
@@ -34,7 +35,8 @@ test('The separate opening includes seven navigable questions, a muted film and 
 test('The checked-in film supports streaming, with a video and music track over seven eight-second chapters', () => {
   if (!term.opening) return assert.match(preview, /data-film=""/);
   const basename = 'assets/' + term.opening;
-  assert.ok(preview.includes('data-film="../' + basename + '.mp4"'));
+  const video = new URL(preview.match(/data-film="([^"]+)"/)[1], 'https://example.org/course/2027/');
+  assert.equal(video.pathname, '/course/' + basename + '.mp4');
   const poster = readFileSync('docs/' + basename + '.webp');
   assert.equal(poster.toString('ascii', 8, 12), 'WEBP');
   const clip = readFileSync('docs/' + basename + '.mp4');
@@ -52,6 +54,32 @@ test('The checked-in film supports streaming, with a video and music track over 
   const duration =
     meta[header] === 1 ? Number(meta.readBigUInt64BE(offset + 4)) : meta.readUInt32BE(offset + 4);
   assert.ok(Math.abs(duration / units - modules.length * 8) < 1 / 24);
+});
+
+test('Published HTML, module imports and film assets use the revision of the file they load', () => {
+  const checked = new Set();
+  function verify(name, query) {
+    const bytes = readFileSync('docs/assets/' + name);
+    const digest = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
+    assert.equal(query, '?v=' + digest, name + ' must load its current version');
+    if (checked.has(name)) return;
+    checked.add(name);
+    if (name.endsWith('.js')) {
+      for (const [, child, suffix] of bytes.toString().matchAll(
+        /["']\.\/([\w.-]+\.(?:js|ply))([^"']*)["']/g,
+      ))
+        verify(child, suffix);
+    }
+  }
+  for (const file of readdirSync('docs/2027').filter((name) => name.endsWith('.html'))) {
+    for (const [, name, query] of read('docs/2027/' + file).matchAll(
+      /"\.\.\/assets\/([\w.-]+\.(?:js|css|mp4|ply|webp))([^"]*)"/g,
+    ))
+      verify(name, query);
+  }
+  for (const asset of ['viewer.js', 'shared-chunk.js', 'carousel.js', 'apartment.ply', 'optical.webp'])
+    assert.ok(checked.has(asset), 'Missing ' + asset);
+  if (term.opening) assert.ok(checked.has(term.opening + '.mp4'));
 });
 
 test('Interactive props have local geometry, correct GLB sizes and visible credits', () => {

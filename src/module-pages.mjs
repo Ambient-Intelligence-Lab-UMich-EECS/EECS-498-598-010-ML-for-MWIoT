@@ -69,7 +69,7 @@ export function exhibit(modules, active, term) {
           (
             m,
             idx,
-          ) => `<div class="caption" data-module="${m.id}" data-model="${m.model}" data-label="${m.name}" ${home ? 'role="group" aria-roledescription="slide" aria-label="' + m.order + ' of ' + modules.length + ' · ' + m.name + '"' : ''} ${idx ? 'hidden' : ''}>
+          ) => `<div class="caption" data-module="${m.id}" data-poster="../assets/${m.id}.webp" data-model="${m.model}" data-label="${m.name}" ${home ? 'role="group" aria-roledescription="slide" aria-label="' + m.order + ' of ' + modules.length + ' · ' + m.name + '"' : ''} ${idx ? 'hidden' : ''}>
         ${home ? `<span class="mobile-name">${m.name}</span><a href="${route(m)}">${m.question} ${i('upRight')}</a>` : `<span class="drag">${i('rotate')} Drag to rotate</span><span class="scene-name">${m.label} in action</span>`}
         <p class="devices"><span><small>IN</small>${m.receiver}</span><span><small>OUT</small>${m.source}</span></p>
         <p class="action">${m.action}</p>

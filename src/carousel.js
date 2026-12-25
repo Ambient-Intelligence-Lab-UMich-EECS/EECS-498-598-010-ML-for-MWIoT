@@ -78,7 +78,7 @@ function play(active) {
   request();
 }
 function updatePoster() {
-  poster.src = '../assets/' + ids[shown] + '.webp';
+  poster.src = slides[shown].dataset.poster;
   poster.alt = slides[shown].dataset.model;
 }
 function fallback(error) {
