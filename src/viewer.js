@@ -7,6 +7,8 @@ const home = view === 'schedule';
 const pause = sceneBox.querySelector('.pause');
 const assembly = sceneBox.querySelector('.assembly');
 const canvas = sceneBox.querySelector('canvas');
+const needle = sceneBox.querySelector('.needle');
+const readout = sceneBox.querySelector('.yaw');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const control = (el, text) => {
   el.setAttribute('aria-label', text);
@@ -39,6 +41,16 @@ function start() {
     frame = null,
     last = 0,
     time = 0;
+  let lastDegrees;
+  function showYaw() {
+    const rotation = yaw * 180 / Math.PI;
+    needle.setAttribute('transform', `rotate(${rotation.toFixed(2)})`);
+    const degrees = Math.round(rotation);
+    if (lastDegrees === degrees) return;
+    lastDegrees = degrees;
+    const angle = ((degrees % 360 + 540) % 360) - 180;
+    readout.textContent = `YAW  ${angle < 0 ? '−' : '+'}${String(Math.abs(angle)).padStart(3, '0')}°`;
+  }
   function request() {
     if (visible && !document.hidden && frame === null) frame = requestAnimationFrame(draw);
   }
@@ -59,6 +71,7 @@ function start() {
     tilt += (angle - tilt) * k;
     gap += (target - gap) * (reduced.matches ? 1 : 0.1);
     pose(time, yaw, tilt, gap);
+    if (needle) showYaw();
     renderer.render(scene, camera);
     sceneBox.classList.add('ready');
     if (
@@ -71,7 +84,10 @@ function start() {
     const { width, height } = canvas.getBoundingClientRect();
     if (!width || !height) return;
     const aspect = width / height;
-    const h = Math.max(home ? 5.78 : view === 'syllabus' ? 3.87 : 3.44, 4.33 / aspect) / 2;
+    // Keep the watch inside the circular scale even on narrow tablets.
+    const h = home
+      ? 3.26 / Math.min(1, aspect)
+      : Math.max(view === 'syllabus' ? 3.87 : 3.44, 4.33 / aspect) / 2;
     camera.left = -h * aspect;
     camera.right = h * aspect;
     camera.top = h;

@@ -1,0 +1,69 @@
+One home, seven senses
+EECS 498/598-010 · Winter 2027 · University of Michigan
+
+The modules use original instrument models and application scenes, with props
+from the Ambient Intelligence Lab's Sense2Sim asset library.
+https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim_Assets/
+
+The film includes an original electronic instrumental, Signal Flow,
+created for this course with Sound.
+
+The library files are included unaltered in the web distribution. The scenes
+use custom lighting, sizes, poses, colors, animations and display graphics.
+The shoes are separated for animation. The hands are posed. The Blender
+edition includes converted meshes, materials and animation curves.
+
+Creative Commons Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+CC0 1.0 Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/
+
+[X78] "Laptop" by Aullwen (Sketchfab), https://sketchfab.com/3d-models/laptop-7d870e900889481395b4a575b9fa8c3e, CC BY 4.0. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.
+
+[HUM-hand_right_short] "Neutral right hand, short forearm (MPFB2)", made with MPFB2 from the MakeHuman community's CC0 data (https://static.makehumancommunity.org/mpfb.html), CC0 1.0.
+
+[PH-food_apple_01] "Food Apple 01" by Oliver Harries (Poly Haven), https://polyhaven.com/a/food_apple_01, CC0 1.0.
+
+[SR-dishware_cup_tea_a01] "dishware_cup_tea_a01" by NVIDIA (NVIDIA SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/dishware_cup_tea_a01, CC BY 4.0. Changes: converted from OpenUSD to GLB with Blender 4.0.2 (UsdPreviewSurface materials; MDL shaders not carried over); 3 textures downscaled to at most 2048 px. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.
+
+[P02] "Smartphone" by Naudaff3D (Sketchfab), https://sketchfab.com/3d-models/smartphone-793ce4333ddb4cb8ab30c6b1da96df81, CC BY 4.0. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.
+
+[B05] "Realistic Human Face" by abuchufike3 (Sketchfab), https://sketchfab.com/3d-models/realistic-human-face-28abb9fc6605428cb1757561bf164558, CC BY 4.0. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized. Changes: base colour set to the lab's neutral grey for human figures (#c9ccd0).
+
+[OBJ-sneakers] "sneakers" by abazibiz (Sketchfab), https://sketchfab.com/3d-models/689c29ec3a8a4f44b32f616bcb97cfaa, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.29 m largest side), recentred, compressed, textures resized; base-colour textures replaced by their mean colour (printed brand marks removed).
+
+[S3D-mpu6050_gy521] SenseWeaver lab, written with sand3d
+
+[S3D-ti_xwr1843boost] SenseWeaver lab, written with sand3d Changes 2026-11-12: meshes merged by material (the same triangles).
+
+[X85] "Tablet" by Nenked (Sketchfab), https://sketchfab.com/3d-models/tablet-6dd89a14a2fa46f78a99138e0431565a, CC BY 4.0. Changes: removed baseColorTexture, emissiveTexture from material Screen (the screen showed a Blender UI screenshot); plain colour instead. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.
+
+[HUM-hand_right] "Neutral right hand and forearm (MPFB2)", made with MPFB2 from the MakeHuman community's CC0 data (https://static.makehumancommunity.org/mpfb.html), CC0 1.0.
+
+Web rendering
+
+Three.js and its addons are distributed under the MIT license.
+See three-license.txt in the same directory.
+
+Meshoptimizer 0.22 · MeshoptDecoder
+The MIT License
+
+Copyright (C) 2016-2024, by Arseny Kapoulkine (arseny.kapoulkine@gmail.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

@@ -1,21 +1,56 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const all = (selector, root = document) => [...root.querySelectorAll(selector)];
 const menu = $('.nav-toggle');
-const terms = $('.terms');
+const terms = $('details.terms');
+const moduleMenu = $('.module-menu');
+
+// Keep each word intact for wrapping and expose the complete title to
+// screen readers. The text remains selectable during the animation.
+const title = $('.hero-copy h1');
+if (
+  title &&
+  matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)').matches
+) {
+  title.setAttribute('aria-label', title.textContent.trim().replace(/\s+/g, ' '));
+  all('.title-line', title).forEach((line, row) => {
+    let index = 0;
+    const words = line.textContent.split(/(\s+)/).map((word) => {
+      if (!word.trim()) return word;
+      const group = document.createElement('span');
+      group.className = 'title-word';
+      for (const letter of word) {
+        const glyph = document.createElement('span');
+        glyph.textContent = letter;
+        glyph.style.setProperty('--delay', row * 175 + index++ * 26 + 'ms');
+        group.append(glyph);
+      }
+      return group;
+    });
+    line.setAttribute('aria-hidden', 'true');
+    line.replaceChildren(...words);
+  });
+}
+
 function nav(open) {
   menu.setAttribute('aria-expanded', String(open));
   $('#main-nav').classList.toggle('open', open);
 }
 menu.addEventListener('click', () => nav(menu.getAttribute('aria-expanded') !== 'true'));
 document.addEventListener('click', (e) => {
-  if (!terms.contains(e.target)) terms.open = false;
-  if (!menu.contains(e.target)) nav(false);
+  if (terms && !terms.contains(e.target)) terms.open = false;
+  if (!moduleMenu.contains(e.target)) moduleMenu.open = false;
+  if (!menu.contains(e.target) && !moduleMenu.contains(e.target)) nav(false);
 });
 
 const search = $('.search input');
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    if (terms.open) {
+    if (moduleMenu.open) {
+      moduleMenu.open = false;
+      $('summary', moduleMenu).focus();
+      return;
+    }
+    if (terms?.open) {
       terms.open = false;
       $('summary', terms).focus();
     }
@@ -55,7 +90,8 @@ if (search) {
       if (!item.hidden) count++;
     });
     for (const rule of all('.unit'))
-      rule.hidden = type === 'assignments' || type === 'project' || !!search.value.trim();
+      rule.hidden = !entries.some((el) => !el.hidden && el.dataset.owner === rule.dataset.unit);
+
     if (!timetable)
       for (const h of all('.library h2')) {
         let article = h.nextElementSibling;
@@ -88,7 +124,7 @@ if (search) {
   }
   window.addEventListener('hashchange', () => {
     const target = document.getElementById(location.hash.slice(1));
-    if (target?.hidden && target.matches('[data-keywords]')) {
+    if (target?.hidden && target.matches('[data-keywords],.unit')) {
       type = '';
       search.value = '';
       render();
@@ -143,4 +179,4 @@ function drawField() {
     }
   }
 }
-new ResizeObserver(drawField).observe($('.wave'));
+if ($('.wave')) new ResizeObserver(drawField).observe($('.wave'));

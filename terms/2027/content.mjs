@@ -11,7 +11,7 @@ function clock(time) {
   return `${Number(hour) % 12 || 12}${minutes === '00' ? '' : ':' + minutes} ${Number(hour) < 12 ? 'AM' : 'PM'}`;
 }
 
-export function getSections(term) {
+export function getSections(term,modules) {
   const start = clock(term.start);
   const end = clock(term.end);
   const hours = (start.slice(-2) === end.slice(-2) ? start.slice(0, -3) : start) + '–' + end;
@@ -23,9 +23,15 @@ export function getSections(term) {
         id: 'overview',
         title: 'Course overview',
         html: `
-          <p>Can a laptop hear a hand gesture? Can a watch recognize an activity without sending raw sensor data to the cloud? In this course, you’ll build systems that use machine learning to interpret signals from mobile, wearable, and Internet of Things (MWIoT) devices.</p>
-          <p>We’ll study how sensors and actuators work, then use them to explore human–computer interaction, mobile health, localization, navigation, and wireless communication. Along the way, we’ll examine what these systems can reveal about their users and how to protect their privacy.</p>
-          <p>Each topic pairs a lecture with research papers. You’ll critique the evidence behind a design, test sensing techniques in code, and build a working prototype with a team.</p>`,
+          <p>Suppose you want to turn a recipe page without touching your laptop. The speaker can play a chirp. The microphone can pick up its echo. Can a model tell your swipe from someone walking past?</p>
+          <p>Each module starts with a problem like this one. We’ll examine what a device normally measures or produces, find a new use for the signal, then compare a machine learning model with a simple baseline. What changes when we move to another room, another device or another wearer?</p>
+          <p>We’ll work across mobile, wearable and Internet of Things (MWIoT) devices. In the team project you’ll build a prototype and evaluate it under realistic constraints on energy, privacy and response time.</p>`,
+      },
+      {
+        id:'modules',
+        title:'Seven modules',
+        html:`<p>After one introductory class, the first three modules lead to the midterm elevator pitch. Four more modules follow spring break. The final three classes are reserved for project presentations.</p>
+        <ol class="syllabus-modules">${modules.map(m=>`<li><a href="${m.id}.html">${escapeText(m.name)}</a> &middot; ${m.classes.length} lectures<br>${escapeText(m.question)}</li>`).join('')}</ol>`,
       },
       {
         id: 'logistics',
@@ -59,16 +65,9 @@ export function getSections(term) {
       },
       {
         id: 'references',
-        title: 'Recommended reading',
+        title: 'Readings and slides',
         html: `
-          <p>Use the <a href="readings.html">paper list</a> to prepare for class discussions. These references offer additional background.</p>
-          <ul>
-            <li>Gilbert Strang, <strong>Introduction to Linear Algebra</strong></li>
-            <li>Richard G. Lyons, <strong>Understanding Digital Signal Processing</strong></li>
-            <li>Srinivasan Keshav, <strong>Mathematical Foundations of Computer Networking</strong></li>
-            <li>James Kurose and Keith Ross, <strong>Computer Networking: A Top-Down Approach</strong></li>
-            <li>David Forsyth, <strong>Data Analytics</strong></li>
-          </ul>`,
+          <p>Lecture materials will appear in the <a href="./#schedule">course schedule</a>. Check the <a href="readings.html">reading list</a> for assigned papers and the <a href="assignments.html#reviews">review guidelines</a> before each discussion.</p>`,
       },
     ],
     assignments: [
@@ -145,7 +144,7 @@ export function getSections(term) {
         id: 'ideas',
         title: 'Project ideas',
         html: `
-          <p>These questions are starting points. You can also develop an idea from the <a href="readings.html">course papers</a>.</p>
+          <p>These questions are starting points. You can also develop an idea from a lecture or a paper you find.</p>
           <ul>
             <li><strong>Interaction.</strong> Can a phone recognize a swipe in the air using only its speaker and microphone?</li>
             <li><strong>Navigation.</strong> How accurately can a wearable count turns and estimate distance indoors without GPS?</li>

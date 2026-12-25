@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opening preview · Machine Learning for Computational Sensors on Mobile, Wearable and IoT · EECS 498/598-010 · Winter 2027</title>
+<meta name="description" content="University of Michigan · Machine Learning for Computational Sensors on Mobile, Wearable and IoT. Winter 2027 course schedule with Ke Sun.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#04172f">
+<link rel="icon" href="../assets/block-m.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/oxanium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="../assets/ui.js" defer></script>
+<script type="module" src="../assets/film.js"></script>
+</head>
+<body data-page="schedule">
+  <a class="skip" href="#schedule">Skip to schedule</a>
+  <header id="top">
+    <div class="wrap bar">
+      <a class="brand" href="./"><img src="../assets/block-m.svg" alt="Michigan" width="44" height="32"><span>EECS 498/598-010</span></a>
+      <nav id="main-nav" aria-label="Course">
+        <a href="#schedule" aria-current="page">Schedule</a><details class="module-menu">
+    <summary>Modules <svg class="i i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div><a href="acoustic.html"><svg class="i i-acoustic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11v2m4-6v10m4-14v18m4-13v8m4-11v14m4-9v4"/></svg>Acoustic sensing<small>5</small></a><a href="optical.html"><svg class="i i-optical" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><path d="M14.8 2.9 9.6 12m9.9-6.4-5.1 9M21 13H10.5m4.1 8.2L9.5 12M5 18.6l5.3-9.2M3 9.4h11"/></svg>Optical sensing<small>5</small></a><a href="mechanical.html"><svg class="i i-mechanical" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10m0-20v4M3 17l3.5-2m14.5 2-3.5-2"/></svg>Mechanical sensing<small>2</small></a><a href="radio.html"><svg class="i i-radio" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.7"/><path d="M7.8 7.6a6 6 0 0 0 0 8.8m8.4-8.8a6 6 0 0 1 0 8.8M5 4.8a10 10 0 0 0 0 14.4M19 4.8a10 10 0 0 1 0 14.4"/></svg>Radio frequency sensing<small>3</small></a><a href="magnetic.html"><svg class="i i-magnetic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 11V3h5v9a3.4 3.4 0 0 0 6.8 0V3h5v9a8.4 8.4 0 1 1-16.8 0zM3.6 7.4h5m6.8 0h5"/></svg>Magnetic sensing<small>2</small></a><a href="physiological.html"><svg class="i i-physiological" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l2.2-5L12 21l3.3-18 2.4 9H22"/></svg>Physiological sensing<small>2</small></a><a href="multimodal.html"><svg class="i i-multimodal" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.3 6 15.6 6M7.4 8.4l3 6.5m6.1-6.5-3 6.5"/><circle cx="5.6" cy="5.7" r="3"/><circle cx="18.4" cy="5.7" r="3"/><circle cx="12" cy="17.8" r="3.3"/></svg>Multimodal sensing and AI agents<small>3</small></a></div>
+  </details><a href="syllabus.html" >Syllabus</a><a href="assignments.html" >Assignments</a><a href="readings.html" >Readings</a><a href="project.html" >Project</a>
+      </nav>
+      <span class="terms"><svg class="i i-calendar" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Winter 2027</span>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav"><svg class="i i-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg><svg class="i i-x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+  </header>
+  <div class="banner gallery">
+
+
+    <div class="wrap hero">
+      <div class="hero-copy">
+        <div class="eyebrow">University of Michigan <b></b> 3 credits</div>
+
+        <h1>
+          <span class="title-line">Machine Learning for</span>
+          <span class="title-line title-sensors">Computational Sensors</span>
+          <span class="title-line title-context">on Mobile, Wearable &amp; IoT</span>
+        </h1>
+        <div class="facts">
+          <span><svg class="i i-user" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-1.4a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5V21"/></svg><a href="https://eecs.engin.umich.edu/people/sun-ke/" target="_blank" rel="noopener noreferrer">Ke Sun<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></span>
+          <span><svg class="i i-clock" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.4 2"/></svg>Mon &amp; Wed · 4:30–6 PM</span>
+          <span><svg class="i i-pin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></svg>1012 FXB</span>
+        </div>
+        <div class="hero-links">
+          <a href="#schedule" class="primary">View schedule <svg class="i i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+          <span class="piazza"><svg class="i i-chat" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14a3 3 0 0 1-3 3h-8l-6 4v-4a3 3 0 0 1-1-2.3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3Z"/><path d="M8 10h.1m4 0h.1m4 0h.1" stroke-width="2.6"/></svg> Piazza <b>TBD</b></span>
+        </div>
+      </div>
+      <section class="exhibit" aria-label="Explore seven course modules" aria-roledescription="carousel">
+    <div class="viewport">
+      <img class="poster" src="../assets/sensing-2027.webp" alt="A connected apartment with seven sensing stations" width="640" height="480" fetchpriority="high">
+      <canvas aria-label="A loudspeaker driver and a circular array of microphones with expanding sound waves"></canvas>
+      <video muted playsinline loop preload="none" hidden data-film="../assets/sensing-2027.mp4" aria-label="Seven sensing examples, from the instrument to the application"></video>
+      <div class="view-tools">
+        <span class="counter" aria-hidden="true"><b>01</b> / 07</span>
+        <div>
+          <a class="switch-view" href="preview.html?view=3d" title="Switch to interactive 3D">3D</a>
+          <button class="sound" type="button" title="Turn on music" aria-label="Background music" aria-keyshortcuts="M" aria-pressed="false"><svg class="i i-silent" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4 5.5 9H2v6h3.5l5.5 5zM16 9l6 6m0-6-6 6"/></svg><svg class="i i-audible" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 4 5 9H2v6h3l5.5 5zM15 8a5.5 5.5 0 0 1 0 8M18 4a10.7 10.7 0 0 1 0 16"/></svg></button>
+          <button class="explode" type="button" title="Replay this scene" aria-label="Replay this scene"><svg class="i i-replay" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></svg></button>
+          <button class="motion" type="button" title="Pause motion" aria-label="Pause motion"><svg class="i i-pause" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="3.4"/></svg><svg class="i i-play" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 14 9-14 9z" fill="currentColor" stroke="none"/></svg></button>
+          <button class="cinema" type="button" title="Expand film" aria-label="Expand film" aria-expanded="false"><svg class="i i-expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M4 15v5h5M20 9V4h-5m5 11v5h-5"/></svg><svg class="i i-shrink" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4m5 11v-5H4M15 4v5h5m-5 11v-5h5"/></svg></button>
+        </div>
+      </div>
+      <button class="prev step" type="button" aria-label="Previous module" aria-keyshortcuts="ArrowLeft"><svg class="i i-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button class="next step" type="button" aria-label="Next module" aria-keyshortcuts="ArrowRight"><svg class="i i-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+    <div class="film-title" aria-hidden="true"><img src="../assets/block-m.svg" alt="" width="32" height="23"><span>EECS 498/598-010</span><span>Winter 2027</span></div><div class="film-track" aria-hidden="true"></div>
+    <div class="captions" aria-live="off" aria-atomic="true">
+      <div class="caption" data-module="acoustic" data-model="A loudspeaker driver and a circular array of microphones with expanding sound waves" data-label="Acoustic sensing" role="group" aria-roledescription="slide" aria-label="1 of 7 · Acoustic sensing" >
+        <span class="mobile-name">Acoustic sensing</span><a href="acoustic.html">Can sound turn a page? <svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+        <p class="devices"><span><small>IN</small>Microphone array</span><span><small>OUT</small>Loudspeaker</span></p>
+        <p class="action">An array listens for echoes from your hand.</p>
+        <p class="result">A swipe turns the page without touching the laptop.</p>
+      </div><div class="caption" data-module="optical" data-model="An exploded camera with coated lenses, a pixel sensor and a patterned light projector" data-label="Optical sensing" role="group" aria-roledescription="slide" aria-label="2 of 7 · Optical sensing" hidden>
+        <span class="mobile-name">Optical sensing</span><a href="optical.html">How does a phone see in the dark? <svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+        <p class="devices"><span><small>IN</small>Infrared camera</span><span><small>OUT</small>Dot projector</span></p>
+        <p class="action">An invisible dot pattern maps a face in 3D.</p>
+        <p class="result">The phone recognizes its owner and unlocks.</p>
+      </div><div class="caption" data-module="mechanical" data-model="An inertial sensor with a suspended proof mass, comb electrodes and an adjacent vibration motor" data-label="Mechanical sensing" role="group" aria-roledescription="slide" aria-label="3 of 7 · Mechanical sensing" hidden>
+        <span class="mobile-name">Mechanical sensing</span><a href="mechanical.html">When does a shake become a step? <svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+        <p class="devices"><span><small>IN</small>Inertial sensor</span><span><small>OUT</small>Haptic motor</span></p>
+        <p class="action">A tiny chip feels each shoe lift and land.</p>
+        <p class="result">A motion model counts the footfalls.</p>
+      </div><div class="caption" data-module="radio" data-model="A radar board with separate transmit and receive patches and a sweeping beam of radio waves" data-label="Radio frequency sensing" role="group" aria-roledescription="slide" aria-label="4 of 7 · Radio frequency sensing" hidden>
+        <span class="mobile-name">Radio frequency sensing</span><a href="radio.html">Can radar turn your hand into a dial? <svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+        <p class="devices"><span><small>IN</small>Receive array</span><span><small>OUT</small>mmWave transmitter</span></p>
+        <p class="action">Radar follows a fingertip through the air.</p>
+        <p class="result">A small gesture turns up the volume.</p>
+      </div><div class="caption" data-module="magnetic" data-model="A copper-wound transmitter ring above receiver coils, with an animated magnetic field" data-label="Magnetic sensing" role="group" aria-roledescription="slide" aria-label="5 of 7 · Magnetic sensing" hidden>
+        <span class="mobile-name">Magnetic sensing</span><a href="magnetic.html">Can you write in thin air? <svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+        <p class="devices"><span><small>IN</small>Pickup coils</span><span><small>OUT</small>Transmitter ring</span></p>
+        <p class="action">A wristband tracks a tiny coil on a ring.</p>
+        <p class="result">The tablet traces an M from the motion.</p>
+      </div><div class="caption" data-module="physiological" data-model="An exploded wrist wearable with an optical pulse sensor, processor and a live illustrative pulse trace" data-label="Physiological sensing" role="group" aria-roledescription="slide" aria-label="6 of 7 · Physiological sensing" hidden>
+        <span class="mobile-name">Physiological sensing</span><a href="physiological.html">Can light feel a heartbeat? <svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+        <p class="devices"><span><small>IN</small>Photodiode</span><span><small>OUT</small>Green LEDs</span></p>
+        <p class="action">A watch reads changes in reflected light.</p>
+        <p class="result">The watch separates a pulse from motion.</p>
+      </div><div class="caption" data-module="multimodal" data-model="Smart glasses with a camera and inertial sensor that cue a connected reading light" data-label="Multimodal sensing and AI agents" role="group" aria-roledescription="slide" aria-label="7 of 7 · Multimodal sensing and AI agents" hidden>
+        <span class="mobile-name">Multimodal sensing and AI agents</span><a href="multimodal.html">Can a glance switch on a light? <svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+        <p class="devices"><span><small>IN</small>Camera + IMU</span><span><small>OUT</small>Heads-up display</span></p>
+        <p class="action">Smart glasses follow a turn toward the lamp.</p>
+        <p class="result">The assistant switches on the reading lamp.</p>
+      </div>
+    </div>
+  </section>
+    </div>
+    <div class="strip"><nav aria-label="Preview a module" class="wrap rail"><a href="acoustic.html" aria-label="Acoustic" title="Acoustic sensing" data-key="acoustic" aria-current="true"><svg class="i i-acoustic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11v2m4-6v10m4-14v18m4-13v8m4-11v14m4-9v4"/></svg><span class="full-label">Acoustic</span><span class="mini-label">Sound</span><span class="track"></span></a><a href="optical.html" aria-label="Optical" title="Optical sensing" data-key="optical" ><svg class="i i-optical" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><path d="M14.8 2.9 9.6 12m9.9-6.4-5.1 9M21 13H10.5m4.1 8.2L9.5 12M5 18.6l5.3-9.2M3 9.4h11"/></svg><span class="full-label">Optical</span><span class="mini-label">Light</span><span class="track"></span></a><a href="mechanical.html" aria-label="Mechanical" title="Mechanical sensing" data-key="mechanical" ><svg class="i i-mechanical" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10m0-20v4M3 17l3.5-2m14.5 2-3.5-2"/></svg><span class="full-label">Mechanical</span><span class="mini-label">Motion</span><span class="track"></span></a><a href="radio.html" aria-label="Radio frequency" title="Radio frequency sensing" data-key="radio" ><svg class="i i-radio" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.7"/><path d="M7.8 7.6a6 6 0 0 0 0 8.8m8.4-8.8a6 6 0 0 1 0 8.8M5 4.8a10 10 0 0 0 0 14.4M19 4.8a10 10 0 0 1 0 14.4"/></svg><span class="full-label">Radio frequency</span><span class="mini-label">RF</span><span class="track"></span></a><a href="magnetic.html" aria-label="Magnetic" title="Magnetic sensing" data-key="magnetic" ><svg class="i i-magnetic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 11V3h5v9a3.4 3.4 0 0 0 6.8 0V3h5v9a8.4 8.4 0 1 1-16.8 0zM3.6 7.4h5m6.8 0h5"/></svg><span class="full-label">Magnetic</span><span class="mini-label">Magnet</span><span class="track"></span></a><a href="physiological.html" aria-label="Physiological" title="Physiological sensing" data-key="physiological" ><svg class="i i-physiological" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l2.2-5L12 21l3.3-18 2.4 9H22"/></svg><span class="full-label">Physiological</span><span class="mini-label">Bio</span><span class="track"></span></a><a href="multimodal.html" aria-label="Multimodal AI" title="Multimodal sensing and AI agents" data-key="multimodal" ><svg class="i i-multimodal" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.3 6 15.6 6M7.4 8.4l3 6.5m6.1-6.5-3 6.5"/><circle cx="5.6" cy="5.7" r="3"/><circle cx="18.4" cy="5.7" r="3"/><circle cx="12" cy="17.8" r="3.3"/></svg><span class="full-label">Multimodal AI</span><span class="mini-label">AI</span><span class="track"></span></a></nav></div>
+  </div>
+  <main class="wrap timetable" id="schedule">
+    <div class="schedule-head">
+      <h2>Course Schedule</h2>
+      <a class="download" href="schedule.ics" download title="Download all class meetings as an iCalendar file"><svg class="i i-add" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5m-2.5-2.5h5"/></svg> Add to calendar</a>
+    </div>
+    <p class="tentative">Topics are tentative. Slides and readings will appear here as they become available.</p>
+    <div class="tools">
+      <div class="filters" role="group" aria-label="Filter events">
+        <button type="button" aria-pressed="true" data-type="">All events</button><button type="button" aria-pressed="false" data-type="lectures">Lectures</button><button type="button" aria-pressed="false" data-type="assignments">Assignments</button><button type="button" aria-pressed="false" data-type="project">Project</button>
+      </div>
+      <label class="search"><svg class="i i-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/></svg><input type="search" placeholder="Search schedule" aria-label="Search schedule" autocomplete="off"><kbd>/</kbd></label>
+    </div>
+    <div class="columns row" aria-hidden="true"><span>Date</span><span>Session</span><span>Topic</span><span>Materials</span></div>
+    <ol class="events"><li class="event lecture" id="lecture-1" data-types="lectures" data-owner="" data-keywords="Introduction Follow a gesture from physical signal to sensor, model and feedback. Compare a simple threshold with a learned classifier and plan how to test the system with new users. January">
+    <div class="row">
+      <div class="date"><time datetime="2027-01-13">Jan 13</time> <span>Wed</span></div>
+      <div class="type"><span>Lecture 01</span></div>
+      <div class="topic">From a hand wave to a device response<p>Follow a gesture from physical signal to sensor, model and feedback. Compare a simple threshold with a learned classifier and plan how to test the system with new users.</p></div>
+      <div class="materials"><span class="pending">Slides <b>TBD</b></span><span class="pending">Readings <b>TBD</b></span><a href="syllabus.html" >Syllabus<svg class="i i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+    </div>
+
+  </li><li class="event break"  data-types="" data-owner="" data-keywords=" January">
+    <div class="row">
+      <div class="date"><time datetime="2027-01-18">Jan 18</time> <span>Mon</span></div>
+      <div class="type"><span>No class</span></div>
+      <div class="topic">Martin Luther King Jr. Day</div>
+      <div class="materials"></div>
+    </div>
+
+  </li><li class="unit" id="unit-acoustic" data-unit="acoustic">
+    <a href="acoustic.html">
+      <svg class="i i-acoustic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11v2m4-6v10m4-14v18m4-13v8m4-11v14m4-9v4"/></svg><h3>Acoustic sensing</h3>
+      <span class="count">5 lectures</span>
+      <span class="unit-link">Explore module <svg class="i i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+    </a>
+  </li><li class="event lecture" id="lecture-2" data-types="lectures" data-owner="acoustic" data-keywords="Acoustic sensing Can a phone tell when a kettle boils? Trace air pressure through a MEMS microphone, sampling and a time–frequency representation. Compare airborne sound with a hydrophone recording. Train a sound-event detector and test it in an unfamiliar kitchen. Measure how much speech information the features retain. January">
+    <div class="row">
+      <div class="date"><time datetime="2027-01-20">Jan 20</time> <span>Wed</span></div>
+      <div class="type"><span>Lecture 02</span></div>
+      <div class="topic"><a href="acoustic.html#session-2" >Microphones and everyday sound<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+      <div class="materials"><span class="pending">Slides <b>TBD</b></span><span class="pending">Readings <b>TBD</b></span></div>
+    </div>
+
+  </li><li class="event lecture" id="lecture-3" data-types="lectures" data-owner="acoustic" data-keywords="Acoustic sensing Which person at a crowded table is speaking? Use arrival-time differences across microphones to steer a beam. Compare the spatial cues a passive acoustic metasurface can encode at one microphone. Estimate sound direction and separate the target voice. Test whether the separation still works after moving the listener. January">
+    <div class="row">
+      <div class="date"><time datetime="2027-01-25">Jan 25</time> <span>Mon</span></div>
+      <div class="type"><span>Lecture 03</span></div>
+      <div class="topic"><a href="acoustic.html#session-3" >Microphone arrays and acoustic metasurfaces<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+      <div class="materials"><span class="pending">Slides <b>TBD</b></span><span class="pending">Readings <b>TBD</b></span></div>
+    </div>
+
+  </li><li class="event assignment"  data-types="assignments" data-owner="" data-keywords=" ">
+    <div class="row">
+      <div class="date"><span>TBD</span></div>
+      <div class="type"><span>Assignment</span></div>
+      <div class="topic">PA 1.1 release</div>
+      <div class="materials"><a href="assignments.html#pa1" >Assignment<svg class="i i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+    </div>
+
+  </li><li class="event lecture" id="lecture-4" data-types="lectures" data-owner="acoustic" data-keywords="Acoustic sensing Can an earbud isolate its wearer’s voice on a windy street? Compare an air microphone with a voice pickup unit (VPU) that senses vibrations through contact with the wearer. Fuse the signals for speech enhancement and evaluate speech quality, latency and sensitivity to fit on the ear. January">
+    <div class="row">
+      <div class="date"><time datetime="2027-01-27">Jan 27</time> <span>Wed</span></div>
+      <div class="type"><span>Lecture 04</span></div>
+      <div class="topic"><a href="acoustic.html#session-4" >Voice pickup and speech enhancement<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+      <div class="materials"><span class="pending">Slides <b>TBD</b></span><span class="pending">Readings <b>TBD</b></span></div>
+    </div>
+
+  </li><li class="event lecture" id="lecture-5" data-types="lectures" data-owner="acoustic" data-keywords="Acoustic sensing Can a laptop change pages with a wave? Use playback and recording for active sonar. Relate echo delay, phase and Doppler shift to distance and relative motion. Recognize swipes from echo sequences and compare the learned model with a hand-designed detector in a second room. February">
+    <div class="row">
+      <div class="date"><time datetime="2027-02-01">Feb 1</time> <span>Mon</span></div>
+      <div class="type"><span>Lecture 05</span></div>
+      <div class="topic"><a href="acoustic.html#session-5" >Active sonar with a loudspeaker and microphone<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+      <div class="materials"><span class="pending">Slides <b>TBD</b></span><span class="pending">Readings <b>TBD</b></span></div>
+    </div>
+
+  </li><li class="event lecture" id="lecture-6" data-types="lectures" data-owner="acoustic" data-keywords="Acoustic sensing How can a device put sound at one ear or a tactile cue in midair? Drive multiple emitters with different delays to steer or focus sound. Contrast audible loudspeaker playback with a phased ultrasound transducer array. Use tracked positions to select a focus and a learned source separator to isolate a talker. Measure leakage away from the target. February">
+    <div class="row">
+      <div class="date"><time datetime="2027-02-03">Feb 3</time> <span>Wed</span></div>
+      <div class="type"><span>Lecture 06</span></div>
+      <div class="topic"><a href="acoustic.html#session-6" >Spatial sound and ultrasound arrays<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+      <div class="materials"><span class="pending">Slides <b>TBD</b></span><span class="pending">Readings <b>TBD</b></span></div>
+    </div>
+
+  </li><li class="unit" id="unit-optical" data-unit="optical">
+    <a href="optical.html">
+      <svg class="i i-optical" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><path d="M14.8 2.9 9.6 12m9.9-6.4-5.1 9M21 13H10.5m4.1 8.2L9.5 12M5 18.6l5.3-9.2M3 9.4h11"/></svg><h3>Optical sensing</h3>
+      <span class="count">5 lectures</span>
+      <span class="unit-link">Explore module <svg class="i i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+    </a>
+  </li><li class="event lecture" id="lecture-7" data-types="lectures" data-owner="optical" data-keywords="Optical sensing Can a phone recognize objects on a limited power budget? Trace photons through a lens and pixel array. Compare exposure, noise, color sampling and monochrome intensity. Use a compact detector and compare accuracy, latency and energy across resolutions and frame rates. February">
+    <div class="row">
+      <div class="date"><time datetime="2027-02-08">Feb 8</time> <span>Mon</span></div>
+      <div class="type"><span>Lecture 07</span></div>
+      <div class="topic"><a href="optical.html#session-7" >RGB and monochrome cameras at the edge<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+      <div class="materials"><span class="pending">Slides <b>TBD</b></span><span class="pending">Readings <b>TBD</b></span></div>
+    </div>
+
+  </li><li class="event lecture" id="lecture-8" data-types="lectures" data-owner="optical" data-keywords="Optical sensing How fast is a spinning propeller turning? Compare the frames of a conventional camera with the asynchronous brightness changes reported by an event camera. Estimate rotational speed from event streams and test the estimator in flickering light and motion blur. February">
+    <div class="row">
+      <div class="date"><time datetime="2027-02-10">Feb 10</time> <span>Wed</span></div>
+      <div class="type"><span>Lecture 08</span></div>
+      <div class="topic"><a href="optical.html#session-8" >Event cameras and fast motion<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+      <div class="materials"><span class="pending">Slides <b>TBD</b></span><span class="pending">Readings <b>TBD</b></span></div>
+    </div>
+
+  </li><li class="event assignment"  data-types="assignments" data-owner="" data-keywords=" ">
+    <div class="row">
+      <div class="date"><span>TBD</span></div>
+      <div class="type"><span>Assignment</span></div>
+      <div class="topic">PA 1.1 due and PA 1.2 release</div>
+      <div class="materials"><a href="assignments.html#pa1" >Assignment<svg class="i i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+    </div>
+
+  </li><li class="event project"  data-types="project" data-owner="" data-keywords=" ">
+    <div class="row">
+      <div class="date"><span>TBD</span></div>
+      <div class="type"><span>Project</span></div>
+      <div class="topic">Team formation and project proposal due</div>
+      <div class="materials"><a href="project.html#milestones" >Project<svg class="i i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+    </div>
+
+  </li><li class="event lecture" id="lecture-9" data-types="lectures" data-owner="optical" data-keywords="Optical sensing Can two identical-looking plastics go in different recycling bins? Compare visible color, reflected near-infrared light and emitted thermal infrared radiation. Measure one sample across several bands. Classify materials from spectral features and test how errors change with illumination, surface finish and camera distance. February">
+    <div class="row">
+      <div class="date"><time datetime="2027-02-15">Feb 15</time> <span>Mon</span></div>
+      <div class="type"><span>Lecture 09</span></div>
+      <div class="topic"><a href="optical.html#session-9" >Infrared and multispectral imaging<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+      <div class="materials"><span class="pending">Slides <b>TBD</b></span><span class="pending">Readings <b>TBD</b></span></div>
+    </div>
+
+  </li><li class="event lecture" id="lecture-10" data-types="lectures" data-owner="optical" data-keywords="Optical sensing How can a phone distinguish a surface from its photograph? Compare stereo disparity, the infrared dot projection used in TrueDepth and light travel time measured by a depth sensor or LiDAR. Recover a 3D shape from sparse returns and detect objects in point clouds. Inspect failure cases on dark and reflective materials. February">
+    <div class="row">
+      <div class="date"><time datetime="2027-02-17">Feb 17</time> <span>Wed</span></div>
+      <div class="type"><span>Lecture 10</span></div>
+      <div class="topic"><a href="optical.html#session-10" >Depth cameras, Face ID and LiDAR<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+      <div class="materials"><span class="pending">Slides <b>TBD</b></span><span class="pending">Readings <b>TBD</b></span></div>
+    </div>
+
+  </li><li class="event lecture" id="lecture-11" data-types="lectures" data-owner="optical" data-keywords="Optical sensing Can a display track attention without streaming video? Use a screen or LED as a controllable light source and a photodiode as a receiver. Explore gaze cues and the geometry of moiré patterns. Estimate gaze from sparse light measurements. Compare performance and privacy exposure against a camera-based baseline. February">
+    <div class="row">
+      <div class="date"><time datetime="2027-02-22">Feb 22</time> <span>Mon</span></div>
+      <div class="type"><span>Lecture 11</span></div>
+      <div class="topic"><a href="optical.html#session-11" >Screens, light sensors and visual privacy<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+      <div class="materials"><span class="pending">Slides <b>TBD</b></span><span class="pending">Readings <b>TBD</b></span></div>
+    </div>
+
+  </li><li class="unit" id="unit-mechanical" data-unit="mechanical">
+    <a href="mechanical.html">
+      <svg class="i i-mechanical" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10m0-20v4M3 17l3.5-2m14.5 2-3.5-2"/></svg><h3>Mechanical sensing</h3>
+      <span class="count">2 lectures</span>
+      <span class="unit-link">Explore module <svg class="i i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+    </a>
+  </li><li class="event lecture" id="lecture-12" data-types="lectures" data-owner="mechanical" data-keywords="Mechanical sensing Can a sensor on a shoe distinguish a step from a weight shift? Combine accelerometer and gyroscope streams from an IMU. Relate orientation, specific force and drift to familiar step counters. Compare feature thresholds with a learned time-series representation on unseen people, activities and device placements. February">
+    <div class="row">
+      <div class="date"><time datetime="2027-02-24">Feb 24</time> <span>Wed</span></div>
+      <div class="type"><span>Lecture 12</span></div>
+      <div class="topic"><a href="mechanical.html#session-12" >IMUs and motion recognition<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+      <div class="materials"><span class="pending">Slides <b>TBD</b></span><span class="pending">Readings <b>TBD</b></span></div>
+    </div>
+
+  </li><li class="event lecture" id="lecture-13" data-types="lectures" data-owner="mechanical" data-keywords="Mechanical sensing Can a surface tell where it was tapped? Compare a geophone on a floor, a piezoelectric pickup on a desk and a VPU in an earbud. Use a haptic actuator as a repeatable vibration source. Localize impacts from arrival times, then learn a classifier for taps and footsteps. Test on another surface and watch for changes in coupling. March">
+    <div class="row">
+      <div class="date"><time datetime="2027-03-01">Mar 1</time> <span>Mon</span></div>
+      <div class="type"><span>Lecture 13</span></div>
+      <div class="topic"><a href="mechanical.html#session-13" >Vibration, contact sensing and haptics<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+      <div class="materials"><span class="pending">Slides <b>TBD</b></span><span class="pending">Readings <b>TBD</b></span></div>
+    </div>
+
+  </li><li class="event lecture" id="lecture-14" data-types="lectures  project" data-owner="" data-keywords=" March">
+    <div class="row">
+      <div class="date"><time datetime="2027-03-03">Mar 3</time> <span>Wed</span></div>
+      <div class="type"><span>Lecture 14</span></div>
+      <div class="topic">Midterm elevator pitch</div>
+      <div class="materials"><a href="project.html#milestones" >Project<svg class="i i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+    </div>
+
+  </li><li class="event assignment"  data-types="assignments" data-owner="" data-keywords=" ">
+    <div class="row">
+      <div class="date"><span>TBD</span></div>
+      <div class="type"><span>Assignment</span></div>
+      <div class="topic">PA 1.2 due and PA 2 release</div>
+      <div class="materials"><a href="assignments.html#pa2" >Assignment<svg class="i i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+    </div>
+
+  </li><li class="event assignment"  data-types="assignments" data-owner="" data-keywords=" ">
+    <div class="row">
+      <div class="date"><span>TBD</span></div>
+      <div class="type"><span>Assignment</span></div>
+      <div class="topic">PA 1.3 · In-air gesture recognition</div>
+      <div class="materials"><a href="assignments.html#pa1" >Assignment<svg class="i i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+    </div>
+
+  </li><li class="event break"  data-types="" data-owner="" data-keywords=" March">
+    <div class="row">
+      <div class="date"><time datetime="2027-03-08">Mar 8</time> <span>Mon</span></div>
+      <div class="type"><span>No class</span></div>
+      <div class="topic">Spring break · March 8–12</div>
+      <div class="materials"></div>
+    </div>
+
+  </li><li class="unit" id="unit-radio" data-unit="radio">
+    <a href="radio.html">
+      <svg class="i i-radio" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.7"/><path d="M7.8 7.6a6 6 0 0 0 0 8.8m8.4-8.8a6 6 0 0 1 0 8.8M5 4.8a10 10 0 0 0 0 14.4M19 4.8a10 10 0 0 1 0 14.4"/></svg><h3>Radio frequency sensing</h3>
+      <span class="count">3 lectures</span>
+      <span class="unit-link">Explore module <svg class="i i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+    </a>
+  </li><li class="event lecture" id="lecture-15" data-types="lectures" data-owner="radio" data-keywords="Radio frequency sensing Why does navigation drift at a building entrance? Contrast satellite pseudoranges from a GPS receiver with signal strength from Bluetooth Low Energy beacons. Identify reflected paths. Estimate location from signal fingerprints and compare accuracy across the outdoor-to-indoor transition. March">
+    <div class="row">
+      <div class="date"><time datetime="2027-03-15">Mar 15</time> <span>Mon</span></div>
+      <div class="type"><span>Lecture 15</span></div>
+      <div class="topic"><a href="radio.html#session-15" >GPS and Bluetooth positioning<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+      <div class="materials"><span class="pending">Slides <b>TBD</b></span><span class="pending">Readings <b>TBD</b></span></div>
+    </div>
+
+  </li><li class="event lecture" id="lecture-16" data-types="lectures" data-owner="radio" data-keywords="Radio frequency sensing Can a radio locate a moving tag behind furniture? Use Wi-Fi channel state information (CSI) to examine multipath. Compare it with ultra-wideband (UWB) time-of-flight measurements. Estimate position or motion from channel changes. Evaluate a learned correction for obstructed range measurements in a new room. March">
+    <div class="row">
+      <div class="date"><time datetime="2027-03-17">Mar 17</time> <span>Wed</span></div>
+      <div class="type"><span>Lecture 16</span></div>
+      <div class="topic"><a href="radio.html#session-16" >Wi-Fi channels and UWB ranging<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+      <div class="materials"><span class="pending">Slides <b>TBD</b></span><span class="pending">Readings <b>TBD</b></span></div>
+    </div>
+
+  </li><li class="event project"  data-types="project" data-owner="" data-keywords=" ">
+    <div class="row">
+      <div class="date"><span>TBD</span></div>
+      <div class="type"><span>Project</span></div>
+      <div class="topic">Midterm progress report due</div>
+      <div class="materials"><a href="project.html#milestones" >Project<svg class="i i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+    </div>
+
+  </li><li class="event lecture" id="lecture-17" data-types="lectures" data-owner="radio" data-keywords="Radio frequency sensing Can a radio distinguish a gesture or identify a material? Read range and Doppler from mmWave radar chirps. Compare with terahertz (THz) spectra from different materials. Train separate classifiers for gesture maps and material spectra. Test which information survives a change in angle or distance. March">
+    <div class="row">
+      <div class="date"><time datetime="2027-03-22">Mar 22</time> <span>Mon</span></div>
+      <div class="type"><span>Lecture 17</span></div>
+      <div class="topic"><a href="radio.html#session-17" >Millimeter-wave radar and terahertz sensing<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+      <div class="materials"><span class="pending">Slides <b>TBD</b></span><span class="pending">Readings <b>TBD</b></span></div>
+    </div>
+
+  </li><li class="unit" id="unit-magnetic" data-unit="magnetic">
+    <a href="magnetic.html">
+      <svg class="i i-magnetic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 11V3h5v9a3.4 3.4 0 0 0 6.8 0V3h5v9a8.4 8.4 0 1 1-16.8 0zM3.6 7.4h5m6.8 0h5"/></svg><h3>Magnetic sensing</h3>
+      <span class="count">2 lectures</span>
+      <span class="unit-link">Explore module <svg class="i i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+    </a>
+  </li><li class="event lecture" id="lecture-18" data-types="lectures" data-owner="magnetic" data-keywords="Magnetic sensing Can a phone recognize a corridor without GPS? Start with compass heading and three-axis field measurements. Compare Hall-effect and magnetoresistive sensors, bias and magnetic interference. Match magnetic fingerprints to a route. Hold out a phone model or a walking direction to test whether the map transfers. March">
+    <div class="row">
+      <div class="date"><time datetime="2027-03-24">Mar 24</time> <span>Wed</span></div>
+      <div class="type"><span>Lecture 18</span></div>
+      <div class="topic"><a href="magnetic.html#session-18" >Magnetometers and indoor navigation<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+      <div class="materials"><span class="pending">Slides <b>TBD</b></span><span class="pending">Readings <b>TBD</b></span></div>
+    </div>
+
+  </li><li class="event lecture" id="lecture-19" data-types="lectures" data-owner="magnetic" data-keywords="Magnetic sensing Can a ring trace a letter when a camera cannot see it? Compare permanent magnets with driven transmitter coils. Measure how orientation and distance affect pickup coils at the wrist. Fit a magnetic field model, then decode gestures from the estimated trajectory. Test near metal and with another wearer. March">
+    <div class="row">
+      <div class="date"><time datetime="2027-03-29">Mar 29</time> <span>Mon</span></div>
+      <div class="type"><span>Lecture 19</span></div>
+      <div class="topic"><a href="magnetic.html#session-19" >Coil tracking and magnetic interaction<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+      <div class="materials"><span class="pending">Slides <b>TBD</b></span><span class="pending">Readings <b>TBD</b></span></div>
+    </div>
+
+  </li><li class="unit" id="unit-physiological" data-unit="physiological">
+    <a href="physiological.html">
+      <svg class="i i-physiological" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l2.2-5L12 21l3.3-18 2.4 9H22"/></svg><h3>Physiological sensing</h3>
+      <span class="count">2 lectures</span>
+      <span class="unit-link">Explore module <svg class="i i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+    </a>
+  </li><li class="event lecture" id="lecture-20" data-types="lectures" data-owner="physiological" data-keywords="Physiological sensing Can a watch estimate pulse rate while its wearer runs? Trace light from an LED to a photodiode. Inspect a photoplethysmography (PPG) waveform alongside wrist acceleration. Compare peak counting with a motion-aware estimator. Evaluate signal quality and errors across people and activities. March">
+    <div class="row">
+      <div class="date"><time datetime="2027-03-31">Mar 31</time> <span>Wed</span></div>
+      <div class="type"><span>Lecture 20</span></div>
+      <div class="topic"><a href="physiological.html#session-20" >Optical pulse sensing with PPG<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+      <div class="materials"><span class="pending">Slides <b>TBD</b></span><span class="pending">Readings <b>TBD</b></span></div>
+    </div>
+
+  </li><li class="event lecture" id="lecture-21" data-types="lectures" data-owner="physiological" data-keywords="Physiological sensing Can a wristband recognize a pinch before a camera sees it? Compare electrode measurements of heart (ECG), muscle (EMG), brain (EEG) and eye (EOG) activity. Examine placement and common-mode noise. Decode hand gestures from surface EMG and test across wearers and sessions. Compare performance before and after electrode repositioning. April">
+    <div class="row">
+      <div class="date"><time datetime="2027-04-05">Apr 5</time> <span>Mon</span></div>
+      <div class="type"><span>Lecture 21</span></div>
+      <div class="topic"><a href="physiological.html#session-21" >ExG signals and wearable interfaces<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+      <div class="materials"><span class="pending">Slides <b>TBD</b></span><span class="pending">Readings <b>TBD</b></span></div>
+    </div>
+
+  </li><li class="event project"  data-types="project" data-owner="" data-keywords=" ">
+    <div class="row">
+      <div class="date"><span>TBD</span></div>
+      <div class="type"><span>Project</span></div>
+      <div class="topic">Project milestone check</div>
+      <div class="materials"><a href="project.html#milestones" >Project<svg class="i i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+    </div>
+
+  </li><li class="event assignment"  data-types="assignments" data-owner="" data-keywords=" ">
+    <div class="row">
+      <div class="date"><span>TBD</span></div>
+      <div class="type"><span>Assignment</span></div>
+      <div class="topic">PA 2 due</div>
+      <div class="materials"><a href="assignments.html#pa2" >Assignment<svg class="i i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+    </div>
+
+  </li><li class="unit" id="unit-multimodal" data-unit="multimodal">
+    <a href="multimodal.html">
+      <svg class="i i-multimodal" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.3 6 15.6 6M7.4 8.4l3 6.5m6.1-6.5-3 6.5"/><circle cx="5.6" cy="5.7" r="3"/><circle cx="18.4" cy="5.7" r="3"/><circle cx="12" cy="17.8" r="3.3"/></svg><h3>Multimodal sensing and AI agents</h3>
+      <span class="count">3 lectures</span>
+      <span class="unit-link">Explore module <svg class="i i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+    </a>
+  </li><li class="event lecture" id="lecture-22" data-types="lectures" data-owner="multimodal" data-keywords="Multimodal sensing and AI agents Can a wearable recognize a commute when the microphone is off? Align audio, inertial and location samples with different time stamps and sampling rates. Contrast early feature fusion with late decision fusion. Train a multimodal activity model. Remove one stream at a time and measure how much each signal contributes. April">
+    <div class="row">
+      <div class="date"><time datetime="2027-04-07">Apr 7</time> <span>Wed</span></div>
+      <div class="type"><span>Lecture 22</span></div>
+      <div class="topic"><a href="multimodal.html#session-22" >Sensor fusion and missing modalities<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+      <div class="materials"><span class="pending">Slides <b>TBD</b></span><span class="pending">Readings <b>TBD</b></span></div>
+    </div>
+
+  </li><li class="event lecture" id="lecture-23" data-types="lectures" data-owner="multimodal" data-keywords="Multimodal sensing and AI agents Can an assistant describe what just happened? Segment motion into windows and connect sensor features to text labels. Identify what the recorded signals cannot establish. Compare a classifier with a sensor–language model on unseen activities. Check each generated description against the evidence in its time window. April">
+    <div class="row">
+      <div class="date"><time datetime="2027-04-12">Apr 12</time> <span>Mon</span></div>
+      <div class="type"><span>Lecture 23</span></div>
+      <div class="topic"><a href="multimodal.html#session-23" >From sensor streams to language<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+      <div class="materials"><span class="pending">Slides <b>TBD</b></span><span class="pending">Readings <b>TBD</b></span></div>
+    </div>
+
+  </li><li class="event lecture" id="lecture-24" data-types="lectures" data-owner="multimodal" data-keywords="Multimodal sensing and AI agents When should smart glasses switch on a reading light? Combine head motion with a camera view to identify the lamp. Check permission before sending a command or asking the wearer for confirmation. Build a policy that can act, ask or wait. Test the policy on casual glances and deliberate requests. Measure missed requests, unwanted activations and end-to-end latency. April">
+    <div class="row">
+      <div class="date"><time datetime="2027-04-14">Apr 14</time> <span>Wed</span></div>
+      <div class="type"><span>Lecture 24</span></div>
+      <div class="topic"><a href="multimodal.html#session-24" >AI agents that decide when to act<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+      <div class="materials"><span class="pending">Slides <b>TBD</b></span><span class="pending">Readings <b>TBD</b></span></div>
+    </div>
+
+  </li><li class="event project"  data-types="project" data-owner="" data-keywords=" ">
+    <div class="row">
+      <div class="date"><span>TBD</span></div>
+      <div class="type"><span>Project</span></div>
+      <div class="topic">Presentation sign-up due</div>
+      <div class="materials"><a href="project.html#milestones" >Project<svg class="i i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+    </div>
+
+  </li><li class="event lecture" id="lecture-25" data-types="lectures  project" data-owner="" data-keywords="Project April">
+    <div class="row">
+      <div class="date"><time datetime="2027-04-19">Apr 19</time> <span>Mon</span></div>
+      <div class="type"><span>Lecture 25</span></div>
+      <div class="topic">Final project presentations · Session 1</div>
+      <div class="materials"><a href="project.html#milestones" >Project<svg class="i i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+    </div>
+
+  </li><li class="event lecture" id="lecture-26" data-types="lectures  project" data-owner="" data-keywords="Project April">
+    <div class="row">
+      <div class="date"><time datetime="2027-04-21">Apr 21</time> <span>Wed</span></div>
+      <div class="type"><span>Lecture 26</span></div>
+      <div class="topic">Final project presentations · Session 2</div>
+      <div class="materials"><a href="project.html#milestones" >Project<svg class="i i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+    </div>
+
+  </li><li class="event lecture" id="lecture-27" data-types="lectures  project" data-owner="" data-keywords="Project April">
+    <div class="row">
+      <div class="date"><time datetime="2027-04-26">Apr 26</time> <span>Mon</span></div>
+      <div class="type"><span>Lecture 27</span></div>
+      <div class="topic">Final project presentations · Session 3</div>
+      <div class="materials"><a href="project.html#milestones" >Project<svg class="i i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+    </div>
+
+  </li><li class="event project"  data-types="project" data-owner="" data-keywords=" ">
+    <div class="row">
+      <div class="date"><span>TBD</span></div>
+      <div class="type"><span>Project</span></div>
+      <div class="topic">Class expo</div>
+      <div class="materials"><a href="project.html#milestones" >Project<svg class="i i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+    </div>
+
+  </li><li class="event project"  data-types="project" data-owner="" data-keywords=" ">
+    <div class="row">
+      <div class="date"><span>TBD</span></div>
+      <div class="type"><span>Project</span></div>
+      <div class="topic">Final report due</div>
+      <div class="materials"><a href="project.html#milestones" >Project<svg class="i i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+    </div>
+
+  </li></ol>
+    <div class="empty" hidden>No matches. <button type="button">Clear filters</button></div><span class="sr" role="status"></span>
+  </main>
+  <footer><div class="wrap">
+    <a class="brand" href="./"><img src="../assets/block-m.svg" alt="Michigan" width="36" height="26"><span>EECS 498/598-010</span></a>
+    <div><a href="../assets/credits.txt">3D credits</a><a href="https://drive.google.com/file/d/1ML2ZedFtGdkJU-Vi2UB76OBozTCm3yBr/view?usp=drive_open" target="_blank" rel="noopener noreferrer">Course listing<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a><a href="https://ro.umich.edu/sites/default/files/calendar/pdfs/Cal_2026-2027.pdf" target="_blank" rel="noopener noreferrer">Academic calendar<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a><a href="https://ambient-intelligence-lab-umich-eecs.github.io/ami_lab_website/" target="_blank" rel="noopener noreferrer">Ambient Intelligence Lab<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+    <a href="#top" aria-label="Back to top"><svg class="i i-top" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a>
+  </div></footer>
+</body>
+</html>

@@ -2,8 +2,10 @@
   {
     "number": 1,
     "date": "2027-01-13",
-    "title": "Introduction to computational sensors on MWIoT",
-    "group": "Introduction"
+    "title": "From a hand wave to a device response",
+    "group": "Introduction",
+    "intro": "Follow a gesture from physical signal to sensor, model and feedback. Compare a simple threshold with a learned classifier and plan how to test the system with new users.",
+    "slides": null
   },
   {
     "kind": "break",
@@ -13,18 +15,22 @@
   {
     "number": 2,
     "date": "2027-01-20",
-    "title": "Acoustic sensing of human activity",
-    "group": "Acoustic signals",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3Ae09decdc-9cb2-481e-8237-044626f7daf4%3ALecture1.pdf?table=block&id=2dc91df3-f42a-81a0-893a-c31a8c49fd71&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
-    "slidesYear": 2026
+    "module": "acoustic",
+    "title": "Microphones and everyday sound",
+    "case": "Can a phone tell when a kettle boils?",
+    "basic": "Trace air pressure through a MEMS microphone, sampling and a time–frequency representation. Compare airborne sound with a hydrophone recording.",
+    "ml": "Train a sound-event detector and test it in an unfamiliar kitchen. Measure how much speech information the features retain.",
+    "slides": null
   },
   {
     "number": 3,
     "date": "2027-01-25",
-    "title": "Ultrasound sensing with everyday audio systems",
-    "group": "Acoustic signals",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3Ab8b19162-4c0f-466b-8bae-a2dd62d19ee3%3ALecture2.pdf?table=block&id=2dc91df3-f42a-81ba-9d79-fee324fff313&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
-    "slidesYear": 2026
+    "module": "acoustic",
+    "title": "Microphone arrays and acoustic metasurfaces",
+    "case": "Which person at a crowded table is speaking?",
+    "basic": "Use arrival-time differences across microphones to steer a beam. Compare the spatial cues a passive acoustic metasurface can encode at one microphone.",
+    "ml": "Estimate sound direction and separate the target voice. Test whether the separation still works after moving the listener.",
+    "slides": null
   },
   {
     "kind": "assignment",
@@ -35,42 +41,52 @@
   {
     "number": 4,
     "date": "2027-01-27",
-    "title": "Speech processing on the edge",
-    "group": "Acoustic signals",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3A5a27d7fb-1c4a-46ad-a47d-2cd259dbe53e%3ALecture3.pdf?table=block&id=2dc91df3-f42a-81bf-93fa-d2a298e47461&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
-    "slidesYear": 2026
+    "module": "acoustic",
+    "title": "Voice pickup and speech enhancement",
+    "case": "Can an earbud isolate its wearer’s voice on a windy street?",
+    "basic": "Compare an air microphone with a voice pickup unit (VPU) that senses vibrations through contact with the wearer.",
+    "ml": "Fuse the signals for speech enhancement and evaluate speech quality, latency and sensitivity to fit on the ear.",
+    "slides": null
   },
   {
     "number": 5,
     "date": "2027-02-01",
-    "title": "Adversarial attacks on speech processing",
-    "group": "Acoustic signals",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3A573c746e-d87e-4911-b066-7f3c20940029%3ALecture4.pdf?table=block&id=2dc91df3-f42a-81f5-9b6d-d2efb443e7b3&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
-    "slidesYear": 2026
+    "module": "acoustic",
+    "title": "Active sonar with a loudspeaker and microphone",
+    "case": "Can a laptop change pages with a wave?",
+    "basic": "Use playback and recording for active sonar. Relate echo delay, phase and Doppler shift to distance and relative motion.",
+    "ml": "Recognize swipes from echo sequences and compare the learned model with a hand-designed detector in a second room.",
+    "slides": null
   },
   {
     "number": 6,
     "date": "2027-02-03",
-    "title": "Speech injection and eavesdropping",
-    "group": "Acoustic signals",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3A1357e3f5-d1cb-438a-ac4d-b737f09888ef%3ALecture5.pdf?table=block&id=2dc91df3-f42a-817a-8fcc-d832c60d0577&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
-    "slidesYear": 2026
+    "module": "acoustic",
+    "title": "Spatial sound and ultrasound arrays",
+    "case": "How can a device put sound at one ear or a tactile cue in midair?",
+    "basic": "Drive multiple emitters with different delays to steer or focus sound. Contrast audible loudspeaker playback with a phased ultrasound transducer array.",
+    "ml": "Use tracked positions to select a focus and a learned source separator to isolate a talker. Measure leakage away from the target.",
+    "slides": null
   },
   {
     "number": 7,
     "date": "2027-02-08",
-    "title": "Spatial sound and sound generation",
-    "group": "Acoustic signals",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3A5168fbe9-9fce-456e-9f70-01bb6af2d43c%3ALecture6.pdf?table=block&id=2dc91df3-f42a-810b-ace0-d6c7ab372c5d&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
-    "slidesYear": 2026
+    "module": "optical",
+    "title": "RGB and monochrome cameras at the edge",
+    "case": "Can a phone recognize objects on a limited power budget?",
+    "basic": "Trace photons through a lens and pixel array. Compare exposure, noise, color sampling and monochrome intensity.",
+    "ml": "Use a compact detector and compare accuracy, latency and energy across resolutions and frame rates.",
+    "slides": null
   },
   {
     "number": 8,
     "date": "2027-02-10",
-    "title": "New audio sensors",
-    "group": "Acoustic signals",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3Aead83b73-94e6-44d4-9bcd-59bd8ab58427%3ALecture7.pdf?table=block&id=2dc91df3-f42a-81a6-a675-c5c3ddf58eff&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
-    "slidesYear": 2026
+    "module": "optical",
+    "title": "Event cameras and fast motion",
+    "case": "How fast is a spinning propeller turning?",
+    "basic": "Compare the frames of a conventional camera with the asynchronous brightness changes reported by an event camera.",
+    "ml": "Estimate rotational speed from event streams and test the estimator in flickering light and motion blur.",
+    "slides": null
   },
   {
     "kind": "assignment",
@@ -87,47 +103,57 @@
   {
     "number": 9,
     "date": "2027-02-15",
-    "title": "Image processing on the edge",
-    "group": "Image and video",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3A26a10cb9-3170-4aea-8007-24108cae829a%3ALecture8.pdf?table=block&id=2dc91df3-f42a-813d-9b0d-ca70c49d6a2b&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
-    "slidesYear": 2026
+    "module": "optical",
+    "title": "Infrared and multispectral imaging",
+    "case": "Can two identical-looking plastics go in different recycling bins?",
+    "basic": "Compare visible color, reflected near-infrared light and emitted thermal infrared radiation. Measure one sample across several bands.",
+    "ml": "Classify materials from spectral features and test how errors change with illumination, surface finish and camera distance.",
+    "slides": null
   },
   {
     "number": 10,
     "date": "2027-02-17",
-    "title": "Video analytics",
-    "group": "Image and video",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3Ae5b54ce6-809c-431f-a6d2-86c528fc3566%3ALecture9.pdf?table=block&id=2dc91df3-f42a-81e8-bfab-c41b56124972&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
-    "slidesYear": 2026
+    "module": "optical",
+    "title": "Depth cameras, Face ID and LiDAR",
+    "case": "How can a phone distinguish a surface from its photograph?",
+    "basic": "Compare stereo disparity, the infrared dot projection used in TrueDepth and light travel time measured by a depth sensor or LiDAR.",
+    "ml": "Recover a 3D shape from sparse returns and detect objects in point clouds. Inspect failure cases on dark and reflective materials.",
+    "slides": null
   },
   {
     "number": 11,
     "date": "2027-02-22",
-    "title": "Protecting visual privacy",
-    "group": "Image and video",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3Ac1024c9d-d9c5-4754-9455-f2d84748e37b%3ALecture10.pdf?table=block&id=2dc91df3-f42a-81bf-a66f-e27c5cb2fbb9&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
-    "slidesYear": 2026
+    "module": "optical",
+    "title": "Screens, light sensors and visual privacy",
+    "case": "Can a display track attention without streaming video?",
+    "basic": "Use a screen or LED as a controllable light source and a photodiode as a receiver. Explore gaze cues and the geometry of moiré patterns.",
+    "ml": "Estimate gaze from sparse light measurements. Compare performance and privacy exposure against a camera-based baseline.",
+    "slides": null
   },
   {
     "number": 12,
     "date": "2027-02-24",
-    "title": "Event cameras and monochrome cameras",
-    "group": "Image and video",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3A36b9a4d0-ab3c-4431-9bb8-6b042aa0a32c%3ALecture11.pdf?table=block&id=2dc91df3-f42a-8127-904e-d9aee127ca0b&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
-    "slidesYear": 2026
+    "module": "mechanical",
+    "title": "IMUs and motion recognition",
+    "case": "Can a sensor on a shoe distinguish a step from a weight shift?",
+    "basic": "Combine accelerometer and gyroscope streams from an IMU. Relate orientation, specific force and drift to familiar step counters.",
+    "ml": "Compare feature thresholds with a learned time-series representation on unseen people, activities and device placements.",
+    "slides": null
   },
   {
     "number": 13,
     "date": "2027-03-01",
-    "title": "Moiré patterns and light sensors",
-    "group": "Image and video",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3A0d359ae5-62e1-48d0-a18e-b90578ce6d53%3ALecture12.pdf?table=block&id=2dc91df3-f42a-81ee-a9a1-f42f4ffc5f63&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
-    "slidesYear": 2026
+    "module": "mechanical",
+    "title": "Vibration, contact sensing and haptics",
+    "case": "Can a surface tell where it was tapped?",
+    "basic": "Compare a geophone on a floor, a piezoelectric pickup on a desk and a VPU in an earbud. Use a haptic actuator as a repeatable vibration source.",
+    "ml": "Localize impacts from arrival times, then learn a classifier for taps and footsteps. Test on another surface and watch for changes in coupling.",
+    "slides": null
   },
   {
     "number": 14,
     "date": "2027-03-03",
-    "title": "Midterm elevator pitches",
+    "title": "Midterm elevator pitch",
     "presentation": true
   },
   {
@@ -150,18 +176,22 @@
   {
     "number": 15,
     "date": "2027-03-15",
-    "title": "Inertial measurement units (IMUs)",
-    "group": "Inertial sensors",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3Ac119e4be-9f8a-4733-a3fc-1cab22d39137%3ALecture13.pdf?table=block&id=2dc91df3-f42a-81b3-a0d8-ccfba217cd59&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
-    "slidesYear": 2026
+    "module": "radio",
+    "title": "GPS and Bluetooth positioning",
+    "case": "Why does navigation drift at a building entrance?",
+    "basic": "Contrast satellite pseudoranges from a GPS receiver with signal strength from Bluetooth Low Energy beacons. Identify reflected paths.",
+    "ml": "Estimate location from signal fingerprints and compare accuracy across the outdoor-to-indoor transition.",
+    "slides": null
   },
   {
     "number": 16,
     "date": "2027-03-17",
-    "title": "Repurposing IMU signals",
-    "group": "Inertial sensors",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3A9ff01d86-de63-4cf1-8e76-5fd633f1cd9e%3ALecture14.pdf?table=block&id=2dc91df3-f42a-819e-97b0-f1ddc37bb29d&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
-    "slidesYear": 2026
+    "module": "radio",
+    "title": "Wi-Fi channels and UWB ranging",
+    "case": "Can a radio locate a moving tag behind furniture?",
+    "basic": "Use Wi-Fi channel state information (CSI) to examine multipath. Compare it with ultra-wideband (UWB) time-of-flight measurements.",
+    "ml": "Estimate position or motion from channel changes. Evaluate a learned correction for obstructed range measurements in a new room.",
+    "slides": null
   },
   {
     "kind": "project",
@@ -172,42 +202,52 @@
   {
     "number": 17,
     "date": "2027-03-22",
-    "title": "Smartphone health sensing",
-    "group": "Biosensors",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3Aa5df2739-e279-4444-a7e6-21f831a37911%3ALecture15.pdf?table=block&id=2dc91df3-f42a-81f8-a2c8-d102366fa852&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
-    "slidesYear": 2026
+    "module": "radio",
+    "title": "Millimeter-wave radar and terahertz sensing",
+    "case": "Can a radio distinguish a gesture or identify a material?",
+    "basic": "Read range and Doppler from mmWave radar chirps. Compare with terahertz (THz) spectra from different materials.",
+    "ml": "Train separate classifiers for gesture maps and material spectra. Test which information survives a change in angle or distance.",
+    "slides": null
   },
   {
     "number": 18,
     "date": "2027-03-24",
-    "title": "Wearable health sensing",
-    "group": "Biosensors",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3A3b6cb4ee-6680-4734-887a-c3d0cede4b88%3ALecture16.pdf?table=block&id=2dc91df3-f42a-81cb-800f-d9225d34cb7e&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
-    "slidesYear": 2026
+    "module": "magnetic",
+    "title": "Magnetometers and indoor navigation",
+    "case": "Can a phone recognize a corridor without GPS?",
+    "basic": "Start with compass heading and three-axis field measurements. Compare Hall-effect and magnetoresistive sensors, bias and magnetic interference.",
+    "ml": "Match magnetic fingerprints to a route. Hold out a phone model or a walking direction to test whether the map transfers.",
+    "slides": null
   },
   {
     "number": 19,
     "date": "2027-03-29",
-    "title": "Health sensing with earables",
-    "group": "Biosensors",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3A2217cd13-5237-4f8c-bf0e-9e99a297aa1e%3ALecture17.pdf?table=block&id=2dc91df3-f42a-8152-be08-edfea7b41d05&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
-    "slidesYear": 2026
+    "module": "magnetic",
+    "title": "Coil tracking and magnetic interaction",
+    "case": "Can a ring trace a letter when a camera cannot see it?",
+    "basic": "Compare permanent magnets with driven transmitter coils. Measure how orientation and distance affect pickup coils at the wrist.",
+    "ml": "Fit a magnetic field model, then decode gestures from the estimated trajectory. Test near metal and with another wearer.",
+    "slides": null
   },
   {
     "number": 20,
     "date": "2027-03-31",
-    "title": "GPS positioning",
-    "group": "Tracking and localization",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3Ae072830c-ccc9-4815-83a8-0806f5a4457d%3ALecture18.pdf?table=block&id=2dc91df3-f42a-8153-827d-f0e1c9748db2&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
-    "slidesYear": 2026
+    "module": "physiological",
+    "title": "Optical pulse sensing with PPG",
+    "case": "Can a watch estimate pulse rate while its wearer runs?",
+    "basic": "Trace light from an LED to a photodiode. Inspect a photoplethysmography (PPG) waveform alongside wrist acceleration.",
+    "ml": "Compare peak counting with a motion-aware estimator. Evaluate signal quality and errors across people and activities.",
+    "slides": null
   },
   {
     "number": 21,
     "date": "2027-04-05",
-    "title": "Bluetooth, Wi-Fi and ultra-wideband (UWB)",
-    "group": "Tracking and localization",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3A70ee8508-b6c0-442c-ab07-acae0590c170%3ALecture19.pdf?table=block&id=2dc91df3-f42a-811f-a2c5-d33424290998&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
-    "slidesYear": 2026
+    "module": "physiological",
+    "title": "ExG signals and wearable interfaces",
+    "case": "Can a wristband recognize a pinch before a camera sees it?",
+    "basic": "Compare electrode measurements of heart (ECG), muscle (EMG), brain (EEG) and eye (EOG) activity. Examine placement and common-mode noise.",
+    "ml": "Decode hand gestures from surface EMG and test across wearers and sessions. Compare performance before and after electrode repositioning.",
+    "slides": null
   },
   {
     "kind": "project",
@@ -224,24 +264,32 @@
   {
     "number": 22,
     "date": "2027-04-07",
-    "title": "Sound localization",
-    "group": "Tracking and localization",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3Af9a45c4f-8c41-4d29-917d-fb3cb19b2ecb%3ALecture20.pdf?table=block&id=2dc91df3-f42a-8127-9199-c1d04dceda0a&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
-    "slidesYear": 2026
+    "module": "multimodal",
+    "title": "Sensor fusion and missing modalities",
+    "case": "Can a wearable recognize a commute when the microphone is off?",
+    "basic": "Align audio, inertial and location samples with different time stamps and sampling rates. Contrast early feature fusion with late decision fusion.",
+    "ml": "Train a multimodal activity model. Remove one stream at a time and measure how much each signal contributes.",
+    "slides": null
   },
   {
     "number": 23,
     "date": "2027-04-12",
-    "title": "Multimodal human activity recognition",
-    "group": "Multimodal sensing and language models",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3A1309e4b6-c224-4d42-b58b-7d57e54263f9%3ALecture21.pdf?table=block&id=2dc91df3-f42a-8185-96ba-ca8799139a10&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
-    "slidesYear": 2026
+    "module": "multimodal",
+    "title": "From sensor streams to language",
+    "case": "Can an assistant describe what just happened?",
+    "basic": "Segment motion into windows and connect sensor features to text labels. Identify what the recorded signals cannot establish.",
+    "ml": "Compare a classifier with a sensor–language model on unseen activities. Check each generated description against the evidence in its time window.",
+    "slides": null
   },
   {
     "number": 24,
     "date": "2027-04-14",
-    "title": "Large language models on MWIoT",
-    "group": "Multimodal sensing and language models"
+    "module": "multimodal",
+    "title": "AI agents that decide when to act",
+    "case": "When should smart glasses switch on a reading light?",
+    "basic": "Combine head motion with a camera view to identify the lamp. Check permission before sending a command or asking the wearer for confirmation.",
+    "ml": "Build a policy that can act, ask or wait. Test the policy on casual glances and deliberate requests. Measure missed requests, unwanted activations and end-to-end latency.",
+    "slides": null
   },
   {
     "kind": "project",
@@ -252,19 +300,19 @@
   {
     "number": 25,
     "date": "2027-04-19",
-    "title": "Project presentations · Session 1",
+    "title": "Final project presentations · Session 1",
     "group": "Project"
   },
   {
     "number": 26,
     "date": "2027-04-21",
-    "title": "Project presentations · Session 2",
+    "title": "Final project presentations · Session 2",
     "group": "Project"
   },
   {
     "number": 27,
     "date": "2027-04-26",
-    "title": "Project presentations · Session 3",
+    "title": "Final project presentations · Session 3",
     "group": "Project"
   },
   {

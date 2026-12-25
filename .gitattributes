@@ -1,3 +1,6 @@
 *.ics -text whitespace=cr-at-eol
 docs/assets/viewer.js linguist-generated -whitespace
 docs/**/*.html linguist-generated
+docs/assets/shared-*.js linguist-generated -whitespace
+docs/assets/carousel.js linguist-generated -whitespace
+docs/assets/film.js linguist-generated -whitespace

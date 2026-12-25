@@ -1,139 +1,7 @@
-// A parametric watch. XZ is the face plane and Y is the assembly axis.
 import * as T from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import {PI,tau,rect,flat,navy,gold,ice,cyan,metal,glass,chip,aluminum,contacts,edge,ceramic,Layer,texture} from './parts.js';
 
-const PI = Math.PI,
-  tau = 2 * PI;
-const flat = (color) => new T.MeshBasicMaterial({ color });
-const navy = flat(0x041027),
-  gold = flat(0xffca14),
-  ice = flat(0x95ecff),
-  cyan = flat(0x13b8ff);
-
-// Analytic studio lighting. Broad blue softboxes and narrow strip lights
-// reflected in the curved bevels give motion cues without a downloaded HDRI.
-function alloy(color, spec = 1) {
-  return new T.ShaderMaterial({
-    uniforms: { tint: { value: new T.Color(color) }, shine: { value: spec } },
-    vertexShader: `
-      varying vec3 n;
-      varying vec3 p;
-      void main() {
-        n = normalMatrix * normal;
-        vec4 v = modelViewMatrix * vec4(position, 1.);
-        p = v.xyz;
-        gl_Position = projectionMatrix * v;
-      }`,
-    fragmentShader: `
-      uniform vec3 tint;
-      uniform float shine;
-      varying vec3 n;
-      varying vec3 p;
-      float strip(float x, float w) { return exp(-x*x/(w*w)); }
-      void main() {
-        vec3 N = normalize(n);
-        vec3 r = reflect(vec3(0,0,-1),N);
-        float edge = pow(1.-max(N.z,0.),3.);
-        float x = p.x + r.x*.72 + p.y*.11;
-        float soft = .09 + .75*strip(x+.45,.86) + .37*strip(x-1.45,.6) + .52*max(N.y,0.);
-        float light = .42*strip(x+1.83,.26) + .68*strip(x-.51,.14)
-                    + .32*strip(x-2.,.12) + .11*strip(x+.15,.55);
-        float line = strip(r.y-.76,.12)*(.52+.5*sin(5.2*x)) + strip(r.y+.36,.06)*.3;
-        vec3 blue = vec3(.06,.33,1.);
-        vec3 silver = vec3(.65,.84,1.);
-        vec3 c = tint * soft + shine * (silver*(light*.51 + line) + edge*blue*1.8
-          + blue*strip(p.x+1.1,.25)*.38 + vec3(.06,.20,.58)*strip(x+1.5,.25));
-        gl_FragColor = vec4(c, 1.);
-        #include <colorspace_fragment>
-      }`,
-  });
-}
-const metal = alloy(0x182e57, 0.62),
-  glass = alloy(0x091429, 0.54),
-  chip = alloy(0x0c1930, 0.083);
-const aluminum = alloy(0x5981c4, 0.85),
-  contacts = alloy(0xffaf20, 0.53);
-const edge = alloy(0x197bef, 1.6),
-  ceramic = alloy(0x12274b, 0.21);
-
-function rect(w, h, r, hole = false) {
-  const a = w / 2,
-    b = h / 2;
-  const path = hole ? new T.Path() : new T.Shape();
-  path.moveTo(-a + r, -b);
-  path.lineTo(a - r, -b);
-  path.absarc(a - r, -b + r, r, -PI / 2, 0);
-  path.lineTo(a, b - r);
-  path.absarc(a - r, b - r, r, 0, PI / 2);
-  path.lineTo(-a + r, b);
-  path.absarc(-a + r, b - r, r, PI / 2, PI);
-  path.lineTo(-a, -b + r);
-  path.absarc(-a + r, -b + r, r, PI, PI * 1.5);
-  return path;
-}
-
-// Batch the many small components by material once per layer.
-class Layer extends T.Group {
-  batches = new Map();
-  part(geo, mat, x = 0, y = 0, z = 0) {
-    const g = geo.index ? geo.toNonIndexed() : geo;
-    g.translate(x, y, z);
-    if (!this.batches.has(mat)) this.batches.set(mat, []);
-    this.batches.get(mat).push(g);
-  }
-  body(w, d, r, h, mat, y, bevel = 0.013, inset = 0, x = 0, z = 0) {
-    const shape = rect(w - 2 * bevel, d - 2 * bevel, r - bevel);
-    if (inset)
-      shape.holes.push(
-        rect(w - 2 * inset + 2 * bevel, d - 2 * inset + 2 * bevel, r - inset + bevel, true),
-      );
-    const g = new T.ExtrudeGeometry(shape, {
-      depth: h - 2 * bevel,
-      bevelEnabled: !!bevel,
-      bevelThickness: bevel,
-      bevelSize: bevel,
-      bevelSegments: 4,
-      curveSegments: 12,
-    });
-    g.rotateX(-PI / 2);
-    this.part(g, mat, x, y - h / 2 + bevel, z);
-  }
-  box(w, h, d, mat, x, y, z) {
-    this.part(new T.BoxGeometry(w, h, d), mat, x, y, z);
-  }
-  disc(r, h, mat, y, x = 0, z = 0) {
-    this.part(new T.CylinderGeometry(r, r, h, r < 0.1 ? 12 : 72), mat, x, y, z);
-  }
-  ring(r, width, mat, y, x = 0, z = 0) {
-    this.part(new T.TorusGeometry(r, width, 8, r < 0.1 ? 16 : 80).rotateX(-PI / 2), mat, x, y, z);
-  }
-  face(w, r, y, material) {
-    const g = new T.ShapeGeometry(rect(w, w, r), 24);
-    const { position, uv } = g.attributes;
-    for (let i = 0; i < position.count; i++)
-      uv.setXY(i, position.getX(i) / w + 0.5, position.getY(i) / w + 0.5);
-    this.part(g.rotateX(-PI / 2), material, 0, y, 0);
-  }
-  finish() {
-    for (const [mat, batch] of this.batches) this.add(new T.Mesh(mergeGeometries(batch), mat));
-    this.batches.clear();
-    return this;
-  }
-}
-
-function texture(n, draw) {
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = n;
-  const c = canvas.getContext('2d');
-  c.translate(n / 2, n / 2);
-  draw(c);
-  const map = new T.CanvasTexture(canvas);
-  map.colorSpace = T.SRGBColorSpace;
-  map.anisotropy = 4;
-  return new T.MeshBasicMaterial({ map });
-}
-
-function display() {
+function display(ppg=false) {
   const top = new Layer();
   top.body(3, 3, 0.69, 0.21, metal, -0.015, 0.057);
   top.body(3.012, 3.012, 0.696, 0.022, edge, 0.037, 0.006);
@@ -181,11 +49,12 @@ function display() {
   const pulse = new T.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    uniforms: { time: { value: 0 } },
+    uniforms: { ppg:{value:ppg}, time: { value: 0 } },
     vertexShader: `varying vec2 pos;
     void main(){pos=uv-.5; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader: `varying vec2 pos;
       uniform float time;
+      uniform bool ppg;
       // Distance to a polyline keeps even the steep part of the
       // trace crisp on a tilted display or a small viewport.
       float segment(vec2 p, vec2 a, vec2 b) {
@@ -207,6 +76,14 @@ function display() {
         d=min(d,segment(q,vec2(.162,0.),vec2(.239,.091)));
         d=min(d,segment(q,vec2(.239,.091),vec2(.324,0.)));
         d=min(d,segment(q,vec2(.324,0.),vec2(.51,0.)));
+        if (ppg) {
+          float u=fract(p.x*3.1+.162*time);
+          // Stylized systolic upstroke, dicrotic notch and diastolic peak.
+          float value = .35*exp(-pow(abs((u-.245)/(u<.245?.094:.191)),2.))
+                       +.118*exp(-pow(abs((u-.575)/.138),2.))-.13;
+          d=abs(q.y-value)/clamp(length(vec2(dFdx(value),dFdy(value)))/
+            max(.001,length(vec2(dFdx(q.y),dFdy(q.y)))),1.,3.);
+        }
         float bright=1.-smoothstep(.395,.59,abs(p.x));
         float core = 1.-smoothstep(.007,.018,d);
         float light=core+.62*exp(-d*37.);
@@ -304,7 +181,7 @@ function board() {
   return mid.finish();
 }
 
-function housing() {
+function housing(ppg=false) {
   const base = new Layer();
   base.body(3.075, 3.075, 0.71, 0.28, metal, -0.16, 0.112);
   base.body(3.096, 3.096, 0.72, 0.37, metal, 0.001, 0.062, 0.19);
@@ -326,8 +203,8 @@ function housing() {
   const glowMat = texture(128, (c) => {
     let g = c.createRadialGradient(0, 0, 1, 0, 0, 64);
     g.addColorStop(0, '#fbffff');
-    g.addColorStop(0.18, '#00eeff');
-    g.addColorStop(0.45, '#0099ff80');
+    g.addColorStop(0.18, ppg?'#39ff9c':'#00eeff');
+    g.addColorStop(0.45,ppg?'#04ff8a77':'#0099ff80');
     g.addColorStop(1, '#0077ff00');
     c.fillStyle = g;
     c.fillRect(-64, -64, 128, 128);
@@ -394,7 +271,8 @@ function housing() {
 export function makeInstrument(view) {
   const root = new T.Group();
   const single = { assignments: board, readings: display, project: housing }[view];
-  const parts = single ? [single()] : [display(), board(), housing()];
+  const optical = view === 'physiological';
+  const parts = single ? [single()] : [display(optical), board(), housing(optical)];
   parts.forEach((p) => root.add(p));
   const closed = view === 'syllabus';
   let rim;

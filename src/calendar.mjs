@@ -31,7 +31,7 @@ function fold(line) {
   let length = 0;
   for (const char of line) {
     const bytes = Buffer.byteLength(char);
-    if (length + bytes > 75) {
+    if (length + bytes > 75 || (char === ' ' && length >= 72)) {
       output += '\r\n ';
       length = 1;
     }
@@ -62,9 +62,10 @@ export function buildCalendar(term, lectures) {
       'BEGIN:VEVENT',
       `UID:mwiot-${term.year}-lecture-${number}@${url.hostname}`,
       `DTSTAMP:${stamp}`,
+      `SEQUENCE:${term.calendarRevision ?? 0}`,
       `DTSTART;TZID=${zone}:${localTime(term.start)}`,
       `DTEND;TZID=${zone}:${localTime(term.end)}`,
-      `SUMMARY:${escapeText(term.code)} · Lecture ${number}`,
+      `SUMMARY:${escapeText(term.code)} · ${number}. ${escapeText(title)}`,
       `LOCATION:${escapeText(term.location)}`,
       `DESCRIPTION:${escapeText(description)}`,
       `URL:${url}`,

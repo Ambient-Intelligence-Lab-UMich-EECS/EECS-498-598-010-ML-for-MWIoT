@@ -1,4 +1,10 @@
 @font-face {
+  font-family: Oxanium;
+  src: url(oxanium.woff2) format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
   font-family: Inter;
   src: url(inter.woff2) format('woff2');
   font-weight: 100 900;
@@ -118,6 +124,7 @@ header {
 .bar,
 .brand,
 .bar nav,
+span.terms,
 .terms summary,
 .term-list a,
 .facts,
@@ -157,7 +164,7 @@ footer .wrap > div {
   align-self: stretch;
   gap: clamp(16px, 2.35vw, 40px);
 }
-.bar nav a {
+.bar nav > a {
   position: relative;
   align-content: center;
   height: 100%;
@@ -165,11 +172,11 @@ footer .wrap > div {
   font-weight: 510;
   color: #c6d3e2;
 }
-.bar nav a[aria-current],
-.bar nav a:hover {
+.bar nav > a[aria-current],
+.bar nav > a:hover {
   color: white;
 }
-.bar nav a::after {
+.bar nav > a::after {
   position: absolute;
   content: '';
   inset: auto 0 -1px;
@@ -178,7 +185,7 @@ footer .wrap > div {
   transform: scaleX(0);
   transition: transform 0.2s;
 }
-.bar nav :is(a[aria-current], a:hover)::after {
+.bar nav > :is(a[aria-current], a:hover)::after {
   transform: scaleX(1);
 }
 .terms {
@@ -186,6 +193,13 @@ footer .wrap > div {
   flex: none;
   font-size: 14px;
   font-weight: 540;
+}
+span.terms {
+  gap: 9px;
+  color: #e0eafa;
+}
+span.terms .i {
+  color: var(--maize);
 }
 .terms summary {
   list-style: none;
@@ -301,11 +315,15 @@ summary::-webkit-details-marker {
   gap: 13px;
   letter-spacing: 0.13em;
 }
-.eyebrow:before {
+.eyebrow::before {
   content: '';
-  height: 2px;
-  width: 32px;
-  background: var(--maize);
+  flex: none;
+  width: 3em;
+  height: 1em;
+  background:
+    repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 12px),
+    repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 6px) bottom / 100% 50% no-repeat;
+  transform-origin: bottom;
 }
 .eyebrow b {
   width: 4px;
@@ -314,17 +332,91 @@ summary::-webkit-details-marker {
   background: currentColor;
 }
 h1 {
-  font-size: clamp(40px, 4.52vw, 65px);
-  line-height: 1.065;
-  letter-spacing: -0.054em;
-  font-weight: 665;
-  margin: 23px 0 0;
+  font-family: Oxanium, Inter, sans-serif;
+  font-size: clamp(40px, 4.6vw, 66px);
+  line-height: 1.075;
+  letter-spacing: -0.038em;
+  font-weight: 620;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  margin: 26px 0 0;
 }
-h1 span {
-  font-weight: 560;
+.title-line {
+  display: block;
+  --trace: #58eaff;
+  --peak: white;
+}
+.title-sensors {
   color: var(--maize);
-  font-size: 0.85em;
-  letter-spacing: -0.046em;
+}
+.title-context {
+  font-weight: 440;
+  color: #c6ddf6;
+  font-size: 0.715em;
+  line-height: 1.17;
+  margin-top: 0.18em;
+  letter-spacing: -0.025em;
+}
+.title-word {
+  white-space: nowrap;
+}
+.title-word > span {
+  display: inline-block;
+}
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .title-word > span {
+    animation: dial-in 850ms linear var(--delay) backwards;
+  }
+  /* The short second pass only runs alongside a player with a pause control. */
+  .banner:has(.ready) .title-sensors .title-word > span {
+    animation:
+      dial-in 850ms linear var(--delay) backwards,
+      signal 7s ease-in-out calc(5s + var(--delay)) infinite;
+  }
+  .banner:has(.paused) .title-sensors .title-word > span {
+    animation-play-state: running, paused;
+  }
+  .eyebrow::before {
+    animation: mark-scale 650ms ease-out;
+  }
+  @keyframes mark-scale {
+    from { transform: scaleY(0); }
+    60% { transform: scaleY(1.3); }
+  }
+  @keyframes dial-in {
+    0% {
+      opacity: 0;
+      transform: perspective(3em) translateY(.55em) rotateX(-92deg);
+    }
+    0%, 35% {
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: .017em var(--trace);
+      text-shadow: none;
+    }
+    25% { opacity: 1; }
+    38% {
+      transform: perspective(3em) translateY(-.04em) rotateX(12deg);
+    }
+    53% {
+      -webkit-text-fill-color: var(--trace);
+      -webkit-text-stroke: 0 transparent;
+      text-shadow: 0 0 .22em var(--trace);
+    }
+    68% { -webkit-text-fill-color: var(--peak); }
+    65%, 100% { transform: perspective(3em) translateY(0) rotateX(0); }
+    90%, 100% {
+      -webkit-text-fill-color: currentColor;
+      text-shadow: none;
+    }
+  }
+  @keyframes signal {
+    3% {
+      color: var(--peak);
+      transform: translateY(-.07em);
+      text-shadow: 0 0 .22em currentColor;
+    }
+    6%, 100% { color: inherit; transform: none; text-shadow: none; }
+  }
 }
 .facts {
   margin-top: 30px;
@@ -406,6 +498,32 @@ footer a:not(.brand):hover {
   margin-left: -5%;
   min-height: 255px;
 }
+[data-page='schedule'] .banner:not(.gallery) {
+  background:
+    radial-gradient(ellipse 36% 85% at 76% 48%, #0b4178, transparent),
+    linear-gradient(107deg, #031327, #051e3a);
+}
+.dial {
+  display: none;
+  position: absolute;
+  width: 100%;
+  height: calc(100% - 34px);
+  pointer-events: none;
+  color: #66abde96;
+}
+.ready .dial {
+  display: block;
+}
+body[data-page='schedule'] figcaption {
+  left: 4.55%;
+}
+figcaption .yaw {
+  color: #acd0ed;
+  font: 500 11px var(--mono);
+  letter-spacing: 0.07em;
+  white-space: pre;
+  margin-right: auto;
+}
 .stage canvas,
 .stage img {
   position: absolute;
@@ -430,7 +548,8 @@ body[data-page='schedule'] .stage canvas {
 .stage canvas:active {
   cursor: grabbing;
 }
-.ready img,
+.stage.ready img,
+.exhibit.ready .poster,
 .paused .i-pause,
 .stage:not(.paused) .i-play {
   display: none;
@@ -923,7 +1042,7 @@ footer a[aria-label] {
   .bar {
     gap: 12px;
   }
-  .bar nav a,
+  .bar nav > a,
   .terms {
     font-size: 14px;
   }
@@ -998,14 +1117,14 @@ footer a[aria-label] {
   html:not(.js) .nav-toggle {
     display: none;
   }
-  .bar nav a {
+  .bar nav > a {
     padding: 13px 0;
     font-size: 16px;
   }
-  .bar nav a:after {
+  .bar nav > a:after {
     display: none;
   }
-  .bar nav a[aria-current] {
+  .bar nav > a[aria-current] {
     color: var(--maize);
   }
   .terms {
@@ -1134,8 +1253,8 @@ footer a[aria-label] {
     gap: 9px;
     letter-spacing: 0.08em;
   }
-  .eyebrow:before {
-    width: 21px;
+  .eyebrow::before {
+    width: 2.4em;
   }
 }
 @media (max-width: 700px) {
@@ -1154,10 +1273,13 @@ footer a[aria-label] {
   .brand span {
     padding-left: 10px;
   }
+  span.terms,
+  .terms summary {
+    font-size: 12px;
+  }
   .terms summary {
     padding: 8px;
     gap: 6px;
-    font-size: 12px;
   }
   .terms .i-calendar {
     display: none;
@@ -1179,8 +1301,8 @@ footer a[aria-label] {
     margin-top: 17px;
     line-height: 1.12;
   }
-  h1 span {
-    font-size: 0.858em;
+  .title-context {
+    font-size: 0.78em;
   }
   .hero .facts {
     margin-top: 21px;
@@ -1210,7 +1332,14 @@ footer a[aria-label] {
     margin: 6px auto 0;
     height: clamp(285px, 79vw, 335px);
   }
-  body[data-page='schedule'] .stage canvas {
+  [data-page='schedule'] .banner:not(.gallery) {
+    background: radial-gradient(ellipse 77% 38% at 50% 74%, #0b4178, #031327);
+  }
+  body[data-page='schedule'] figcaption {
+    left: 0;
+  }
+  body[data-page='schedule'] .stage canvas,
+  .dial {
     height: calc(100% - 36px);
   }
   .stage img {
@@ -1416,6 +1545,12 @@ footer a[aria-label] {
   .hero .facts span:last-child {
     padding-left: 8px;
   }
+  .hero-links {
+    gap: 14px;
+  }
+  .primary {
+    padding-inline: 13px;
+  }
   .schedule-head {
     flex-wrap: wrap;
     gap: 11px;
@@ -1466,7 +1601,8 @@ footer a[aria-label] {
   h1 {
     font-size: 22pt;
   }
-  h1 span,
+  .title-sensors,
+  .title-context,
   .eyebrow,
   .facts {
     color: black;
