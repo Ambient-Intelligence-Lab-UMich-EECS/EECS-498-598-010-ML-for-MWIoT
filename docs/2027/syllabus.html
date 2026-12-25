@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Syllabus · EECS 498/598-010 · Winter 2027</title>
+<meta name="description" content="University of Michigan · Machine Learning for Computational Sensors on Mobile, Wearable and IoT. Winter 2027 course syllabus with Ke Sun.">
+<meta name="theme-color" content="#04172f">
+<link rel="icon" href="../assets/block-m.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="../assets/ui.js" defer></script>
+<script type="module" src="../assets/viewer.js"></script>
+</head>
+<body data-page="syllabus">
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="top">
+    <div class="wrap bar">
+      <a class="brand" href="./"><img src="../assets/block-m.svg" alt="Michigan" width="44" height="32"><span>EECS 498/598-010</span></a>
+      <nav id="main-nav" aria-label="Course">
+        <a href="./" >Schedule</a><a href="syllabus.html" aria-current="page">Syllabus</a><a href="assignments.html" >Assignments</a><a href="readings.html" >Readings</a><a href="project.html" >Project</a>
+      </nav>
+      <details class="terms">
+        <summary><svg class="i i-calendar" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Winter 2027<svg class="i i-down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="term-list"><a href="../2027/" >Winter 2027<svg class="i i-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 5 5L20 5"/></svg></a>
+          <a href="https://amilabumich.notion.site/cse498598-010-winter26?v=2dc91df3f42a819f92de000c4de826a1&amp;pvs=74" target="_blank" rel="noopener noreferrer">Winter 2026<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+      </details>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav"><svg class="i i-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg><svg class="i i-x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+  </header>
+  <div class="banner">
+    <div class="grid-art"></div><canvas class="wave" aria-hidden="true"></canvas>
+    <div class="wrap hero">
+      <div class="hero-copy">
+        <div class="eyebrow">EECS 498/598-010 <b></b> Winter 2027</div>
+        <h1>Course syllabus</h1><p>Course goals, prerequisites, grading and class logistics.</p>
+      </div>
+      <figure class="stage">
+    <img src="../assets/sensor.webp" alt="Exploded view of a smartwatch with a display, a circuit board and an optical sensor" width="480" height="480">
+    <canvas tabindex="0" aria-label="Assembled wearable. Drag or use the left and right arrow keys to rotate. Home resets rotation."></canvas>
+    <figcaption>
+      <span><svg class="i i-rotate" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6c4.1.65 7 2.55 7 5 0 3-4.48 5-10 5S2 14 2 11c0-2.2 2.6-4.1 6.5-4.9M9 12l4 4-4 4"/></svg> Drag to rotate</span>
+
+      <button type="button" class="pause" aria-label="Pause animation"><svg class="i i-pause" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="3.4"/></svg><svg class="i i-play" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 14 9-14 9z" fill="currentColor" stroke="none"/></svg></button>
+    </figcaption>
+  </figure>
+    </div>
+  </div>
+  <main class="wrap document" id="main">
+    <aside><nav aria-label="On this page"><h2>On this page</h2>
+      <a href="#overview" >Course overview</a><a href="#logistics" >Class meetings</a><a href="#prerequisites" >Prerequisites</a><a href="#grading" >Grading</a><a href="#references" >Recommended reading</a>
+    </nav></aside>
+    <article>
+      <p class="note">Winter 2027 draft · Grading and policies are subject to change.</p>
+      <section id="overview"><h2>Course overview</h2>
+          <p>Can a laptop hear a hand gesture? Can a watch recognize an activity without sending raw sensor data to the cloud? In this course, you’ll build systems that use machine learning to interpret signals from mobile, wearable, and Internet of Things (MWIoT) devices.</p>
+          <p>We’ll study how sensors and actuators work, then use them to explore human–computer interaction, mobile health, localization, navigation, and wireless communication. Along the way, we’ll examine what these systems can reveal about their users and how to protect their privacy.</p>
+          <p>Each topic pairs a lecture with research papers. You’ll critique the evidence behind a design, test sensing techniques in code, and build a working prototype with a team.</p></section><section id="logistics"><h2>Class meetings</h2>
+          <dl>
+            <dt>Course</dt><dd>EECS 498/598-010 · Winter 2027 · 3 credits</dd>
+            <dt>Lectures</dt><dd>Mondays and Wednesdays, 4:30–6 PM · 1012 FXB</dd>
+            <dt>Instructor</dt><dd><a href="https://eecs.engin.umich.edu/people/sun-ke/">Ke Sun</a></dd>
+            <dt>Office hours</dt><dd>TBD</dd>
+            <dt>Piazza</dt><dd>TBD</dd>
+          </dl>
+          <p>Check the <a href="./#schedule">course schedule</a> for lecture topics, breaks, and project presentations.</p></section><section id="prerequisites"><h2>Prerequisites</h2>
+          <p><strong>EECS 281 or graduate standing.</strong> You should be comfortable writing Python and familiar with basic machine learning and signal processing.</p>
+          <p>EECS 301, 351, or 453 can help you prepare. Prior experience with embedded systems is useful, but you don’t need EECS 373.</p></section><section id="grading"><h2>Grading</h2>
+          <dl>
+            <dt>45%</dt><dd><a href="assignments.html">Programming assignments</a> · Ultrasound sensing (20%) and ESP32-S3 Sense (25%)</dd>
+            <dt>15%</dt><dd><a href="assignments.html#reviews">Paper reviews and presentations</a></dd>
+            <dt>40%</dt><dd><a href="project.html">Team project</a></dd>
+          </dl></section><section id="references"><h2>Recommended reading</h2>
+          <p>Use the <a href="readings.html">paper list</a> to prepare for class discussions. These references offer additional background.</p>
+          <ul>
+            <li>Gilbert Strang, <strong>Introduction to Linear Algebra</strong></li>
+            <li>Richard G. Lyons, <strong>Understanding Digital Signal Processing</strong></li>
+            <li>Srinivasan Keshav, <strong>Mathematical Foundations of Computer Networking</strong></li>
+            <li>James Kurose and Keith Ross, <strong>Computer Networking: A Top-Down Approach</strong></li>
+            <li>David Forsyth, <strong>Data Analytics</strong></li>
+          </ul></section>
+    </article>
+  </main>
+  <footer><div class="wrap">
+    <a class="brand" href="./"><img src="../assets/block-m.svg" alt="Michigan" width="36" height="26"><span>EECS 498/598-010</span></a>
+    <div><a href="https://drive.google.com/file/d/1ML2ZedFtGdkJU-Vi2UB76OBozTCm3yBr/view?usp=drive_open" target="_blank" rel="noopener noreferrer">Course listing<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a><a href="https://ro.umich.edu/sites/default/files/calendar/pdfs/Cal_2026-2027.pdf" target="_blank" rel="noopener noreferrer">Academic calendar<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a><a href="https://ambient-intelligence-lab-umich-eecs.github.io/ami_lab_website/" target="_blank" rel="noopener noreferrer">Ambient Intelligence Lab<svg class="i i-upRight" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div>
+    <a href="#top" aria-label="Back to top"><svg class="i i-top" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a>
+  </div></footer>
+</body>
+</html>

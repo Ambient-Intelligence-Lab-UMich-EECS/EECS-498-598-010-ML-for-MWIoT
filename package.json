@@ -1,0 +1,16 @@
+{
+  "name": "mwiot-course",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "check": "node --test test/*.test.mjs",
+    "start": "python3 -m http.server 8743 --bind 127.0.0.1 --directory docs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "5.2.8",
+    "@fontsource/ibm-plex-mono": "5.2.7",
+    "esbuild": "0.25.12",
+    "three": "0.180.0"
+  }
+}

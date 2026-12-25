@@ -1,0 +1,402 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//University of Michigan//MWIoT Course Schedule//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:EECS 498/598-010 · Winter 2027
+X-WR-TIMEZONE:America/Detroit
+BEGIN:VTIMEZONE
+TZID:America/Detroit
+BEGIN:DAYLIGHT
+DTSTART:20070311T020000
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+DTSTART:20071104T020000
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:mwiot-2027-lecture-1@ambient-intelligence-lab-umich-eecs.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=America/Detroit:20270113T163000
+DTEND;TZID=America/Detroit:20270113T180000
+SUMMARY:EECS 498/598-010 · Lecture 1
+LOCATION:1012 FXB
+DESCRIPTION:Machine Learning for Computational Sensors on Mobile\, Wearable
+  and IoT\nLecture 1 · Introduction to computational sensors on MWIoT (ten
+ tative topic)\nhttps://ambient-intelligence-lab-umich-eecs.github.io/EECS-
+ 498-598-010-ML-for-MWIoT/2027/#lecture-1
+URL:https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-1
+END:VEVENT
+BEGIN:VEVENT
+UID:mwiot-2027-lecture-2@ambient-intelligence-lab-umich-eecs.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=America/Detroit:20270120T163000
+DTEND;TZID=America/Detroit:20270120T180000
+SUMMARY:EECS 498/598-010 · Lecture 2
+LOCATION:1012 FXB
+DESCRIPTION:Machine Learning for Computational Sensors on Mobile\, Wearable
+  and IoT\nLecture 2 · Acoustic sensing of human activity (tentative topic
+ )\nhttps://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-2
+URL:https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-2
+END:VEVENT
+BEGIN:VEVENT
+UID:mwiot-2027-lecture-3@ambient-intelligence-lab-umich-eecs.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=America/Detroit:20270125T163000
+DTEND;TZID=America/Detroit:20270125T180000
+SUMMARY:EECS 498/598-010 · Lecture 3
+LOCATION:1012 FXB
+DESCRIPTION:Machine Learning for Computational Sensors on Mobile\, Wearable
+  and IoT\nLecture 3 · Ultrasound sensing with everyday audio systems (ten
+ tative topic)\nhttps://ambient-intelligence-lab-umich-eecs.github.io/EECS-
+ 498-598-010-ML-for-MWIoT/2027/#lecture-3
+URL:https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-3
+END:VEVENT
+BEGIN:VEVENT
+UID:mwiot-2027-lecture-4@ambient-intelligence-lab-umich-eecs.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=America/Detroit:20270127T163000
+DTEND;TZID=America/Detroit:20270127T180000
+SUMMARY:EECS 498/598-010 · Lecture 4
+LOCATION:1012 FXB
+DESCRIPTION:Machine Learning for Computational Sensors on Mobile\, Wearable
+  and IoT\nLecture 4 · Speech processing on the edge (tentative topic)\nht
+ tps://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-ML-fo
+ r-MWIoT/2027/#lecture-4
+URL:https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-4
+END:VEVENT
+BEGIN:VEVENT
+UID:mwiot-2027-lecture-5@ambient-intelligence-lab-umich-eecs.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=America/Detroit:20270201T163000
+DTEND;TZID=America/Detroit:20270201T180000
+SUMMARY:EECS 498/598-010 · Lecture 5
+LOCATION:1012 FXB
+DESCRIPTION:Machine Learning for Computational Sensors on Mobile\, Wearable
+  and IoT\nLecture 5 · Adversarial attacks on speech processing (tentative
+  topic)\nhttps://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-59
+ 8-010-ML-for-MWIoT/2027/#lecture-5
+URL:https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-5
+END:VEVENT
+BEGIN:VEVENT
+UID:mwiot-2027-lecture-6@ambient-intelligence-lab-umich-eecs.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=America/Detroit:20270203T163000
+DTEND;TZID=America/Detroit:20270203T180000
+SUMMARY:EECS 498/598-010 · Lecture 6
+LOCATION:1012 FXB
+DESCRIPTION:Machine Learning for Computational Sensors on Mobile\, Wearable
+  and IoT\nLecture 6 · Speech injection and eavesdropping (tentative topic
+ )\nhttps://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-6
+URL:https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-6
+END:VEVENT
+BEGIN:VEVENT
+UID:mwiot-2027-lecture-7@ambient-intelligence-lab-umich-eecs.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=America/Detroit:20270208T163000
+DTEND;TZID=America/Detroit:20270208T180000
+SUMMARY:EECS 498/598-010 · Lecture 7
+LOCATION:1012 FXB
+DESCRIPTION:Machine Learning for Computational Sensors on Mobile\, Wearable
+  and IoT\nLecture 7 · Spatial sound and sound generation (tentative topic
+ )\nhttps://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-7
+URL:https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-7
+END:VEVENT
+BEGIN:VEVENT
+UID:mwiot-2027-lecture-8@ambient-intelligence-lab-umich-eecs.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=America/Detroit:20270210T163000
+DTEND;TZID=America/Detroit:20270210T180000
+SUMMARY:EECS 498/598-010 · Lecture 8
+LOCATION:1012 FXB
+DESCRIPTION:Machine Learning for Computational Sensors on Mobile\, Wearable
+  and IoT\nLecture 8 · New audio sensors (tentative topic)\nhttps://ambien
+ t-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-ML-for-MWIoT/2027
+ /#lecture-8
+URL:https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-8
+END:VEVENT
+BEGIN:VEVENT
+UID:mwiot-2027-lecture-9@ambient-intelligence-lab-umich-eecs.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=America/Detroit:20270215T163000
+DTEND;TZID=America/Detroit:20270215T180000
+SUMMARY:EECS 498/598-010 · Lecture 9
+LOCATION:1012 FXB
+DESCRIPTION:Machine Learning for Computational Sensors on Mobile\, Wearable
+  and IoT\nLecture 9 · Image processing on the edge (tentative topic)\nhtt
+ ps://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-ML-for
+ -MWIoT/2027/#lecture-9
+URL:https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-9
+END:VEVENT
+BEGIN:VEVENT
+UID:mwiot-2027-lecture-10@ambient-intelligence-lab-umich-eecs.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=America/Detroit:20270217T163000
+DTEND;TZID=America/Detroit:20270217T180000
+SUMMARY:EECS 498/598-010 · Lecture 10
+LOCATION:1012 FXB
+DESCRIPTION:Machine Learning for Computational Sensors on Mobile\, Wearable
+  and IoT\nLecture 10 · Video analytics (tentative topic)\nhttps://ambient
+ -intelligence-lab-umich-eecs.github.io/EECS-498-598-010-ML-for-MWIoT/2027/
+ #lecture-10
+URL:https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-10
+END:VEVENT
+BEGIN:VEVENT
+UID:mwiot-2027-lecture-11@ambient-intelligence-lab-umich-eecs.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=America/Detroit:20270222T163000
+DTEND;TZID=America/Detroit:20270222T180000
+SUMMARY:EECS 498/598-010 · Lecture 11
+LOCATION:1012 FXB
+DESCRIPTION:Machine Learning for Computational Sensors on Mobile\, Wearable
+  and IoT\nLecture 11 · Protecting visual privacy (tentative topic)\nhttps
+ ://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-ML-for-M
+ WIoT/2027/#lecture-11
+URL:https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-11
+END:VEVENT
+BEGIN:VEVENT
+UID:mwiot-2027-lecture-12@ambient-intelligence-lab-umich-eecs.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=America/Detroit:20270224T163000
+DTEND;TZID=America/Detroit:20270224T180000
+SUMMARY:EECS 498/598-010 · Lecture 12
+LOCATION:1012 FXB
+DESCRIPTION:Machine Learning for Computational Sensors on Mobile\, Wearable
+  and IoT\nLecture 12 · Event cameras and monochrome cameras (tentative to
+ pic)\nhttps://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-0
+ 10-ML-for-MWIoT/2027/#lecture-12
+URL:https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-12
+END:VEVENT
+BEGIN:VEVENT
+UID:mwiot-2027-lecture-13@ambient-intelligence-lab-umich-eecs.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=America/Detroit:20270301T163000
+DTEND;TZID=America/Detroit:20270301T180000
+SUMMARY:EECS 498/598-010 · Lecture 13
+LOCATION:1012 FXB
+DESCRIPTION:Machine Learning for Computational Sensors on Mobile\, Wearable
+  and IoT\nLecture 13 · Moiré patterns and light sensors (tentative topic
+ )\nhttps://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-13
+URL:https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-13
+END:VEVENT
+BEGIN:VEVENT
+UID:mwiot-2027-lecture-14@ambient-intelligence-lab-umich-eecs.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=America/Detroit:20270303T163000
+DTEND;TZID=America/Detroit:20270303T180000
+SUMMARY:EECS 498/598-010 · Lecture 14
+LOCATION:1012 FXB
+DESCRIPTION:Machine Learning for Computational Sensors on Mobile\, Wearable
+  and IoT\nLecture 14 · Midterm elevator pitches (tentative topic)\nhttps:
+ //ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-ML-for-MW
+ IoT/2027/#lecture-14
+URL:https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-14
+END:VEVENT
+BEGIN:VEVENT
+UID:mwiot-2027-lecture-15@ambient-intelligence-lab-umich-eecs.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=America/Detroit:20270315T163000
+DTEND;TZID=America/Detroit:20270315T180000
+SUMMARY:EECS 498/598-010 · Lecture 15
+LOCATION:1012 FXB
+DESCRIPTION:Machine Learning for Computational Sensors on Mobile\, Wearable
+  and IoT\nLecture 15 · Inertial measurement units (IMUs) (tentative topic
+ )\nhttps://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-15
+URL:https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-15
+END:VEVENT
+BEGIN:VEVENT
+UID:mwiot-2027-lecture-16@ambient-intelligence-lab-umich-eecs.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=America/Detroit:20270317T163000
+DTEND;TZID=America/Detroit:20270317T180000
+SUMMARY:EECS 498/598-010 · Lecture 16
+LOCATION:1012 FXB
+DESCRIPTION:Machine Learning for Computational Sensors on Mobile\, Wearable
+  and IoT\nLecture 16 · Repurposing IMU signals (tentative topic)\nhttps:/
+ /ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-ML-for-MWI
+ oT/2027/#lecture-16
+URL:https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-16
+END:VEVENT
+BEGIN:VEVENT
+UID:mwiot-2027-lecture-17@ambient-intelligence-lab-umich-eecs.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=America/Detroit:20270322T163000
+DTEND;TZID=America/Detroit:20270322T180000
+SUMMARY:EECS 498/598-010 · Lecture 17
+LOCATION:1012 FXB
+DESCRIPTION:Machine Learning for Computational Sensors on Mobile\, Wearable
+  and IoT\nLecture 17 · Smartphone health sensing (tentative topic)\nhttps
+ ://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-ML-for-M
+ WIoT/2027/#lecture-17
+URL:https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-17
+END:VEVENT
+BEGIN:VEVENT
+UID:mwiot-2027-lecture-18@ambient-intelligence-lab-umich-eecs.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=America/Detroit:20270324T163000
+DTEND;TZID=America/Detroit:20270324T180000
+SUMMARY:EECS 498/598-010 · Lecture 18
+LOCATION:1012 FXB
+DESCRIPTION:Machine Learning for Computational Sensors on Mobile\, Wearable
+  and IoT\nLecture 18 · Wearable health sensing (tentative topic)\nhttps:/
+ /ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-ML-for-MWI
+ oT/2027/#lecture-18
+URL:https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-18
+END:VEVENT
+BEGIN:VEVENT
+UID:mwiot-2027-lecture-19@ambient-intelligence-lab-umich-eecs.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=America/Detroit:20270329T163000
+DTEND;TZID=America/Detroit:20270329T180000
+SUMMARY:EECS 498/598-010 · Lecture 19
+LOCATION:1012 FXB
+DESCRIPTION:Machine Learning for Computational Sensors on Mobile\, Wearable
+  and IoT\nLecture 19 · Health sensing with earables (tentative topic)\nht
+ tps://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-ML-fo
+ r-MWIoT/2027/#lecture-19
+URL:https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-19
+END:VEVENT
+BEGIN:VEVENT
+UID:mwiot-2027-lecture-20@ambient-intelligence-lab-umich-eecs.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=America/Detroit:20270331T163000
+DTEND;TZID=America/Detroit:20270331T180000
+SUMMARY:EECS 498/598-010 · Lecture 20
+LOCATION:1012 FXB
+DESCRIPTION:Machine Learning for Computational Sensors on Mobile\, Wearable
+  and IoT\nLecture 20 · GPS positioning (tentative topic)\nhttps://ambient
+ -intelligence-lab-umich-eecs.github.io/EECS-498-598-010-ML-for-MWIoT/2027/
+ #lecture-20
+URL:https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-20
+END:VEVENT
+BEGIN:VEVENT
+UID:mwiot-2027-lecture-21@ambient-intelligence-lab-umich-eecs.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=America/Detroit:20270405T163000
+DTEND;TZID=America/Detroit:20270405T180000
+SUMMARY:EECS 498/598-010 · Lecture 21
+LOCATION:1012 FXB
+DESCRIPTION:Machine Learning for Computational Sensors on Mobile\, Wearable
+  and IoT\nLecture 21 · Bluetooth\, Wi-Fi and ultra-wideband (UWB) (tentat
+ ive topic)\nhttps://ambient-intelligence-lab-umich-eecs.github.io/EECS-498
+ -598-010-ML-for-MWIoT/2027/#lecture-21
+URL:https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-21
+END:VEVENT
+BEGIN:VEVENT
+UID:mwiot-2027-lecture-22@ambient-intelligence-lab-umich-eecs.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=America/Detroit:20270407T163000
+DTEND;TZID=America/Detroit:20270407T180000
+SUMMARY:EECS 498/598-010 · Lecture 22
+LOCATION:1012 FXB
+DESCRIPTION:Machine Learning for Computational Sensors on Mobile\, Wearable
+  and IoT\nLecture 22 · Sound localization (tentative topic)\nhttps://ambi
+ ent-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-ML-for-MWIoT/20
+ 27/#lecture-22
+URL:https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-22
+END:VEVENT
+BEGIN:VEVENT
+UID:mwiot-2027-lecture-23@ambient-intelligence-lab-umich-eecs.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=America/Detroit:20270412T163000
+DTEND;TZID=America/Detroit:20270412T180000
+SUMMARY:EECS 498/598-010 · Lecture 23
+LOCATION:1012 FXB
+DESCRIPTION:Machine Learning for Computational Sensors on Mobile\, Wearable
+  and IoT\nLecture 23 · Multimodal human activity recognition (tentative t
+ opic)\nhttps://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-
+ 010-ML-for-MWIoT/2027/#lecture-23
+URL:https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-23
+END:VEVENT
+BEGIN:VEVENT
+UID:mwiot-2027-lecture-24@ambient-intelligence-lab-umich-eecs.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=America/Detroit:20270414T163000
+DTEND;TZID=America/Detroit:20270414T180000
+SUMMARY:EECS 498/598-010 · Lecture 24
+LOCATION:1012 FXB
+DESCRIPTION:Machine Learning for Computational Sensors on Mobile\, Wearable
+  and IoT\nLecture 24 · Large language models on MWIoT (tentative topic)\n
+ https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-ML-
+ for-MWIoT/2027/#lecture-24
+URL:https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-24
+END:VEVENT
+BEGIN:VEVENT
+UID:mwiot-2027-lecture-25@ambient-intelligence-lab-umich-eecs.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=America/Detroit:20270419T163000
+DTEND;TZID=America/Detroit:20270419T180000
+SUMMARY:EECS 498/598-010 · Lecture 25
+LOCATION:1012 FXB
+DESCRIPTION:Machine Learning for Computational Sensors on Mobile\, Wearable
+  and IoT\nLecture 25 · Project presentations · Session 1 (tentative topi
+ c)\nhttps://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010
+ -ML-for-MWIoT/2027/#lecture-25
+URL:https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-25
+END:VEVENT
+BEGIN:VEVENT
+UID:mwiot-2027-lecture-26@ambient-intelligence-lab-umich-eecs.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=America/Detroit:20270421T163000
+DTEND;TZID=America/Detroit:20270421T180000
+SUMMARY:EECS 498/598-010 · Lecture 26
+LOCATION:1012 FXB
+DESCRIPTION:Machine Learning for Computational Sensors on Mobile\, Wearable
+  and IoT\nLecture 26 · Project presentations · Session 2 (tentative topi
+ c)\nhttps://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010
+ -ML-for-MWIoT/2027/#lecture-26
+URL:https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-26
+END:VEVENT
+BEGIN:VEVENT
+UID:mwiot-2027-lecture-27@ambient-intelligence-lab-umich-eecs.github.io
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=America/Detroit:20270426T163000
+DTEND;TZID=America/Detroit:20270426T180000
+SUMMARY:EECS 498/598-010 · Lecture 27
+LOCATION:1012 FXB
+DESCRIPTION:Machine Learning for Computational Sensors on Mobile\, Wearable
+  and IoT\nLecture 27 · Project presentations · Session 3 (tentative topi
+ c)\nhttps://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010
+ -ML-for-MWIoT/2027/#lecture-27
+URL:https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-
+ ML-for-MWIoT/2027/#lecture-27
+END:VEVENT
+END:VCALENDAR
