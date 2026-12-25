@@ -19,7 +19,6 @@ import {
   edge,
   ceramic,
   Layer,
-  texture,
 } from './parts.js';
 
 const copper = alloy(0xe96c21, 0.3),
@@ -267,170 +266,122 @@ function acoustic() {
 }
 
 // An interference coating gives the convex lens a blue-violet grazing reflection.
-function lensCoating() {
-  return new T.ShaderMaterial({
-    vertexShader: `varying vec3 n; varying vec3 p;
-      void main(){ n=normalMatrix*normal; p=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-    fragmentShader: `varying vec3 n; varying vec3 p;
-      void main(){
-        vec3 r=reflect(vec3(0.,0.,-1.),normalize(n));
-        float ring=length(p.xz);
-        vec3 c=vec3(.004,.011,.041);
-        c+=vec3(.0,.36,.47)*pow(.5+.5*sin(r.y*8.-1.6),4.)*(1.-smoothstep(.0,.66,abs(r.x+.3)));
-        c+=vec3(.24,.02,.51)*pow(.5+.5*sin(r.x*4.+1.2*r.y),5.);
-        c+=vec3(.06,.33,1.)*pow(.5+.5*cos(21.*ring),12.)*.37;
-        c*=smoothstep(.17,.6,ring)+.09;
-        c+=vec3(.44,.93,1.)*exp(-31.*length((p.xz-vec2(-.35,-.37))*vec2(.31,1.)));
-        c+=vec3(.65,.77,1.)*exp(-5.*abs(1.7*r.x+r.y+.05))*.28;
-        gl_FragColor=vec4(c,1.);
-        #include <colorspace_fragment>
-      }`,
-  });
-}
+// The same five assemblies appear in the close-up and on the robot's turret.
+// +Z is the optical axis. Separate apertures share a rotating bearing.
 function optical() {
-  const optic = new Layer(),
-    iris = new Layer(),
-    lens = new Layer(),
-    base = new Layer();
-  const coat = lensCoating();
-  casing(optic, 1.366, 0.359, 0, metal);
-  optic.ring(1.358, 0.024, silver, 0.154);
-  optic.ring(1.352, 0.023, edge, -0.158);
-  repeat(112, (a) => radial(optic, a, 1.361, 0, 0.023, 0.227, 0.017, rubber));
-  optic.disc(1.265, 0.024, chip, 0.187);
-  optic.ring(1.242, 0.012, contacts, 0.207);
-  for (let j = 0; j < 5; j++) optic.ring(0.996 + 0.037 * j, 0.018, glass, 0.216);
-  optic.ring(0.95, 0.024, cyan, 0.216);
-  lathe(
-    optic,
-    [
-      [0.935, 0.216],
-      [0.83, 0.3],
-      [0.65, 0.38],
-      [0.45, 0.435],
-      [0.242, 0.467],
-      [0, 0.478],
-    ],
-    coat,
-  );
-  repeat(56, (a, j) =>
+  const lid = new Layer(),
+    rotor = new Layer(),
+    motor = new Layer(),
+    board = new Layer(),
+    mount = new Layer();
+  const pearl = alloy(0xeaf1f8, 0.19),
+    sapphire = alloy(0x05386f, 0.46);
+  casing(lid, 1.411, 0.177, 0, pearl);
+  lid.disc(1.412, 0.077, metal, -0.097);
+  lid.ring(1.411, 0.021, ice, -0.074);
+  lid.disc(1.17, 0.053, navy, 0.101);
+  lid.ring(1.104, 0.012, contacts, 0.131);
+  lid.ring(0.77, 0.022, ice, 0.129);
+  repeat(48, (a, j) =>
     radial(
-      optic,
+      lid,
       a,
-      1.3,
-      0.191,
-      j % 7 ? 0.012 : 0.035,
-      0.01,
-      j % 7 ? 0.031 : 0.072,
-      j % 7 ? silver : gold,
+      0.939,
+      0.134,
+      0.028,
+      0.014,
+      j % 6 === 0 ? 0.175 : 0.082,
+      j % 6 === 0 ? gold : edge,
     ),
   );
-  // Curved iris segments overlap, leaving a dark central aperture.
-  casing(iris, 1.22, 0.096, 0, glass);
-  iris.ring(1.207, 0.019, aluminum, 0.037);
-  iris.ring(1.122, 0.012, gold, 0.05);
-  repeat(9, (a, j) => {
-    lathe(
-      iris,
-      [
-        [1.095, 0.067],
-        [0.372, 0.067],
-      ],
-      j % 2 ? ceramic : metal,
+  for (let j = -3; j <= 3; j++)
+    lid.box(
+      0.134 + 0.371 * Math.sin(j * 0.495 + 1.417) ** 2,
+      0.017,
+      0.047,
+      pearl,
       0,
-      0,
-      0,
-      a,
-      tau / 9,
+      0.139,
+      j * 0.109,
     );
-    route(
-      iris,
-      [
-        [0.375 * Math.sin(a), 0.375 * Math.cos(a)],
-        [1.094 * Math.sin(a + 0.6), 1.094 * Math.cos(a + 0.6)],
-      ],
-      aluminum,
-      0.013,
-      0.078,
-    );
-  });
-  iris.disc(0.363, 0.014, black, 0.064);
-  lens.disc(1.04, 0.155, alloy(0x2365b1, 1.37), 0);
-  lathe(
-    lens,
-    [
-      [1.04, 0.08],
-      [0.89, 0.135],
-      [0.6, 0.179],
-      [0, 0.207],
-    ],
-    coat,
+
+  casing(rotor, 1.216, 0.651, 0, glass);
+  rotor.disc(1.281, 0.069, metal, 0.326);
+  rotor.disc(1.243, 0.036, metal, -0.322);
+  rotor.ring(1.217, 0.012, silver, 0.292);
+  rotor.ring(1.218, 0.011, blue, -0.288);
+  rotor.disc(1.061, 0.018, ceramic, 0.361);
+  rotor.ring(0.994, 0.011, contacts, 0.372);
+  rotor.disc(0.409, 0.031, rubber, 0.378);
+  rotor.disc(0.243, 0.054, aluminum, 0.399);
+  repeat(72, (a, j) =>
+    radial(rotor, a, 0.869, 0.375, 0.013, 0.009, j % 6 === 0 ? 0.152 : 0.077, contacts),
   );
-  lens.ring(1.045, 0.026, ice, 0.069);
-  lens.ring(1.041, 0.021, cyan, -0.072);
-  base.body(3.36, 2.68, 0.23, 0.175, metal, -0.103, 0.038);
-  base.body(3.31, 2.63, 0.21, 0.044, pcb, 0.005, 0.01);
-  for (const x of [-1.438, 1.438]) for (const z of [-1.105, 1.105]) bolt(base, x, 0.03, z, 0.08);
-  base.body(2.028, 1.972, 0.17, 0.137, chip, 0.095, 0.022, 0, -0.198, 0);
-  base.box(1.689, 0.041, 1.334, contacts, -0.198, 0.173, 0);
-  const array = texture(512, (c) => {
-    const g = c.createLinearGradient(-215, 265, 170, -235);
-    for (const [p, color] of [
-      [0, '#1d2785'],
-      [0.23, '#982fb3'],
-      [0.41, '#335be1'],
-      [0.61, '#49ebf5'],
-      [0.86, '#0986bb'],
-      [1, '#33116b'],
-    ])
-      g.addColorStop(p, color);
-    c.fillStyle = g;
-    c.fillRect(-256, -256, 512, 512);
-    c.fillStyle = '#05142c78';
-    for (let a = -256; a < 256; a += 12) {
-      c.fillRect(a, -256, 3, 512);
-      c.fillRect(-256, a, 512, 3);
-    }
+  repeat(4, (a) => bolt(rotor, 0.551 * Math.sin(a + 0.4), 0.379, 0.551 * Math.cos(a + 0.4), 0.046));
+  repeat(42, (a, j) => {
+    if (j > 3 && j < 39) radial(rotor, a, 1.215, 0, 0.037, 0.416, 0.01, metal);
   });
-  base.part(new T.PlaneGeometry(1.603, 1.248).rotateX(-PI / 2), array, -0.198, 0.2, 0);
-  for (let j = 0; j < 16; j++) {
-    for (const side of [1, -1]) {
-      base.box(0.039, 0.026, 0.153, contacts, (j - 7.5) * 0.104 - 0.198, 0.058, side * 1.003);
-      base.box(0.142, 0.026, 0.035, contacts, side * 1.04 - 0.198, 0.058, (j - 7.5) * 0.101);
+  for (const sign of [-1, 1]) {
+    const angle = sign * 0.271;
+    const put = (g, z, m) =>
+      rotor.part(g.rotateY(angle), m, z * Math.sin(angle), 0, z * Math.cos(angle));
+    for (const [d, r, h, m] of [
+      [1.184, 0.311, 0.11, aluminum],
+      [1.259, 0.279, 0.084, navy],
+      [1.314, 0.231, 0.048, sapphire],
+      [1.349, 0.164, 0.034, glass],
+    ]) {
+      put(new T.CylinderGeometry(r, r, h, 52).rotateX(PI / 2), d, m);
     }
+    put(new T.TorusGeometry(0.205, 0.012, 8, 64), 1.342, sign < 0 ? gold : ice);
+    put(new T.SphereGeometry(0.147, 32, 16).scale(1, 1, 0.28), 1.372, sign < 0 ? gold : sapphire);
+    put(
+      new T.SphereGeometry(0.087, 24, 12).scale(1, 1, 0.33),
+      1.386,
+      sign < 0 ? flat(0xfff2ac) : glass,
+    );
+    put(new T.SphereGeometry(0.026, 12, 8).translate(-0.061, 0.083, 0), 1.412, ice);
   }
-  ic(base, 1.22, 0.045, 0.63, 0.44, 0.47, 5);
-  base.body(0.578, 0.644, 0.071, 0.156, chip, 0.111, 0.019, 0, 1.206, -0.379);
-  base.disc(0.233, 0.024, aluminum, 0.196, 1.206, -0.38);
-  base.disc(0.199, 0.029, glass, 0.203, 1.206, -0.38);
-  base.disc(0.14, 0.024, ice, 0.215, 1.206, -0.38);
-  const dots = new Layer();
-  repeat(6, (_, j) =>
-    repeat(6, (_, i) => dots.disc(0.017, 0.024, ice, 0, (i - 2.5) * 0.136, (j - 2.5) * 0.136)),
-  );
-  dots.finish();
-  base.add(dots);
-  const beam = light(0x89caff, 0.19);
-  base.part(new T.CylinderGeometry(0.53, 0.109, 1.62, 28, 1, true), beam, 1.206, 1.039, -0.38);
-  return assemble(
-    [optic, iris, lens, base],
-    -0.644,
-    0.6,
-    5.6,
-    5.1,
-    (t, k) => {
-      optic.parent.position.y += 0.19;
-      optic.position.set(-0.2, 0.79 + 0.79 * k + 0.04 * k * Math.sin(t * 1.84), 0);
-      iris.position.set(-0.2, 0.54 - 0.15 * k, 0);
-      iris.rotation.y = 0.48 * Math.sin(1.3 * t);
-      lens.position.set(-0.2, 0.269 - 0.778 * k, 0);
-      base.position.y = -0.071 - 1.626 * k;
-      dots.position.set(1.206, 1.851, -0.38);
-      dots.visible = k > 0.26;
-      beam.opacity = k * (0.12 + 0.047 * Math.sin(4 * t));
-    },
-    -0.168,
-  );
+  casing(motor, 1.048, 0.089, -0.083, metal);
+  motor.disc(0.399, 0.181, silver, 0.014);
+  motor.disc(0.292, 0.155, rubber, 0.083);
+  motor.ring(0.498, 0.018, contacts, 0.012);
+  motor.ring(0.865, 0.017, contacts, -0.064);
+  repeat(16, (a) => {
+    radial(motor, a, 0.71, 0.004, 0.194, 0.149, 0.335, copper);
+    for (let k = -2; k <= 2; k++)
+      radial(motor, a, 0.71 + k * 0.055, 0.007, 0.199, 0.156, 0.019, contacts);
+  });
+  casing(board, 1.251, 0.103, 0, pcb);
+  board.ring(1.22, 0.011, contacts, 0.053);
+  board.ring(0.837, 0.016, trace, 0.055);
+  board.disc(0.334, 0.098, chip, 0.099);
+  repeat(8, (a, i) => {
+    radial(board, a, 0.602, 0.102, 0.242, 0.089, 0.248, chip);
+    for (let k = -1; k <= 1; k++) {
+      radial(board, a + k * 0.076, 0.853, 0.06, 0.019, 0.009, 0.245, contacts);
+      radial(board, a + k * 0.076, 1.025, 0.073, 0.032, 0.044, 0.107, aluminum);
+    }
+    if (i % 2 === 0)
+      bolt(board, 1.065 * Math.sin(a + 0.31), 0.053, 1.065 * Math.cos(a + 0.31), 0.052);
+  });
+  casing(mount, 1.461, 0.162, 0, metal);
+  mount.ring(1.46, 0.019, contacts, 0.029);
+  mount.disc(1.535, 0.078, pearl, -0.114);
+  mount.disc(1.431, 0.081, navy, -0.169);
+  mount.disc(0.598, 0.074, rubber, 0.114);
+  mount.disc(0.277, 0.215, aluminum, 0.16);
+  mount.ring(1.044, 0.019, silver, 0.091);
+  repeat(12, (a) => radial(mount, a, 1.269, 0.101, 0.103, 0.037, 0.15, glass));
+  return assemble([lid, rotor, motor, board, mount], -0.29, 0.323, 5.63, 4.61, (t, open) => {
+    lid.position.y = 0.755 + 1.203 * open;
+    rotor.position.y = 0.261 + 0.475 * open;
+    motor.position.y = -0.247 - 0.07 * open;
+    board.position.y = -0.509 - 0.581 * open;
+    mount.position.y = -0.721 - 1.134 * open;
+    rotor.rotation.y = 0.142 * Math.sin(t * 1.591);
+    motor.rotation.y = 0.127 * t;
+  });
 }
 
 function mechanical() {

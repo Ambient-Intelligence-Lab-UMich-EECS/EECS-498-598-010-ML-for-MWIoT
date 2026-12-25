@@ -37,15 +37,15 @@
       <div class="hero-copy">
     <div class="eyebrow">Module 02 <b></b> 5 lectures <b></b> Feb 8 – Feb 22</div>
     <h1><span class="title-line">Optical sensing</span></h1>
-    <p class="prompt">How does a phone see in the dark?</p>
-    <p>A phone can recognize a face in a dark room. What does it learn from the shape of a face that a flat photograph leaves out?</p>
+    <p class="prompt">Can a vacuum map your home in 3D?</p>
+    <p>A vacuum can see a chair leg at floor level. Can it tell whether the gap under the seat is high enough to drive through?</p>
     <div class="hero-links"><a href="#lectures" class="primary">View lectures <svg class="i i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-    <a class="go" href="./#unit-optical">Schedule <svg class="i i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+    <a class="go" href="#lidar">Explore the scan <svg class="i i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
   </div>
       <section class="exhibit" aria-label="Optical sensing model" >
     <div class="viewport">
-      <img class="poster" src="../assets/optical.webp" alt="An exploded camera with coated lenses, a pixel sensor and a patterned light projector" width="640" height="480" fetchpriority="high">
-      <canvas aria-label="An exploded camera with coated lenses, a pixel sensor and a patterned light projector"></canvas>
+      <img class="poster" src="../assets/optical.webp" alt="A robot vacuum with an exploded LiDAR scanner that sweeps the apartment and builds a 3D point cloud" width="640" height="480" fetchpriority="high">
+      <canvas aria-label="A robot vacuum with an exploded LiDAR scanner that sweeps the apartment and builds a 3D point cloud"></canvas>
 
       <div class="view-tools">
         <span class="counter" aria-hidden="true"><b>02</b> / 07</span>
@@ -61,11 +61,11 @@
     </div>
 
     <div class="captions" aria-live="off" aria-atomic="true">
-      <div class="caption" data-module="optical" data-model="An exploded camera with coated lenses, a pixel sensor and a patterned light projector" data-label="Optical sensing"  >
+      <div class="caption" data-module="optical" data-model="A robot vacuum with an exploded LiDAR scanner that sweeps the apartment and builds a 3D point cloud" data-label="Optical sensing"  >
         <span class="drag"><svg class="i i-rotate" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6c4.1.65 7 2.55 7 5 0 3-4.48 5-10 5S2 14 2 11c0-2.2 2.6-4.1 6.5-4.9M9 12l4 4-4 4"/></svg> Drag to rotate</span><span class="scene-name">Optical in action</span>
-        <p class="devices"><span><small>IN</small>Infrared camera</span><span><small>OUT</small>Dot projector</span></p>
-        <p class="action">An invisible dot pattern maps a face in 3D.</p>
-        <p class="result">The phone recognizes its owner and unlocks.</p>
+        <p class="devices"><span><small>IN</small>Photodetector array</span><span><small>OUT</small>Pulsed laser</span></p>
+        <p class="action">LiDAR times each laser echo.</p>
+        <p class="result">Overlapping scans reveal a 3D map.</p>
       </div>
     </div>
   </section>
@@ -73,14 +73,54 @@
     <div class="strip"><nav aria-label="All modules" class="wrap rail"><a href="acoustic.html" aria-label="Acoustic" title="Acoustic sensing" data-key="acoustic" ><svg class="i i-acoustic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11v2m4-6v10m4-14v18m4-13v8m4-11v14m4-9v4"/></svg><span class="full-label">Acoustic</span><span class="mini-label">Sound</span><span class="track"></span></a><a href="optical.html" aria-label="Optical" title="Optical sensing" data-key="optical" aria-current="page"><svg class="i i-optical" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><path d="M14.8 2.9 9.6 12m9.9-6.4-5.1 9M21 13H10.5m4.1 8.2L9.5 12M5 18.6l5.3-9.2M3 9.4h11"/></svg><span class="full-label">Optical</span><span class="mini-label">Light</span><span class="track"></span></a><a href="mechanical.html" aria-label="Mechanical" title="Mechanical sensing" data-key="mechanical" ><svg class="i i-mechanical" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10m0-20v4M3 17l3.5-2m14.5 2-3.5-2"/></svg><span class="full-label">Mechanical</span><span class="mini-label">Motion</span><span class="track"></span></a><a href="radio.html" aria-label="Radio frequency" title="Radio frequency sensing" data-key="radio" ><svg class="i i-radio" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.7"/><path d="M7.8 7.6a6 6 0 0 0 0 8.8m8.4-8.8a6 6 0 0 1 0 8.8M5 4.8a10 10 0 0 0 0 14.4M19 4.8a10 10 0 0 1 0 14.4"/></svg><span class="full-label">Radio frequency</span><span class="mini-label">RF</span><span class="track"></span></a><a href="magnetic.html" aria-label="Magnetic" title="Magnetic sensing" data-key="magnetic" ><svg class="i i-magnetic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 11V3h5v9a3.4 3.4 0 0 0 6.8 0V3h5v9a8.4 8.4 0 1 1-16.8 0zM3.6 7.4h5m6.8 0h5"/></svg><span class="full-label">Magnetic</span><span class="mini-label">Magnet</span><span class="track"></span></a><a href="physiological.html" aria-label="Physiological" title="Physiological sensing" data-key="physiological" ><svg class="i i-physiological" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l2.2-5L12 21l3.3-18 2.4 9H22"/></svg><span class="full-label">Physiological</span><span class="mini-label">Bio</span><span class="track"></span></a><a href="multimodal.html" aria-label="Multimodal AI" title="Multimodal sensing and AI agents" data-key="multimodal" ><svg class="i i-multimodal" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.3 6 15.6 6M7.4 8.4l3 6.5m6.1-6.5-3 6.5"/><circle cx="5.6" cy="5.7" r="3"/><circle cx="18.4" cy="5.7" r="3"/><circle cx="12" cy="17.8" r="3.3"/></svg><span class="full-label">Multimodal AI</span><span class="mini-label">AI</span><span class="track"></span></a></nav></div>
   </div>
   <main class="wrap module-content" id="main">
+    <section class="lidar-lab" id="lidar" aria-labelledby="scan-name">
+  <div class="scan-copy">
+    <div class="scan-kicker">Simulated LiDAR</div>
+    <h2 id="scan-name">Explore the<br> apartment scan</h2>
+    <p>Start at the laser’s height, then raise the slice. At what height do the table legs give way to a tabletop?</p>
+    <div class="scan-choice" role="group" aria-label="Point cloud view" hidden>
+      <button type="button" aria-pressed="true">Full 3D</button>
+      <button type="button" aria-pressed="false">Height slice</button>
+    </div>
+    <div class="scan-scale">
+      <div class="scan-legend"><span>Floor</span><b></b><span>2.6 m</span></div>
+      <label class="scan-height" hidden>Height <input type="range" aria-label="Slice height" min="5" max="2605" step="5" value="115"><span>11.5 cm</span></label>
+    </div>
+    <p class="scan-explain">Color shows height. The robot combines rays at different angles using its known position and orientation.</p>
+    <div class="scan-links">
+      <a class="scan-film" href="../assets/lidar-2027.mp4"><svg class="i i-play" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 14 9-14 9z" fill="currentColor" stroke="none"/></svg> Watch 16s film</a>
+      <a class="scan-file" href="../assets/apartment.ply" download="Apartment-LiDAR.ply" aria-label="Download point cloud as PLY"><svg class="i i-file" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4a2 2 0 0 1 2-2h7l5 5v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2ZM14 2v6h5M9 13h6M9 17h5"/></svg> Download PLY</a>
+    </div>
+  </div>
+  <div class="scan-viewer">
+    <div class="scan-tools" hidden><span class="scan-size"></span><span class="scan-tip"><svg class="i i-rotate" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6c4.1.65 7 2.55 7 5 0 3-4.48 5-10 5S2 14 2 11c0-2.2 2.6-4.1 6.5-4.9M9 12l4 4-4 4"/></svg> Drag to orbit</span>
+      <button type="button" aria-label="Zoom out" title="Zoom out" data-view="out">−</button>
+      <button type="button" aria-label="Zoom in" title="Zoom in" data-view="in">+</button>
+      <button type="button" aria-label="Reset view" title="Reset view" data-view="reset"><svg class="i i-replay" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></svg></button>
+    </div>
+    <div class="scan-stage">
+      <img src="../assets/apartment.webp" alt="Colored LiDAR returns outline the walls, cabinets, sofa and tables around the vacuum." width="1144" height="858" loading="lazy">
+      <canvas hidden tabindex="0" aria-label="LiDAR reconstruction. Drag or use arrow keys to orbit. Use plus and minus to zoom, Home to reset."></canvas>
+    </div>
+    <div class="scan-controls" hidden>
+      <button type="button" aria-label="Replay scan" title="Replay scan"><svg class="i i-play" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 14 9-14 9z" fill="currentColor" stroke="none"/></svg><svg class="i i-pause" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="3.4"/></svg><svg class="i i-replay" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></svg></button>
+      <input type="range" min="0" max="4167" step="1" value="4167" aria-label="Scan time">
+      <span class="scan-clock"></span>
+    </div>
+  </div>
+  <dialog class="scan-dialog" aria-label="Can a vacuum map your home in 3D?">
+    <button type="button" aria-label="Close film"><svg class="i i-x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    <video playsinline controls preload="none" aria-label="A vacuum maps an apartment. A low slice shows the legs of a table. Higher returns reveal the tabletop."></video>
+  </dialog>
+ </section>
     <div class="module-overview">
       <article>
         <h2>How it works</h2>
-        <ol class="steps"><li><span>01</span><div><h3>Original function</h3><p>An image sensor measures light at each pixel during an exposure. Color filters sample different bands. A monochrome camera measures intensity without the color mosaic.</p></div></li><li><span>02</span><div><h3>A new use</h3><p>Project a known pattern of infrared dots. Their shifts in the camera image encode surface geometry. Compare this with estimating distance from the travel time of a light pulse.</p></div></li><li><span>03</span><div><h3>Machine learning</h3><p>Use depth and intensity to segment foreground objects. Compare an RGB model with a depth-aware one in low light and on reflective surfaces. Track missing depth separately from classification errors.</p></div></li></ol>
+        <ol class="steps"><li><span>01</span><div><h3>Original function</h3><p>A laser sends a short pulse. A detector times the echo. Multiply the round-trip time by the speed of light and divide by two to get the distance to the surface.</p></div></li><li><span>02</span><div><h3>A new use</h3><p>A level sweep traces a slice through the room. Aim beams at several heights and align the returns as the robot moves. A chair seat now appears above its legs.</p></div></li><li><span>03</span><div><h3>Machine learning</h3><p>Train a model to label the floor, furniture and low obstacles in the point cloud. Hold out a room for testing. How often does the model mistake a gap in the scan for open space?</p></div></li></ol>
       </article>
       <aside class="kit"><h2><svg class="i i-optical" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><path d="M14.8 2.9 9.6 12m9.9-6.4-5.1 9M21 13H10.5m4.1 8.2L9.5 12M5 18.6l5.3-9.2M3 9.4h11"/></svg> Hardware</h2>
-        <h3>Sensors</h3><p>RGB, monochrome, event, infrared (IR), multispectral and depth cameras, photodiodes and single-photon avalanche diodes (SPADs).</p><h3>Sources and actuators</h3><p>LEDs, structured-light projectors, displays and pulsed laser emitters.</p>
-        <p class="distinction">Face ID uses a TrueDepth camera system. LiDAR combines emitted light and measured returns to recover range. An event camera reports changes in brightness.</p>
+        <h3>Sensors</h3><p>LiDAR receivers, photodiodes, single-photon avalanche diodes (SPADs) and RGB, monochrome, event, infrared (IR), multispectral and depth cameras.</p><h3>Sources and actuators</h3><p>LEDs, structured-light projectors, displays and pulsed laser emitters.</p>
+        <p class="distinction">LiDAR measures range from light returns. Face ID uses a projected dot pattern and an infrared camera. An event camera reports changes in brightness.</p>
       </aside>
     </div>
     <section class="lesson-plan" id="lectures"><h2>Lectures</h2>
@@ -126,7 +166,7 @@
         <h3>Depth cameras, Face ID and LiDAR</h3>
       </div>
       <div class="lesson-body">
-        <h4>How can a phone distinguish a surface from its photograph?</h4><p>Compare stereo disparity, the infrared dot projection used in TrueDepth and light travel time measured by a depth sensor or LiDAR.</p><p>Recover a 3D shape from sparse returns and detect objects in point clouds. Inspect failure cases on dark and reflective materials.</p>
+        <h4>Can a robot vacuum tell if it will fit under a chair?</h4><p>Compare stereo depth, the infrared dot pattern in Face ID and the travel time of a LiDAR pulse. Combine scans from a moving vacuum into a 3D point cloud.</p><p>Segment the floor and obstacles in the point cloud. Test whether missing returns cause a model to overestimate clearance.</p>
         <div class="materials">
           <span class="pending">Readings <b>TBD</b></span>
           <span class="pending">Slides <b>TBD</b></span>

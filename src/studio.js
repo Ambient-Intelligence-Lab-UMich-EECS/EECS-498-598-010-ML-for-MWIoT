@@ -53,7 +53,7 @@ export async function asset(id) {
     if (!o.isMesh) return;
     o.material = o.material.clone();
     o.frustumCulled = false;
-    if (id.startsWith('HUM-') || id === 'B05') {
+    if (id.startsWith('HUM-')) {
       o.material = mat(body, 0.71, 0);
       o.material.side = T.DoubleSide;
     } else {

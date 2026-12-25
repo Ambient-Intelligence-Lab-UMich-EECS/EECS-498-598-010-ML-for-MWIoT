@@ -18,6 +18,7 @@ const types = {
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
   '.mp4': 'video/mp4',
+  '.ply': 'application/octet-stream',
   '.glb': 'model/gltf-binary',
 };
 createServer(async (req, res) => {

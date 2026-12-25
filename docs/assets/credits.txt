@@ -8,6 +8,10 @@ https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim_Assets/
 The film includes an original electronic instrumental, Signal Flow,
 created for this course with Sound.
 
+The robot vacuum and its multi-elevation LiDAR are original 3D models.
+The colored point cloud contains simulated first returns from the Blender
+apartment. The scan uses the known position and orientation of the sensor.
+
 The library files are included unaltered in the web distribution. The scenes
 use custom lighting, sizes, poses, colors, animations and display graphics.
 The shoes are separated for animation. The hands are posed. The Blender
@@ -25,8 +29,6 @@ https://creativecommons.org/publicdomain/zero/1.0/
 [PH-food_apple_01] "Food Apple 01" by Oliver Harries (Poly Haven), https://polyhaven.com/a/food_apple_01, CC0 1.0.
 
 [SR-dishware_cup_tea_a01] "dishware_cup_tea_a01" by NVIDIA (NVIDIA SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/dishware_cup_tea_a01, CC BY 4.0. Changes: converted from OpenUSD to GLB with Blender 4.0.2 (UsdPreviewSurface materials; MDL shaders not carried over); 3 textures downscaled to at most 2048 px. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.
-
-[P02] "Smartphone" by Naudaff3D (Sketchfab), https://sketchfab.com/3d-models/smartphone-793ce4333ddb4cb8ab30c6b1da96df81, CC BY 4.0. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.
 
 [B05] "Realistic Human Face" by abuchufike3 (Sketchfab), https://sketchfab.com/3d-models/realistic-human-face-28abb9fc6605428cb1757561bf164558, CC BY 4.0. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized. Changes: base colour set to the lab's neutral grey for human figures (#c9ccd0).
 

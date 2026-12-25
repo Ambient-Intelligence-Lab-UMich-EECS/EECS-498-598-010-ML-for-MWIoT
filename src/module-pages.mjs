@@ -98,8 +98,51 @@ export function moduleHero(m) {
     <p class="prompt">${m.question}</p>
     <p>${m.application}</p>
     <div class="hero-links"><a href="#lectures" class="primary">View lectures ${i('arrow')}</a>
-    <a class="go" href="./#unit-${m.id}">Schedule ${i('arrow')}</a></div>
+    ${m.id === 'optical' ? `<a class="go" href="#lidar">Explore the scan ${i('arrow')}</a>` : `<a class="go" href="./#unit-${m.id}">Schedule ${i('arrow')}</a>`}</div>
   </div>`;
+}
+
+function lidarLab() {
+  return `<section class="lidar-lab" id="lidar" aria-labelledby="scan-name">
+  <div class="scan-copy">
+    <div class="scan-kicker">Simulated LiDAR</div>
+    <h2 id="scan-name">Explore the<br> apartment scan</h2>
+    <p>Start at the laser’s height, then raise the slice. At what height do the table legs give way to a tabletop?</p>
+    <div class="scan-choice" role="group" aria-label="Point cloud view" hidden>
+      <button type="button" aria-pressed="true">Full 3D</button>
+      <button type="button" aria-pressed="false">Height slice</button>
+    </div>
+    <div class="scan-scale">
+      <div class="scan-legend"><span>Floor</span><b></b><span>2.6 m</span></div>
+      <label class="scan-height" hidden>Height <input type="range" aria-label="Slice height" min="5" max="2605" step="5" value="115"><span>11.5 cm</span></label>
+    </div>
+    <p class="scan-explain">Color shows height. The robot combines rays at different angles using its known position and orientation.</p>
+    <div class="scan-links">
+      <a class="scan-film" href="../assets/lidar-2027.mp4">${i('play')} Watch 16s film</a>
+      <a class="scan-file" href="../assets/apartment.ply" download="Apartment-LiDAR.ply" aria-label="Download point cloud as PLY">${i('file')} Download PLY</a>
+    </div>
+  </div>
+  <div class="scan-viewer">
+    <div class="scan-tools" hidden><span class="scan-size"></span><span class="scan-tip">${i('rotate')} Drag to orbit</span>
+      <button type="button" aria-label="Zoom out" title="Zoom out" data-view="out">−</button>
+      <button type="button" aria-label="Zoom in" title="Zoom in" data-view="in">+</button>
+      <button type="button" aria-label="Reset view" title="Reset view" data-view="reset">${i('replay')}</button>
+    </div>
+    <div class="scan-stage">
+      <img src="../assets/apartment.webp" alt="Colored LiDAR returns outline the walls, cabinets, sofa and tables around the vacuum." width="1144" height="858" loading="lazy">
+      <canvas hidden tabindex="0" aria-label="LiDAR reconstruction. Drag or use arrow keys to orbit. Use plus and minus to zoom, Home to reset."></canvas>
+    </div>
+    <div class="scan-controls" hidden>
+      <button type="button" aria-label="Replay scan" title="Replay scan">${i('play')}${i('pause')}${i('replay')}</button>
+      <input type="range" min="0" max="4167" step="1" value="4167" aria-label="Scan time">
+      <span class="scan-clock"></span>
+    </div>
+  </div>
+  <dialog class="scan-dialog" aria-label="Can a vacuum map your home in 3D?">
+    <button type="button" aria-label="Close film">${i('x')}</button>
+    <video playsinline controls preload="none" aria-label="A vacuum maps an apartment. A low slice shows the legs of a table. Higher returns reveal the tabletop."></video>
+  </dialog>
+ </section>`;
 }
 
 export function moduleBody(m, modules, readings) {
@@ -113,7 +156,7 @@ export function moduleBody(m, modules, readings) {
     ['Machine learning', m.ml],
   ];
   const next = modules[m.order];
-  return `<main class="wrap module-content" id="main">
+  return `<main class="wrap module-content" id="main">${m.id === 'optical' ? '\n    ' + lidarLab() : ''}
     <div class="module-overview">
       <article>
         <h2>How it works</h2>

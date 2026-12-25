@@ -1,6 +1,7 @@
 // Sensing vignettes. The camera follows the sensor's physical mounting point.
 // The colored paths and example outputs illustrate the inference, not measurements.
 import * as T from 'three';
+import { apartmentScan } from './lidar.js';
 import { makeModel } from './models.js';
 import {
   v,
@@ -277,130 +278,46 @@ function acoustic() {
   );
 }
 
-function lockTexture(open) {
-  return pic(460, 960, (c) => {
-    const g = c.createLinearGradient(0, 0, 286, 944);
-    g.addColorStop(0, '#052956');
-    g.addColorStop(1, open ? '#167761' : '#305ece');
-    plate(c, 0, 0, 460, 960, 44, g);
-    c.strokeStyle = '#d5f3ff';
-    c.lineWidth = 16;
-    c.lineCap = 'round';
-    c.beginPath();
-    c.arc(open ? 288 : 230, 321, 56, PI, 0);
-    c.stroke();
-    c.beginPath();
-    c.moveTo(open ? 232 : 174, 321);
-    c.lineTo(open ? 232 : 174, 374);
-    c.stroke();
-    plate(c, 139, 361, 180, 143, 23, '#f2f8ff');
-    if (open) {
-      c.strokeStyle = '#138270';
-      c.beginPath();
-      c.moveTo(187, 430);
-      c.lineTo(218, 459);
-      c.lineTo(273, 403);
-      c.stroke();
-    } else {
-      circle(c, 230, 424, 21, '#16457e');
-      plate(c, 220, 423, 20, 46, 8, '#16457e');
-    }
-    text(c, 230, 640, open ? 'Unlocked' : 'Face scan', 55, '#fff', 650, 'center');
-    plate(c, 163, 913, 134, 9, 5, '#eef5ff');
-  });
-}
 function optical() {
-  return rig(
-    7.378,
-    5.28,
-    0.111,
-    -0.069,
-    [-1.902, 1.257, 0.739],
-    [1.308, 0.545, 0.548],
-    0.041,
-    ['P02', 'B05'],
-    (b, [phone, bust], mount, exit) => {
-      const device = group(b, -2.012, 0, 0.673);
-      device.rotation.y = 0.884;
-      put(device, phone, 1.574, 0, 0, 0);
-      const lock = [0, 1].map((j) =>
-        screen(device, 1.413, 2.998, lockTexture(j), 0, 0, 0.103 + j * 0.006),
-      );
-      const camera = box(device, 0.528, 0.118, 0.021, 0.031, off, 0, 1.366, 0.128);
-      dot(device, 0.035, aqua, 0.148, 1.367, 0.147);
-      const head = group(b, 1.44, -0.036, -0.361);
-      head.rotation.y = -0.928;
-      put(head, bust, 2.938, 0, 0, 0);
-      head.updateMatrix();
-      device.updateMatrix();
-      mount.set(0.148, 1.365, 0.147).applyMatrix4(device.matrix);
-      const scan = group(head);
-      // Project true surface samples, so the dot grid follows cheeks and nose.
-      const rays = new T.Raycaster(),
-        grid = [];
-      const subject = head.children[0];
-      subject.updateMatrixWorld(true);
-      const inv = new T.Matrix4().copy(head.matrixWorld).invert();
-
-      for (let j = -8; j <= 9; j++)
-        for (let i = -8; i <= 8; i++) {
-          const a = v(i * 0.125, 0.357 + j * 0.128, 2.71).applyMatrix4(head.matrixWorld);
-          rays.set(a, v(0, 0, -1).transformDirection(head.matrixWorld));
-          const hit = rays.intersectObject(subject, true)[0];
-          if (!hit) continue;
-          const s = hit.point.clone().applyMatrix4(inv);
-          s.z += 0.032;
-          grid.push(s);
-        }
-      // One mesh for the complete dot pattern, also editable in the film.
-      const dots = cloud(scan, grid, 0.023, solid(0x007baf));
-      const raysGroup = group(b);
-      for (const [x, y] of [
-        [-0.73, 1.221],
-        [0.69, 1.221],
-        [0.68, -0.55],
-        [-0.71, -0.55],
-      ]) {
-        let target = grid[0];
-        for (const a of grid)
-          if ((a.x - x) ** 2 + (a.y - y) ** 2 < (target.x - x) ** 2 + (target.y - y) ** 2)
-            target = a;
-        rod(
-          raysGroup,
-          mount,
-          target.clone().applyMatrix4(head.matrix),
-          0.009,
-          transparent(0x1771bb, 0.56),
-        );
-      }
-      const strip = box(head, 1.62, 0.025, 0.033, 0.006, aqua, 0, 0, 1.348);
-      contact(b, 1.454, -1.968, -0.4, 4.921, 3.555, 0.196);
-      contact(b, -1.903, -1.932, 0.674, 2.151, 2.2, 0.16);
-      exit.set(0.04, 0.264, 1.127).applyMatrix4(head.matrix);
+  let map;
+  const shot = rig(
+    10.55,
+    7.18,
+    0.495,
+    -0.465,
+    [0, 0, 0],
+    [0, 0, 0],
+    0.469,
+    [],
+    (b, _, mount, exit) => {
+      const pivot = group(b);
+      map = apartmentScan(pivot, true);
       return (t, k, u) => {
-        const a = smooth(u, 0.085, 0.613);
-        dots.visible = u > 0.07 && u < 0.866;
-        dots.scale.setScalar(0.977 + 0.028 * a);
-        strip.position.y = 1.393 - a * 1.98;
-        strip.position.z = 1.181 + 0.193 * sin(a * PI);
-        strip.visible = u > 0.072 && u < 0.576;
-        raysGroup.visible = u > 0.048 && u < 0.624;
-        lock[0].visible = u < 0.599;
-        lock[1].visible = u >= 0.599;
+        const pull = smooth(u, 0.092, 0.635);
+        const progress = smooth(u, 0.112, 0.915);
+        const scale = Math.pow(15.7, 1 - pull);
+        const { center, x, z } = map.pose(progress, {
+          radius: smooth(u, 0.113, 0.251) * (3.62 / scale + 3.23 * smooth(u, 0.474, 0.727)),
+          deploy: smooth(u, 0.108, 0.429),
+          seat: k > 0.859,
+        });
+        // Follow the laser head until the apartment occupies the entire shot.
+        pivot.scale.setScalar(scale);
+        pivot.rotation.y = 0.18 * pull;
+        pivot.position.set(
+          -x * (1 - pull) * scale,
+          -(0.058 * scale * (1 - pull) + 1.139 * pull),
+          -z * (1 - pull) * scale,
+        );
+        pivot.position.applyAxisAngle(v(0, 1, 0), pivot.rotation.y);
+        pivot.updateMatrix();
+        mount.copy(center).applyMatrix4(pivot.matrix);
+        exit.copy(mount);
       };
     },
   );
-}
-function cloud(parent, positions, radius, material) {
-  const shape = new T.OctahedronGeometry(radius, 0);
-  const a = shape.getAttribute('position'),
-    verts = [];
-  for (const p of positions)
-    for (let i = 0; i < a.count; i++) verts.push(p.x + a.getX(i), p.y + a.getY(i), p.z + a.getZ(i));
-  const geometry = new T.BufferGeometry();
-  geometry.setAttribute('position', new T.Float32BufferAttribute(verts, 3));
-  geometry.computeVertexNormals();
-  return mesh(parent, geometry, material);
+  shot.ready = shot.ready.then(() => map.ready);
+  return shot;
 }
 
 function splitShoes(shoes) {
@@ -841,10 +758,9 @@ function multimodal() {
     [-1.445, 0.911, 1.339],
     [0.82, 0.31, 0.3],
     0.62,
-    ['B05'],
-    (b, [bust], mount, end) => {
-      const head = group(b, -1.529, 0.061, 0.036);
-      put(head, bust, 3.137, 0, 0, 0);
+    [],
+    (b, _, mount, end) => {
+      const head = group(b, -1.529, -0.182, 0.036);
       const device = makeModel('multimodal');
       const glasses = group(head, 0, 0.493, 0.654);
       glasses.add(device.root);

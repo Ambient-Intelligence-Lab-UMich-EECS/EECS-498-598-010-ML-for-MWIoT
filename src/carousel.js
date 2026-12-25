@@ -1,4 +1,5 @@
 import { ease, makeStage, timeline, timing } from './motion.js';
+import { initLab } from './scan-lab.js';
 
 const box = document.querySelector('.exhibit');
 const banner = box.closest('.banner');
@@ -435,3 +436,5 @@ if (initial > 0 && initial < slides.length) arrive(initial, playing ? 0 : previe
 label(current);
 resize();
 play(playing);
+const lab = document.querySelector('.lidar-lab');
+if (lab) initLab(lab);

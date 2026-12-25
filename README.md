@@ -26,6 +26,14 @@ For a new slide deck, replace the corresponding `"slides": null` in the schedule
 
 The Blender film has seven consecutive eight-second chapters at 24 fps. Synchronization uses the video's playback position during seeks, pauses and loops. Playback starts muted. Use the speaker control for music, the arrow keys to change chapters, and Escape to exit the large view. Reduced-motion users start on a still. Each module also has an interactive model, an application, the original sensing principle, a new use and an ML experiment. See the [3D asset credits](docs/assets/credits.txt).
 
+### Optical demo
+
+The [robot vacuum chapter](https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-ML-for-MWIoT/2027/preview.html?view=cinema&module=optical) runs from 00:08 to 00:16. The [optical lab](https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-ML-for-MWIoT/2027/optical.html#lidar) also offers a [16-second comparison](docs/assets/lidar-2027.mp4) and a [downloadable PLY](docs/assets/apartment.ply). Switch from Full 3D to Height slice, then raise the slice from 11.5 cm to about 72 cm to find the tabletop. Drag to orbit, use the arrow keys or zoom buttons, and press Home to reset the view.
+
+The film and viewer use the same 86,282 simulated first returns from a moving multi-elevation LiDAR in a cutaway Blender apartment. The virtual robot uses its known pose to align measurements. Color encodes height. Open boundaries and occlusions leave gaps. The six-centimetre slice is a filter on those returns. The result illustrates what is missing when measuring at one height.
+
+The PLY stores binary little-endian records of three float32 coordinates in metres (Z up), three sRGB bytes and a uint16 capture time in milliseconds. [lidar.js](src/lidar.js) converts to Y up, animates the scanner and filters the points. [scan-lab.js](src/scan-lab.js) handles playback and view controls. Update the pose function and tests alongside the data if the simulated drive changes.
+
 ## Build and publish
 
 Use Node.js 22 or newer with npm. The local server supports the byte ranges used for jumping between film chapters.
