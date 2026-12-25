@@ -15,14 +15,16 @@
     "date": "2027-01-20",
     "title": "Acoustic sensing of human activity",
     "group": "Acoustic signals",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3Ae09decdc-9cb2-481e-8237-044626f7daf4%3ALecture1.pdf?table=block&id=2dc91df3-f42a-81a0-893a-c31a8c49fd71&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2"
+    "slides": "https://amilabumich.notion.site/signed/attachment%3Ae09decdc-9cb2-481e-8237-044626f7daf4%3ALecture1.pdf?table=block&id=2dc91df3-f42a-81a0-893a-c31a8c49fd71&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
+    "slidesYear": 2026
   },
   {
     "number": 3,
     "date": "2027-01-25",
     "title": "Ultrasound sensing with everyday audio systems",
     "group": "Acoustic signals",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3Ab8b19162-4c0f-466b-8bae-a2dd62d19ee3%3ALecture2.pdf?table=block&id=2dc91df3-f42a-81ba-9d79-fee324fff313&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2"
+    "slides": "https://amilabumich.notion.site/signed/attachment%3Ab8b19162-4c0f-466b-8bae-a2dd62d19ee3%3ALecture2.pdf?table=block&id=2dc91df3-f42a-81ba-9d79-fee324fff313&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
+    "slidesYear": 2026
   },
   {
     "kind": "assignment",
@@ -35,35 +37,40 @@
     "date": "2027-01-27",
     "title": "Speech processing on the edge",
     "group": "Acoustic signals",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3A5a27d7fb-1c4a-46ad-a47d-2cd259dbe53e%3ALecture3.pdf?table=block&id=2dc91df3-f42a-81bf-93fa-d2a298e47461&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2"
+    "slides": "https://amilabumich.notion.site/signed/attachment%3A5a27d7fb-1c4a-46ad-a47d-2cd259dbe53e%3ALecture3.pdf?table=block&id=2dc91df3-f42a-81bf-93fa-d2a298e47461&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
+    "slidesYear": 2026
   },
   {
     "number": 5,
     "date": "2027-02-01",
     "title": "Adversarial attacks on speech processing",
     "group": "Acoustic signals",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3A573c746e-d87e-4911-b066-7f3c20940029%3ALecture4.pdf?table=block&id=2dc91df3-f42a-81f5-9b6d-d2efb443e7b3&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2"
+    "slides": "https://amilabumich.notion.site/signed/attachment%3A573c746e-d87e-4911-b066-7f3c20940029%3ALecture4.pdf?table=block&id=2dc91df3-f42a-81f5-9b6d-d2efb443e7b3&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
+    "slidesYear": 2026
   },
   {
     "number": 6,
     "date": "2027-02-03",
     "title": "Speech injection and eavesdropping",
     "group": "Acoustic signals",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3A1357e3f5-d1cb-438a-ac4d-b737f09888ef%3ALecture5.pdf?table=block&id=2dc91df3-f42a-817a-8fcc-d832c60d0577&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2"
+    "slides": "https://amilabumich.notion.site/signed/attachment%3A1357e3f5-d1cb-438a-ac4d-b737f09888ef%3ALecture5.pdf?table=block&id=2dc91df3-f42a-817a-8fcc-d832c60d0577&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
+    "slidesYear": 2026
   },
   {
     "number": 7,
     "date": "2027-02-08",
     "title": "Spatial sound and sound generation",
     "group": "Acoustic signals",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3A5168fbe9-9fce-456e-9f70-01bb6af2d43c%3ALecture6.pdf?table=block&id=2dc91df3-f42a-810b-ace0-d6c7ab372c5d&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2"
+    "slides": "https://amilabumich.notion.site/signed/attachment%3A5168fbe9-9fce-456e-9f70-01bb6af2d43c%3ALecture6.pdf?table=block&id=2dc91df3-f42a-810b-ace0-d6c7ab372c5d&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
+    "slidesYear": 2026
   },
   {
     "number": 8,
     "date": "2027-02-10",
     "title": "New audio sensors",
     "group": "Acoustic signals",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3Aead83b73-94e6-44d4-9bcd-59bd8ab58427%3ALecture7.pdf?table=block&id=2dc91df3-f42a-81a6-a675-c5c3ddf58eff&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2"
+    "slides": "https://amilabumich.notion.site/signed/attachment%3Aead83b73-94e6-44d4-9bcd-59bd8ab58427%3ALecture7.pdf?table=block&id=2dc91df3-f42a-81a6-a675-c5c3ddf58eff&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
+    "slidesYear": 2026
   },
   {
     "kind": "assignment",
@@ -82,41 +89,45 @@
     "date": "2027-02-15",
     "title": "Image processing on the edge",
     "group": "Image and video",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3A26a10cb9-3170-4aea-8007-24108cae829a%3ALecture8.pdf?table=block&id=2dc91df3-f42a-813d-9b0d-ca70c49d6a2b&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2"
+    "slides": "https://amilabumich.notion.site/signed/attachment%3A26a10cb9-3170-4aea-8007-24108cae829a%3ALecture8.pdf?table=block&id=2dc91df3-f42a-813d-9b0d-ca70c49d6a2b&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
+    "slidesYear": 2026
   },
   {
     "number": 10,
     "date": "2027-02-17",
     "title": "Video analytics",
     "group": "Image and video",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3Ae5b54ce6-809c-431f-a6d2-86c528fc3566%3ALecture9.pdf?table=block&id=2dc91df3-f42a-81e8-bfab-c41b56124972&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2"
+    "slides": "https://amilabumich.notion.site/signed/attachment%3Ae5b54ce6-809c-431f-a6d2-86c528fc3566%3ALecture9.pdf?table=block&id=2dc91df3-f42a-81e8-bfab-c41b56124972&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
+    "slidesYear": 2026
   },
   {
     "number": 11,
     "date": "2027-02-22",
     "title": "Protecting visual privacy",
     "group": "Image and video",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3Ac1024c9d-d9c5-4754-9455-f2d84748e37b%3ALecture10.pdf?table=block&id=2dc91df3-f42a-81bf-a66f-e27c5cb2fbb9&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2"
+    "slides": "https://amilabumich.notion.site/signed/attachment%3Ac1024c9d-d9c5-4754-9455-f2d84748e37b%3ALecture10.pdf?table=block&id=2dc91df3-f42a-81bf-a66f-e27c5cb2fbb9&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
+    "slidesYear": 2026
   },
   {
     "number": 12,
     "date": "2027-02-24",
     "title": "Event cameras and monochrome cameras",
     "group": "Image and video",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3A36b9a4d0-ab3c-4431-9bb8-6b042aa0a32c%3ALecture11.pdf?table=block&id=2dc91df3-f42a-8127-904e-d9aee127ca0b&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2"
+    "slides": "https://amilabumich.notion.site/signed/attachment%3A36b9a4d0-ab3c-4431-9bb8-6b042aa0a32c%3ALecture11.pdf?table=block&id=2dc91df3-f42a-8127-904e-d9aee127ca0b&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
+    "slidesYear": 2026
   },
   {
     "number": 13,
     "date": "2027-03-01",
     "title": "Moiré patterns and light sensors",
     "group": "Image and video",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3A0d359ae5-62e1-48d0-a18e-b90578ce6d53%3ALecture12.pdf?table=block&id=2dc91df3-f42a-81ee-a9a1-f42f4ffc5f63&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2"
+    "slides": "https://amilabumich.notion.site/signed/attachment%3A0d359ae5-62e1-48d0-a18e-b90578ce6d53%3ALecture12.pdf?table=block&id=2dc91df3-f42a-81ee-a9a1-f42f4ffc5f63&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
+    "slidesYear": 2026
   },
   {
     "number": 14,
     "date": "2027-03-03",
     "title": "Midterm elevator pitches",
-    "group": "Image and video",
     "presentation": true
   },
   {
@@ -141,14 +152,16 @@
     "date": "2027-03-15",
     "title": "Inertial measurement units (IMUs)",
     "group": "Inertial sensors",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3Ac119e4be-9f8a-4733-a3fc-1cab22d39137%3ALecture13.pdf?table=block&id=2dc91df3-f42a-81b3-a0d8-ccfba217cd59&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2"
+    "slides": "https://amilabumich.notion.site/signed/attachment%3Ac119e4be-9f8a-4733-a3fc-1cab22d39137%3ALecture13.pdf?table=block&id=2dc91df3-f42a-81b3-a0d8-ccfba217cd59&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
+    "slidesYear": 2026
   },
   {
     "number": 16,
     "date": "2027-03-17",
     "title": "Repurposing IMU signals",
     "group": "Inertial sensors",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3A9ff01d86-de63-4cf1-8e76-5fd633f1cd9e%3ALecture14.pdf?table=block&id=2dc91df3-f42a-819e-97b0-f1ddc37bb29d&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2"
+    "slides": "https://amilabumich.notion.site/signed/attachment%3A9ff01d86-de63-4cf1-8e76-5fd633f1cd9e%3ALecture14.pdf?table=block&id=2dc91df3-f42a-819e-97b0-f1ddc37bb29d&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
+    "slidesYear": 2026
   },
   {
     "kind": "project",
@@ -161,35 +174,40 @@
     "date": "2027-03-22",
     "title": "Smartphone health sensing",
     "group": "Biosensors",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3Aa5df2739-e279-4444-a7e6-21f831a37911%3ALecture15.pdf?table=block&id=2dc91df3-f42a-81f8-a2c8-d102366fa852&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2"
+    "slides": "https://amilabumich.notion.site/signed/attachment%3Aa5df2739-e279-4444-a7e6-21f831a37911%3ALecture15.pdf?table=block&id=2dc91df3-f42a-81f8-a2c8-d102366fa852&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
+    "slidesYear": 2026
   },
   {
     "number": 18,
     "date": "2027-03-24",
     "title": "Wearable health sensing",
     "group": "Biosensors",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3A3b6cb4ee-6680-4734-887a-c3d0cede4b88%3ALecture16.pdf?table=block&id=2dc91df3-f42a-81cb-800f-d9225d34cb7e&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2"
+    "slides": "https://amilabumich.notion.site/signed/attachment%3A3b6cb4ee-6680-4734-887a-c3d0cede4b88%3ALecture16.pdf?table=block&id=2dc91df3-f42a-81cb-800f-d9225d34cb7e&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
+    "slidesYear": 2026
   },
   {
     "number": 19,
     "date": "2027-03-29",
     "title": "Health sensing with earables",
     "group": "Biosensors",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3A2217cd13-5237-4f8c-bf0e-9e99a297aa1e%3ALecture17.pdf?table=block&id=2dc91df3-f42a-8152-be08-edfea7b41d05&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2"
+    "slides": "https://amilabumich.notion.site/signed/attachment%3A2217cd13-5237-4f8c-bf0e-9e99a297aa1e%3ALecture17.pdf?table=block&id=2dc91df3-f42a-8152-be08-edfea7b41d05&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
+    "slidesYear": 2026
   },
   {
     "number": 20,
     "date": "2027-03-31",
     "title": "GPS positioning",
     "group": "Tracking and localization",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3Ae072830c-ccc9-4815-83a8-0806f5a4457d%3ALecture18.pdf?table=block&id=2dc91df3-f42a-8153-827d-f0e1c9748db2&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2"
+    "slides": "https://amilabumich.notion.site/signed/attachment%3Ae072830c-ccc9-4815-83a8-0806f5a4457d%3ALecture18.pdf?table=block&id=2dc91df3-f42a-8153-827d-f0e1c9748db2&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
+    "slidesYear": 2026
   },
   {
     "number": 21,
     "date": "2027-04-05",
     "title": "Bluetooth, Wi-Fi and ultra-wideband (UWB)",
     "group": "Tracking and localization",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3A70ee8508-b6c0-442c-ab07-acae0590c170%3ALecture19.pdf?table=block&id=2dc91df3-f42a-811f-a2c5-d33424290998&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2"
+    "slides": "https://amilabumich.notion.site/signed/attachment%3A70ee8508-b6c0-442c-ab07-acae0590c170%3ALecture19.pdf?table=block&id=2dc91df3-f42a-811f-a2c5-d33424290998&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
+    "slidesYear": 2026
   },
   {
     "kind": "project",
@@ -208,14 +226,16 @@
     "date": "2027-04-07",
     "title": "Sound localization",
     "group": "Tracking and localization",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3Af9a45c4f-8c41-4d29-917d-fb3cb19b2ecb%3ALecture20.pdf?table=block&id=2dc91df3-f42a-8127-9199-c1d04dceda0a&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2"
+    "slides": "https://amilabumich.notion.site/signed/attachment%3Af9a45c4f-8c41-4d29-917d-fb3cb19b2ecb%3ALecture20.pdf?table=block&id=2dc91df3-f42a-8127-9199-c1d04dceda0a&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
+    "slidesYear": 2026
   },
   {
     "number": 23,
     "date": "2027-04-12",
     "title": "Multimodal human activity recognition",
     "group": "Multimodal sensing and language models",
-    "slides": "https://amilabumich.notion.site/signed/attachment%3A1309e4b6-c224-4d42-b58b-7d57e54263f9%3ALecture21.pdf?table=block&id=2dc91df3-f42a-8185-96ba-ca8799139a10&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2"
+    "slides": "https://amilabumich.notion.site/signed/attachment%3A1309e4b6-c224-4d42-b58b-7d57e54263f9%3ALecture21.pdf?table=block&id=2dc91df3-f42a-8185-96ba-ca8799139a10&spaceId=2de0f920-a2c7-4c6e-92e5-d95155ee5d70&cache=v2",
+    "slidesYear": 2026
   },
   {
     "number": 24,

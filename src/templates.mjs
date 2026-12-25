@@ -30,7 +30,7 @@ function header(key, term, years) {
         ${Object.entries(labels)
           .map(([k, label]) =>
             ref(
-              k === 'schedule' ? (key === k ? '#schedule' : './') : k + '.html',
+              k === 'schedule' ? (key === k ? '#schedule' : './#schedule') : k + '.html',
               label,
               k === key ? 'aria-current="page"' : '',
             ),
@@ -56,7 +56,7 @@ function instrument(key) {
   }[key];
   return `<figure class="stage">
     <img src="../assets/sensor.webp" alt="Exploded view of a smartwatch with a display, a circuit board and an optical sensor" width="480" height="480">
-    <canvas tabindex="0" aria-label="${title}. Drag or use the left and right arrow keys to rotate. Home resets rotation."></canvas>
+    <canvas aria-label="${title}. Drag or use the left and right arrow keys to rotate. Home resets rotation."></canvas>
     <figcaption>
       <span>${i('rotate')} Drag to rotate</span>
       ${key === 'schedule' ? `<button type="button" class="assembly" aria-label="Assemble watch" aria-pressed="false" title="Assemble watch">${i('layers')}</button>` : ''}
@@ -72,7 +72,7 @@ function hero(key, term) {
       'Assignments',
       'Active ultrasound, embedded speech processing and paper reviews.',
     ],
-    readings: ['Course readings', 'Research papers and supplementary material for each lecture.'],
+    readings: ['Course readings', 'Research papers and further reading by lecture.'],
     project: [
       'Team project',
       'Design, build and evaluate a sensing system with on-device machine learning.',
@@ -140,8 +140,9 @@ function event(entry, readings) {
           ? 'syllabus.html'
           : '';
   const hasReadings = !!list?.length;
+  const edition = entry.slidesYear ? ' ’' + String(entry.slidesYear).slice(-2) : '';
   const materials = [
-    slides ? ext(slides, i('file') + 'Slides ’26') : '',
+    slides ? ext(slides, i('file') + 'Slides' + edition) : '',
     hasReadings
       ? `<button type="button" aria-expanded="false" aria-controls="papers-${n}">${i('book')} Readings ${i('down')}</button>`
       : '',
@@ -179,12 +180,17 @@ function scheduleRows(events, readings) {
 }
 
 function schedule(events, readings) {
+  const archiveNotes = [
+    ...new Set(events.filter((e) => e.slides && e.slidesYear).map((e) => e.slidesYear)),
+  ]
+    .map((year) => 'Slides marked ’' + String(year).slice(-2) + ' are from Winter ' + year + '.')
+    .join(' ');
   return `<main class="wrap timetable" id="schedule">
     <div class="schedule-head">
       <h2>Course Schedule</h2>
       <a class="download" href="schedule.ics" download title="Download all class meetings as an iCalendar file">${i('add')} Add to calendar</a>
     </div>
-    <p class="tentative">Topics and readings are tentative. Slides marked ’26 are from Winter 2026.</p>
+    <p class="tentative">Topics and readings are tentative. ${archiveNotes}</p>
     <div class="tools">
       <div class="filters" role="group" aria-label="Filter events">
         ${['All events', 'Lectures', 'Assignments', 'Project'].map((filter, index) => `<button type="button" aria-pressed="${index === 0}" data-type="${index ? filter.toLowerCase() : ''}">${filter}</button>`).join('')}

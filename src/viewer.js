@@ -23,6 +23,7 @@ function start() {
   camera.position.z = 10;
   const { root, pose } = makeInstrument(view);
   scene.add(root);
+  canvas.tabIndex = 0;
   const initialYaw = -Math.PI / 4;
   const initialTilt = home ? 0.465 : 0.64;
   let visible = true,

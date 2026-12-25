@@ -30,7 +30,7 @@ npm start
 
 Preview at [localhost](http://127.0.0.1:8743/). Commit the source changes and the rebuilt `docs/` together and push to `main`. Pages publishes the static files directly. No production server, API key or external script service is required.
 
-For another winter, copy the folder under `terms/` to a new four-digit year. Update the year, URL, meeting dates, course details and content for that offering. Review source years on archived slide labels before adding current slides. Rebuild to add the new year to the menu and switch the default URL. Keep earlier term folders for archival access.
+For another winter, copy the folder under `terms/` to a new four-digit year. Update the year, URL, meeting dates, course details and content for that offering. Keep the `slidesYear` value for archived decks. Remove that field when replacing a deck with the current term’s slides. Rebuild to add the new year to the menu and switch the default URL. Keep earlier term folders for archival access.
 
 ## Winter 2027 source notes
 

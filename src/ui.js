@@ -63,7 +63,8 @@ if (search) {
         h.hidden = !article?.matches('article');
       }
     $('.empty').hidden = !!count;
-    $('[role=status]').textContent = count + ' ' + (timetable ? 'events' : 'lectures');
+    $('[role=status]').textContent =
+      count + ' ' + (timetable ? 'event' : 'lecture') + (count === 1 ? '' : 's');
     for (const b of filters) b.setAttribute('aria-pressed', String(b.dataset.type === type));
   }
   for (const b of filters)
