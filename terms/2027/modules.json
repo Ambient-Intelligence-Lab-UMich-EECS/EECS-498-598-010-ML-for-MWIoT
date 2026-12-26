@@ -3,7 +3,7 @@
     "id": "acoustic",
     "label": "Acoustic",
     "name": "Acoustic sensing",
-    "question": "Can sound turn a page?",
+    "question": "Can sound sense your hand gesture in the air?",
     "receiver": "Microphone array",
     "source": "Loudspeaker",
     "model": "A loudspeaker driver and a circular array of microphones with expanding sound waves",
