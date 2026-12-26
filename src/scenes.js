@@ -2,7 +2,9 @@
 // The colored paths and example outputs illustrate the inference, not measurements.
 import * as T from 'three';
 import { apartmentScan } from './lidar.js';
-import { makeModel } from './models.js';
+import { findKeys } from './key-finder.js';
+import { laundry } from './laundry.js';
+import { radarPose } from './radar-pose.js';
 import {
   v,
   PI,
@@ -13,8 +15,6 @@ import {
   blue,
   maize,
   signal,
-  gray,
-  body,
   off,
   mat,
   solid,
@@ -27,7 +27,6 @@ import {
   dot,
   disk,
   hoop,
-  pipe,
   rod,
   fit,
   contact,
@@ -38,7 +37,6 @@ const brass = mat(0xe5ac34, 0.28, 0.35),
   steel = mat(0xa6b3c2, 0.3, 0.31),
   ink = solid(blue),
   amber = solid(maize),
-  aqua = solid(0x1ab2d1),
   pulse = solid(0x1ca980);
 const handID = 'HUM-hand_right_short';
 const pic = (w, h, draw) => {
@@ -320,230 +318,17 @@ function optical() {
   return shot;
 }
 
-function splitShoes(shoes) {
-  let item;
-  shoes.traverse((child) => {
-    if (child.isMesh) item = child;
-  });
-  item.updateWorldMatrix(true, false);
-  const g = (
-    item.geometry.index ? item.geometry.toNonIndexed() : item.geometry.clone()
-  ).applyMatrix4(item.matrixWorld);
-  const p = g.getAttribute('position');
-  const out = [];
-  for (const sign of [1, -1]) {
-    const copy = new T.BufferGeometry();
-    const ids = [];
-    for (let i = 0; i < p.count; i += 3)
-      if ((p.getX(i) + p.getX(i + 1) + p.getX(i + 2)) * sign >= 0) ids.push(i, i + 1, i + 2);
-    for (const name of ['position', 'normal', 'uv']) {
-      const source = g.getAttribute(name);
-      if (!source) continue;
-      const data = [];
-      for (const j of ids)
-        for (let n = 0; n < source.itemSize; n++) data.push(source.getComponent(j, n));
-      copy.setAttribute(name, new T.Float32BufferAttribute(data, source.itemSize));
-    }
-    copy.computeBoundingBox();
-    const c = copy.boundingBox.getCenter(v());
-    copy.translate(-c.x, -copy.boundingBox.min.y, -c.z);
-    const shoe = new T.Mesh(copy, item.material);
-    out.push(shoe);
-  }
-  return out;
-}
 function mechanical() {
-  return rig(
-    8.31,
-    5.868,
-    0.446,
-    -0.887,
-    [0.834, 0.13, -0.228],
-    [0.634, -0.412, 1.138],
-    0.068,
-    ['OBJ-sneakers', 'S3D-mpu6050_gy521'],
-    (b, [pair, imu], mount, target) => {
-      const shoes = splitShoes(pair);
-      const feet = shoes.map((obj, j) => {
-        const foot = group(b);
-        obj.scale.setScalar(13.747);
-        foot.add(obj);
-        const tag = box(foot, 0.736, 0.128, 0.59, 0.053, steel, 0, 1.155, 0.156);
-        tag.rotation.x = 0.426;
-        const board = put(foot, j ? imu.clone() : imu, 0.658, 0, 1.296, 0.224);
-        board.rotation.x = 0.426;
-        const pulse = hoop(b, 0.885, 0.025, transparent(signal, 0.92));
-        pulse.rotation.x = -PI / 2;
-        return { foot, pulse, shadow: contact(b, 0, -1.383, 0, 2.81, 5.05, 0.32) };
-      });
-      const dial = group(b, -1.755, 1.821, -1.129);
-      dial.rotation.set(-0.25, 0.744, 0, 'YXZ');
-      const values = [0, 1, 2, 3, 4].map((j) =>
-        screen(
-          dial,
-          2.31,
-          0.855,
-          pic(524, 194, (c) => {
-            plate(c, 0, 0, 524, 194, 72, '#06274c');
-            text(c, 57, 136, String(j).padStart(2, '0'), 122, '#ffcb05', 680);
-            text(c, 250, 119, 'STEPS', 59, '#f4faff', 650);
-          }),
-          0,
-          0,
-          0.001 * j,
-        ),
-      );
-      return (t, k, u) => {
-        const cycle = u * 2.06;
-        for (const [j, { foot, pulse, shadow }] of feet.entries()) {
-          const theta = tau * cycle + j * PI;
-          const raise = Math.max(0, sin(theta));
-          const step = 0.882 * cos(theta);
-          foot.position.set(j ? -1.055 : 1.055, -1.352 + 0.729 * raise, step);
-          foot.rotation.x = 0.444 * raise * -cos(theta);
-          foot.rotation.z = 0.056 * sin(theta);
-          foot.updateMatrix();
-          shadow.position.x = pulse.position.x = foot.position.x;
-          shadow.position.z = step;
-          shadow.material.opacity = 0.34 - 0.18 * raise;
-          const wave = (cycle + 0.5 + j * 0.5) % 1;
-          pulse.position.set(foot.position.x, -1.337, foot.position.z - 0.57);
-          pulse.scale.setScalar(0.45 + 3.19 * wave);
-          pulse.visible = wave < 0.361 && cycle > 0.481;
-          pulse.material.opacity = 0.94 * (1 - smooth(wave, 0.1, 0.36));
-          if (!j) {
-            mount.set(0, 1.393, 0.25).applyMatrix4(foot.matrix);
-            target.copy(mount);
-          }
-        }
-        values.forEach((l, j) => (l.visible = j === Math.min(4, Math.floor(cycle * 2))));
-      };
-    },
-  );
+  const shot = rig(1.535, 1.164, 0.184, -0.341, [0, 0, 0], [0, 0, 0], 0.022, [], laundry);
+  shot.dockTilt = PI / 2 + 0.16;
+  shot.dockYaw = 0.06;
+  return shot;
 }
 
 function radio() {
-  return rig(
-    9.61,
-    7.263,
-    0.461,
-    -0.248,
-    [0.493, 0.089, 0.344],
-    [1.279, 0.399, -0.764],
-    0.073,
-    [handID, 'S3D-ti_xwr1843boost'],
-    (b, [arm, board], mount, end) => {
-      // A compact speaker with a woven enclosure and a level indicator.
-      const speaker = group(b, -1.856, -0.107, -0.266);
-      const weave = pic(480, 232, (c) => {
-        c.fillStyle = '#253e59';
-        c.fillRect(0, 0, 480, 232);
-        for (let row = 0; row < 29; row++)
-          for (let col = 0; col < 60; col++) {
-            const x = col * 8 + (row % 2) * 4,
-              y = 4 + row * 8;
-            circle(c, x, y + 0.72, 2.8, '#436280');
-            circle(c, x, y, 2.6, '#0b2137');
-          }
-      }).map;
-      weave.wrapS = T.RepeatWrapping;
-      weave.repeat.x = 2;
-      const fabric = mat(0xefeef7, 0.8, 0);
-      fabric.map = weave;
-      disk(speaker, 1.372, 2.648, fabric);
-      disk(speaker, 1.365, 0.116, casing, 0, 1.337, 0);
-      disk(speaker, 1.363, 0.184, casing, 0, -1.336, 0);
-      disk(speaker, 1.293, 0.125, steel, 0, 1.407, 0);
-      disk(speaker, 1.25, 0.092, ink, 0, 1.454, 0);
-      const glow = hoop(speaker, 1.106, 0.037, solid(0x3be5ff), 0, 1.511, 0);
-      glow.rotation.x = PI / 2;
-      const touch = pic(256, 256, (c) => {
-        c.lineWidth = 9;
-        c.strokeStyle = '#ebf8ff';
-        c.lineCap = 'round';
-        c.beginPath();
-        c.moveTo(44, 128);
-        c.lineTo(77, 128);
-        c.moveTo(179, 128);
-        c.lineTo(212, 128);
-        c.moveTo(195.5, 111.5);
-        c.lineTo(195.5, 144.5);
-        c.stroke();
-        circle(c, 128, 128, 10, '#ffcb05');
-      });
-      screen(speaker, 2.114, 2.114, touch, 0, 1.508, 0).rotation.x = -PI / 2;
-      contact(b, -1.856, -1.628, -0.266, 4.732, 4.26, 0.23);
-      const panel = group(b, 1.715, 0.293, -0.672);
-      panel.rotation.y = -0.164;
-      box(panel, 3.665, 2.223, 0.163, 0.121, casing);
-      box(panel, 3.481, 2.07, 0.192, 0.091, off);
-      const bars = Array.from({ length: 12 }, (_, j) =>
-        box(
-          panel,
-          0.128,
-          0.171 + j * 0.086,
-          0.04,
-          0.019,
-          mat(j < 4 ? 0x3186c3 : 0xffcb05),
-          -0.618 + j * 0.179,
-          -0.479 + j * 0.043,
-          0.112,
-        ),
-      );
-      const glyph = screen(
-        panel,
-        0.911,
-        0.817,
-        pic(240, 208, (c) => {
-          c.fillStyle = 'white';
-          c.beginPath();
-          c.moveTo(14, 65);
-          c.lineTo(59, 65);
-          c.lineTo(113, 26);
-          c.lineTo(113, 183);
-          c.lineTo(59, 142);
-          c.lineTo(14, 142);
-          c.fill();
-          c.strokeStyle = '#70ccef';
-          c.lineWidth = 13;
-          for (const r of [48, 86]) {
-            c.beginPath();
-            c.arc(117, 103, r, -0.78, 0.78);
-            c.stroke();
-          }
-        }),
-        -1.167,
-        0,
-        0.135,
-      );
-      box(b, 3.805, 0.373, 1.484, 0.181, steel, 1.653, -0.975, -0.062);
-      const tx = put(b, board, 0.104, 1.553, -0.719, 0.169);
-      tx.rotation.z = -PI / 2;
-      mount.set(1.553, -0.689, 0.169);
-      const { node, tip } = hand(b, arm, 2.906, true);
-      cuff(node, 1.1, -0.406);
-      const ping = waves(b, 4, signal),
-        aim = v();
-      contact(b, 0, -1.782, 0, 8.249, 4.324, 0.202);
-      return (t, k, u) => {
-        const sweep = smooth(u, 0.094, 0.693);
-        glow.material.color.setRGB(0.03, 0.33 + 0.44 * sweep, 0.84 + 0.16 * sin(t * 12));
-        node.position.set(2.447 + 0.383 * sweep, -1.303, 1.911);
-        node.rotation.set(-0.453, -0.225, 0.777 - 0.293 * sweep);
-        aim.copy(tip).applyQuaternion(node.quaternion).add(node.position);
-        ping(
-          mount,
-          aim,
-          t * 1.257,
-          0.93 * smooth(u, 0.029, 0.174) * (1 - smooth(u, 0.702, 0.882)),
-          0.593,
-        );
-        bars.forEach((bar, j) => (bar.visible = j < 4 + Math.round(sweep * 6)));
-        panel.updateMatrix();
-        end.set(0.7, 0.028, 0.138).applyMatrix4(panel.matrix);
-      };
-    },
-  );
+  const shot = rig(4.395, 2.764, 0.216, -0.766, [0, 0, 0], [0, 0, 0], 0.108, [], radarPose);
+  shot.dockTilt = 1.29;
+  return shot;
 }
 
 // Accessories share the wrist's frame but use the same world units as the props.
@@ -750,96 +535,7 @@ function physiological() {
 }
 
 function multimodal() {
-  const shot = rig(
-    8.226,
-    6.17,
-    0.122,
-    -0.135,
-    [-1.445, 0.911, 1.339],
-    [0.82, 0.31, 0.3],
-    0.62,
-    [],
-    (b, _, mount, end) => {
-      const head = group(b, -1.529, -0.182, 0.036);
-      const device = makeModel('multimodal');
-      const glasses = group(head, 0, 0.493, 0.654);
-      glasses.add(device.root);
-      glasses.scale.setScalar(0.635);
-      device.pose(0, 0, PI / 2, 0);
-      device.root.rotation.z = 0;
-      const cue = device.root.children[3];
-      // Look toward a reading lamp. The lens cue precedes the light command.
-      const lamp = group(b, 2.011, -0.022, -0.483);
-      const shade = group(lamp, -0.224, 0.936, 0.146);
-      shade.rotation.x = -0.294;
-      const lacquer = mat(0x0a335f, 0.24, 0.54);
-      const gold = mat(0xe5ac47, 0.23, 0.64);
-      disk(lamp, 1.127, 0.128, casing, 0.306, -1.928, 0);
-      disk(lamp, 1.105, 0.09, gold, 0.306, -1.853, 0);
-      disk(lamp, 1.064, 0.081, lacquer, 0.306, -1.788, 0);
-      disk(lamp, 0.087, 3.262, gold, 0.862, -0.132, -0.016);
-      disk(lamp, 0.103, 1.821, lacquer, 0.862, -0.724, -0.016);
-      const a = v(0.862, 1.489, -0.016),
-        bent = v(0.329, 1.768, 0.085),
-        top = v(-0.224, 1.45, -0.009);
-      rod(lamp, a, bent, 0.065, gold);
-      rod(lamp, bent, top, 0.065, gold);
-      for (const pt of [a, bent, top]) dot(lamp, 0.124, gold, ...pt.toArray());
-      mesh(shade, new T.CylinderGeometry(0.468, 1.036, 1.037, 72), lacquer);
-      disk(shade, 0.332, 0.103, gold, 0, 0.529, 0);
-      disk(shade, 1.043, 0.06, gold, 0, -0.536, 0);
-      const bulb = solid(0xa5b9c7);
-      disk(shade, 1.006, 0.04, bulb, 0, -0.571, 0);
-      const diffuser = dot(shade, 0.463, bulb, 0, -0.539, 0);
-      diffuser.scale.y = 0.36;
-      const light = new T.PointLight(0xffda97, 0, 3.63, 1.6);
-      lamp.add(light);
-      light.position.set(-0.224, 0.021, 0.392);
-      const lightCone = transparent(0xffd775, 0);
-      mesh(
-        lamp,
-        new T.CylinderGeometry(0.936, 1.359, 2.112, 64, 1, true),
-        lightCone,
-        -0.224,
-        -0.728,
-        0.365,
-      );
-      contact(b, -1.047, -2.079, 0.12, 5.377, 3.64, 0.216);
-      contact(b, 2.241, -2.081, -0.535, 3.819, 2.927, 0.32);
-      const aim = v(1.84, 0.667, 0.652),
-        sight = v(),
-        loc = v();
-      const ray = rod(b, v(), v(0, 1, 0), 0.013, transparent(0x036cb8, 0.76));
-      const signalRing = hoop(shade, 1.055, 0.018, transparent(0x009cff, 0.83), 0, -0.549, 0);
-      signalRing.rotation.x = PI / 2;
-      const cold = new T.Color(0xa5b9c7),
-        warm = new T.Color(0xffe09d);
-      return (t, k, u) => {
-        const turn = smooth(u, 0.028, 0.496);
-        head.rotation.y = 0.351 + 0.546 * turn - 0.251 * smooth(u, 0.591, 0.951);
-        head.rotation.x = 0.036 - 0.153 * turn;
-        head.updateMatrix();
-        glasses.visible = k >= 0.823;
-        mount.set(0, 0.493, 0.654).applyMatrix4(head.matrix);
-        end.set(0.694, 0.554, 1.411).applyMatrix4(head.matrix);
-        sight.set(-1.286, 0.851, 1.492).applyMatrix4(head.matrix);
-        loc.copy(aim).sub(sight);
-        ray.position.lerpVectors(sight, aim, 0.5);
-        ray.scale.y = loc.length();
-        ray.quaternion.setFromUnitVectors(v(0, 1, 0), loc.normalize());
-        ray.visible = u > 0.232 && u < 0.643;
-        const power = smooth(u, 0.444, 0.552);
-        light.intensity = power * 7.2;
-        bulb.color.lerpColors(cold, warm, power);
-        lightCone.opacity = 0.128 * power;
-        signalRing.material.opacity =
-          0.88 * smooth(u, 0.278, 0.435) * (1 - smooth(u, 0.529, 0.736));
-        signalRing.scale.setScalar(1 + 0.21 * power);
-        cue.visible = u > 0.533;
-        cue.position.x = 0.117 * sin(t * 4.57);
-      };
-    },
-  );
+  const shot = rig(0.526, 0.387, 1.087, -0.145, [0, 0, 0], [0, 0, 0], 0.0195, [], findKeys);
   shot.dockTilt = PI / 2 + 0.08;
   shot.dockYaw = 0.184;
   return shot;

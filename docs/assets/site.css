@@ -3528,3 +3528,316 @@ html:has(.scan-dialog[open]) {
     display: none;
   }
 }
+
+/* Film studies share the optical viewer's palette and focus controls. */
+.chapter-study {
+  grid-template-columns: minmax(270px, 33%) minmax(0, 1fr);
+  gap: 5.2%;
+}
+.chapter-study .scan-viewer {
+  width: 100%;
+  max-width: 712px;
+  justify-self: end;
+}
+.study-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 11px;
+  background: #102e4a;
+  aspect-ratio: 4/3;
+}
+.study-screen video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: pointer;
+}
+.study-start {
+  position: absolute;
+  bottom: 4%;
+  left: 3%;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #fff;
+  background: #051b32e6;
+  border: 1px solid #ffffff40;
+  border-radius: 30px;
+  line-height: 1;
+  font-size: 14px;
+  font-weight: 580;
+  padding: 11px 16px 11px 12px;
+  box-shadow: 0 3px 12px #0b27452e;
+}
+.study-start:hover {
+  background: #00274c;
+}
+[data-study='keys'] .study-start {
+  bottom: auto;
+  top: 4%;
+}
+.study-start .i {
+  color: var(--maize);
+}
+.chapter-study .scan-controls {
+  margin-block: 15px 12px;
+  gap: 12px;
+}
+.chapter-study .scan-controls .study-speed,
+.chapter-study .scan-controls .study-volume {
+  color: #f3faff;
+  background: #132e49;
+  border: 1px solid #345576;
+  border-radius: 7px;
+}
+.chapter-study .scan-controls .study-speed {
+  font-size: 14px;
+  font-weight: 600;
+  width: 48px;
+}
+.chapter-study .scan-controls [aria-pressed='true'],
+.chapter-study .scan-controls [aria-pressed]:hover {
+  border-color: #63dafd;
+  color: #83e0ff;
+}
+.study-volume[aria-pressed='false'] .i-silent,
+.study-volume[aria-pressed='true'] .i-audible {
+  display: block;
+}
+.study-cues {
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+}
+.study-cues button {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #d0e3f6;
+  font-size: 14px;
+  font-weight: 540;
+  min-height: 39px;
+  border-top: 2px solid #395674;
+}
+.study-cues button:hover,
+.study-cues button[aria-pressed='true'] {
+  color: white;
+  border-color: var(--maize);
+}
+.study-cues button span {
+  font: 500 12px/1 var(--mono);
+  color: #a6ccdf;
+}
+.study-cues button[aria-pressed='true'] span {
+  color: var(--maize);
+}
+.study-data .scan-choice {
+  max-width: none;
+  margin: 20px 0 15px;
+}
+.study-readings {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 500 13px/1.45 var(--mono);
+  letter-spacing: 0.01em;
+  color: #9cecff;
+}
+.study-readings b {
+  color: var(--maize);
+  font-weight: 500;
+}
+.study-data canvas {
+  margin: 5px 0 12px;
+  width: 100%;
+  height: clamp(105px, 8.1vw, 138px);
+  display: block;
+}
+[data-study='pose'] canvas {
+  height: clamp(151px, 13vw, 208px);
+  touch-action: pan-y;
+  cursor: grab;
+}
+[data-study='pose'] canvas:active {
+  cursor: grabbing;
+}
+.pose-tip {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  color: #bad2e9;
+  font-size: 12px;
+}
+.pose-tip .i {
+  width: 16px;
+  margin-right: 3px;
+}
+.study-note {
+  border-left: 2px solid var(--maize);
+  margin: 28px 0 19px;
+  padding: 2px 0 2px 16px;
+  min-height: 100px;
+}
+.study-note b {
+  display: block;
+  color: #9cecff;
+  font: 500 12px/1.35 var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+.study-note p {
+  color: white;
+  font-size: 17px;
+  font-weight: 510;
+}
+.chapter-study .scan-copy .scan-explain {
+  min-height: 0;
+}
+.chapter-study .scan-links .i {
+  color: #9cecff;
+}
+@media (min-width: 751px) and (max-width: 1050px) {
+  .chapter-study {
+    gap: 4%;
+  }
+  .chapter-study .scan-kicker {
+    font-size: 11px;
+  }
+  .chapter-study .scan-copy h2 {
+    margin: 12px 0;
+  }
+  .chapter-study .scan-controls {
+    gap: 10px;
+  }
+  .study-cues button {
+    font-size: 13px;
+    gap: 5px;
+  }
+}
+@media (min-width: 751px) and (max-width: 855px) {
+  .chapter-study {
+    grid-template-columns: minmax(224px, 36%) minmax(0, 1fr);
+    gap: 3.5%;
+    padding: 24px;
+  }
+  .chapter-study .scan-copy {
+    display: block;
+  }
+  .chapter-study .scan-links {
+    margin-top: 9px;
+  }
+  .chapter-study .scan-copy h2 {
+    font-size: 26px;
+  }
+  .chapter-study .scan-choice button,
+  .chapter-study .scan-links a {
+    font-size: 12px;
+  }
+  .study-data .scan-choice {
+    margin: 13px 0;
+  }
+  .chapter-study .scan-kicker {
+    font-size: 10px;
+  }
+  .chapter-study .scan-copy .scan-explain {
+    line-height: 1.45;
+  }
+  .study-cues button span {
+    display: none;
+  }
+}
+@media (max-width: 750px) {
+  .chapter-study {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .chapter-study .scan-viewer {
+    max-width: none;
+  }
+}
+@media (min-width: 631px) and (max-width: 750px) {
+  .chapter-study .scan-copy {
+    grid-template-columns: minmax(0, 1fr) minmax(235px, 42%);
+    grid-template-rows: auto auto auto 1fr auto;
+    align-items: start;
+  }
+  .chapter-study .scan-copy h2 {
+    margin-block: 9px;
+  }
+  .chapter-study .scan-links {
+    grid-column: 1;
+    grid-row: 5;
+    margin-top: 8px;
+  }
+  .study-data, .study-note {
+    grid-column: 2;
+    grid-row: 1 / 6;
+    align-self: center;
+  }
+  .study-data .scan-choice {
+    margin-top: 0;
+  }
+  .study-data .scan-choice button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 630px) {
+  .chapter-study {
+    gap: 15px;
+  }
+  .chapter-study .scan-controls {
+    gap: 8px;
+    margin-block: 11px;
+  }
+  .study-cues button {
+    font-size: 13px;
+  }
+  .study-cues button span {
+    display: none;
+  }
+  .study-data, .study-note {
+    order: 5;
+  }
+  .study-note {
+    margin: 0 0 7px;
+    min-height: 88px;
+  }
+  .study-start {
+    font-size: 13px;
+    padding: 9px 12px;
+  }
+  .study-data .scan-choice {
+    margin: 0 0 13px;
+  }
+  .study-data canvas {
+    margin-block: 0 8px;
+  }
+  [data-study='pose'] canvas {
+    height: 137px;
+  }
+  .pose-tip {
+    margin-bottom: 8px;
+  }
+  .pose-tip span {
+    display: none;
+  }
+  .chapter-study .scan-copy .scan-explain {
+    margin: 0;
+  }
+}
+@media (max-width: 370px) {
+  .study-cues button {
+    font-size: 12px;
+    padding-inline: 2px;
+  }
+  .chapter-study .scan-controls .study-speed {
+    width: 43px;
+    font-size: 12px;
+  }
+  .study-readings {
+    font-size: 12px;
+  }
+}

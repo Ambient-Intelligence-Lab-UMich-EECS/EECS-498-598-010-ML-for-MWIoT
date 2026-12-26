@@ -18,6 +18,8 @@ const types = {
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
   '.mp4': 'video/mp4',
+  '.csv': 'text/csv; charset=utf-8',
+  '.json': 'application/json',
   '.ply': 'application/octet-stream',
   '.glb': 'model/gltf-binary',
 };

@@ -30,9 +30,25 @@ The Blender film has seven consecutive eight-second chapters at 24 fps. Synchron
 
 The [robot vacuum chapter](https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-ML-for-MWIoT/2027/preview.html?view=cinema&module=optical) runs from 00:08 to 00:16. The [optical lab](https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-ML-for-MWIoT/2027/optical.html#lidar) also offers a [16-second comparison](docs/assets/lidar-2027.mp4) and a [downloadable PLY](docs/assets/apartment.ply). Switch from Full 3D to Height slice, then raise the slice from 11.5 cm to about 72 cm to find the tabletop. Drag to orbit, use the arrow keys or zoom buttons, and press Home to reset the view.
 
-The film and viewer use the same 86,282 simulated first returns from a moving multi-elevation LiDAR in a cutaway Blender apartment. The virtual robot uses its known pose to align measurements. Color encodes height. Open boundaries and occlusions leave gaps. The six-centimetre slice is a filter on those returns. The result illustrates what is missing when measuring at one height.
+The film and viewer use the same 84,450 simulated first returns from a moving multi-elevation LiDAR in a cutaway Blender apartment. The virtual robot uses its known pose to align measurements. Color encodes height. Open boundaries and occlusions leave gaps. The six-centimetre slice is a filter on those returns. The result illustrates what is missing when measuring at one height.
 
 The PLY stores binary little-endian records of three float32 coordinates in metres (Z up), three sRGB bytes and a uint16 capture time in milliseconds. [lidar.js](src/lidar.js) converts to Y up, animates the scanner and filters the points. [scan-lab.js](src/scan-lab.js) handles playback and view controls. Update the pose function and tests alongside the data if the simulated drive changes.
+
+### Three more classroom demonstrations
+
+Each player has three cue buttons. Scrub the eight-second clip with the slider, use the arrow keys to step through individual frames or select half speed. Music is optional. The film plays without access to a camera or microphone.
+
+| Chapter | Try it in class | Source data |
+| --- | --- | --- |
+| [03 · Mechanical](https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-ML-for-MWIoT/2027/mechanical.html#vibration) | Switch from position to acceleration as the washer spins up. At 240 rpm, count six cycles in the 1.5-second window. | [240 Hz vibration samples](docs/assets/spin-cycle.csv) |
+| [04 · Radio frequency](https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-ML-for-MWIoT/2027/radio.html#posture) | Inspect the 4 m setup. Pause during the squat and compare sparse echoes with reference joints. | [3D returns and poses](docs/assets/radar-motion.json) |
+| [07 · Multimodal AI](https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-ML-for-MWIoT/2027/multimodal.html#memory) | Replay the voice query, recalled view and last sighting of the key ring. Ask what would make the location stale. | [Smart glasses clip](docs/assets/keys-2027.mp4) |
+
+The Blender clock runs at 24 frames per second. The washer CSV records time in seconds from the start of the ramp, drum speed in rpm, phase in radians, cabinet motion in mm and x-axis acceleration in g. Time zero is local frame 66, counting from zero. The video magnifies displacement by 2.7 for visibility. The plots use unscaled samples.
+
+The radar JSON covers Blender frames 673–753 in the chapter starting at 577. Each detection contains x, y, z, range in meters and radial velocity in meters per second. The coordinates are Z up. The detections simulate reflections around the moving body. The skeleton and interior knee angle come from the animation rig. No trained pose estimator or live radar is involved.
+
+Edit the prompts, poster frames and cue points in [study-pages.mjs](src/study-pages.mjs). [chapter-study.js](src/chapter-study.js) synchronizes the two data displays and the three visual memory steps to the films. Replace each 192-frame film, its WebP poster and any related dataset together. Run the tests after rebuilding to check the timebase, data and asset revisions.
 
 ## Build and publish
 

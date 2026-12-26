@@ -73,11 +73,14 @@ test('Published HTML, module imports and film assets use the revision of the fil
   }
   for (const file of readdirSync('docs/2027').filter((name) => name.endsWith('.html'))) {
     for (const [, name, query] of read('docs/2027/' + file).matchAll(
-      /"\.\.\/assets\/([\w.-]+\.(?:js|css|mp4|ply|webp))([^"]*)"/g,
+      /"\.\.\/assets\/([\w.-]+\.(?:json|js|css|mp4|ply|webp|csv))([^"]*)"/g,
     ))
       verify(name, query);
   }
-  for (const asset of ['viewer.js', 'shared-chunk.js', 'carousel.js', 'apartment.ply', 'optical.webp'])
+  for (const asset of [
+    'viewer.js', 'shared-chunk.js', 'carousel.js', 'apartment.ply', 'optical.webp',
+    'radar-motion.json', 'spin-cycle.csv', 'spin-2027.mp4', 'pose-2027.mp4', 'keys-2027.mp4',
+  ])
     assert.ok(checked.has(asset), 'Missing ' + asset);
   if (term.opening) assert.ok(checked.has(term.opening + '.mp4'));
 });

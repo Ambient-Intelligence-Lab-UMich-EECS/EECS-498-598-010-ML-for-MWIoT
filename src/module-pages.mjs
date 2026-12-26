@@ -1,4 +1,5 @@
 import { icon as i } from './icons.mjs';
+import { studies, studyPanel } from './study-pages.mjs';
 
 const number = (n) => String(n).padStart(2, '0');
 const date = (iso) =>
@@ -92,13 +93,14 @@ export function unitHeading(m) {
 }
 
 export function moduleHero(m) {
+  const study = m.id === 'optical' ? { id: 'lidar', link: 'Explore the scan' } : studies[m.id];
   return `<div class="hero-copy">
     <div class="eyebrow">Module ${number(m.order)} <b></b> ${m.classes.length} lectures <b></b> ${range(m)}</div>
     <h1><span class="title-line">${m.name}</span></h1>
     <p class="prompt">${m.question}</p>
     <p>${m.application}</p>
     <div class="hero-links"><a href="#lectures" class="primary">View lectures ${i('arrow')}</a>
-    ${m.id === 'optical' ? `<a class="go" href="#lidar">Explore the scan ${i('arrow')}</a>` : `<a class="go" href="./#unit-${m.id}">Schedule ${i('arrow')}</a>`}</div>
+    ${study ? `<a class="go" href="#${study.id}">${study.link} ${i('arrow')}</a>` : `<a class="go" href="./#unit-${m.id}">Schedule ${i('arrow')}</a>`}</div>
   </div>`;
 }
 
@@ -156,7 +158,7 @@ export function moduleBody(m, modules, readings) {
     ['Machine learning', m.ml],
   ];
   const next = modules[m.order];
-  return `<main class="wrap module-content" id="main">${m.id === 'optical' ? '\n    ' + lidarLab() : ''}
+  return `<main class="wrap module-content" id="main">${m.id === 'optical' ? '\n    ' + lidarLab() : studyPanel(m)}
     <div class="module-overview">
       <article>
         <h2>How it works</h2>

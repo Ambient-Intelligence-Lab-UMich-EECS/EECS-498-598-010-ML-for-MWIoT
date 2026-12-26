@@ -8,7 +8,7 @@ const file = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteL
 const { xyz, rgb, times, count } = parseScan(file);
 
 test('The returning beams span the furnished apartment and follow the moving LiDAR head', () => {
-  assert.equal(count, 86282);
+  assert.equal(count, 84450);
   assert.equal(times[0], 0);
   assert.equal(times.at(-1), 4167);
   const lo = [Infinity, Infinity, Infinity],
@@ -36,13 +36,13 @@ test('The returning beams span the furnished apartment and follow the moving LiD
 
 test('Scan scrubbing reveals returns in order and the low slice excludes the writing surface', () => {
   assert.equal(countAt(times, 0), 0);
-  assert.equal(countAt(times, 0.25), 40041);
-  assert.equal(countAt(times, 0.5), 60340);
+  assert.equal(countAt(times, 0.25), 38519);
+  assert.equal(countAt(times, 0.5), 58485);
   assert.equal(countAt(times, 1), count);
   const base = heightBand(xyz, 0.115),
     desk = heightBand(xyz, 0.715);
-  assert.equal(base.totals[count], 2633);
-  assert.equal(desk.totals[count], 2842);
+  assert.equal(base.totals[count], 2578);
+  assert.equal(desk.totals[count], 2913);
   const legs = new Set();
   let surface = 0;
   for (let j = 0; j < count; j++) {

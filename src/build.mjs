@@ -62,7 +62,7 @@ function assetURL(name) {
 for (const file of bundles.keys()) assetURL(file);
 function versionAssets(html) {
   return html.replace(
-    /"\.\.\/assets\/([\w.-]+\.(?:css|js|mp4|ply|webp))"/g,
+    /"\.\.\/assets\/([\w.-]+\.(?:css|js|mp4|ply|webp|csv|json))"/g,
     (_, name) => '"../assets/' + assetURL(name) + '"',
   );
 }

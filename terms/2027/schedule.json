@@ -135,9 +135,9 @@
     "date": "2027-02-24",
     "module": "mechanical",
     "title": "IMUs and motion recognition",
-    "case": "Can a sensor on a shoe distinguish a step from a weight shift?",
-    "basic": "Combine accelerometer and gyroscope streams from an IMU. Relate orientation, specific force and drift to familiar step counters.",
-    "ml": "Compare feature thresholds with a learned time-series representation on unseen people, activities and device placements.",
+    "case": "Can a sensor on a washer detect an uneven load?",
+    "basic": "Read acceleration and angular velocity from an IMU. Mount the accelerometer on a washer and relate the spacing between vibration peaks to drum speed.",
+    "ml": "Compare spectral features with a learned time-series representation. Hold out spin cycles and vary the load, speed and sensor placement.",
     "slides": null
   },
   {
@@ -204,9 +204,9 @@
     "date": "2027-03-22",
     "module": "radio",
     "title": "Millimeter-wave radar and terahertz sensing",
-    "case": "Can a radio distinguish a gesture or identify a material?",
-    "basic": "Read range and Doppler from mmWave radar chirps. Compare with terahertz (THz) spectra from different materials.",
-    "ml": "Train separate classifiers for gesture maps and material spectra. Test which information survives a change in angle or distance.",
+    "case": "How well can radar follow a squat from four meters away?",
+    "basic": "Read range, angle and Doppler from a mmWave radar array. Compare motion sensing with the use of terahertz (THz) spectra to identify materials.",
+    "ml": "Estimate knee angle from sequences of sparse radar detections. Test new body orientations and compare with a material classifier trained on THz spectra.",
     "slides": null
   },
   {
@@ -286,9 +286,9 @@
     "date": "2027-04-14",
     "module": "multimodal",
     "title": "AI agents that decide when to act",
-    "case": "When should smart glasses switch on a reading light?",
-    "basic": "Combine head motion with a camera view to identify the lamp. Check permission before sending a command or asking the wearer for confirmation.",
-    "ml": "Build a policy that can act, ask or wait. Test the policy on casual glances and deliberate requests. Measure missed requests, unwanted activations and end-to-end latency.",
+    "case": "Where did I leave my keys?",
+    "basic": "Combine a spoken question with the camera and IMU history of smart glasses. Retrieve the last clear sighting of the keys and label the location in the display.",
+    "ml": "Build an agent that can answer, ask for clarification or abstain. Test similar objects and stale memories. Measure location accuracy, unsupported claims and latency.",
     "slides": null
   },
   {
