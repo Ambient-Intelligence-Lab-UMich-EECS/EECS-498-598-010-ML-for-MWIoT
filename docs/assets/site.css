@@ -2905,6 +2905,37 @@ html:not(.js) :is(.exhibit button, .counter, .track) {
   border-color: var(--ink);
   color: #ffcc05;
 }
+/* Only the browser's initial sound restriction gets a prominent prompt.
+   A viewer who muted the score keeps the compact speaker control. */
+.sound:not(.needs-gesture) > span {
+  display: none;
+}
+.film .view-tools .sound.needs-gesture {
+  width: auto;
+  padding-inline: 11px 13px;
+  gap: 6px;
+  border-radius: 30px;
+  color: var(--ink);
+  background: var(--maize);
+  border-color: var(--maize);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  visibility: visible;
+}
+.film .sound.needs-gesture:is(:hover, :focus-visible) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--maize);
+}
+@container (max-width: 330px) {
+  .film .view-tools:has(.needs-gesture) .counter {
+    display: none;
+  }
+  .film .view-tools:has(.needs-gesture) {
+    justify-content: flex-end;
+  }
+}
 .film .sound .i,
 .film .cinema .i {
   width: 18px;

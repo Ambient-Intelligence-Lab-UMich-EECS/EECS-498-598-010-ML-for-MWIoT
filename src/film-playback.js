@@ -47,15 +47,17 @@ export function playback(media, { reflect, blocked, error }) {
     );
   }
 
-  // A deliberate start can enable audio after an autoplay refusal. Respect
-  // a person's mute choice on chapter jumps, replay and full-screen changes.
+  // Keep the original audio request pending only after a browser refusal.
+  // A tap can accept that request without also pausing the running film.
+  const needsGesture = () => policyMuted && media.muted;
   function userStart() {
-    if (policyMuted) sound(true);
+    if (!needsGesture()) return false;
+    sound(true);
+    return true;
   }
 
-  return { sync, sound, userStart, cancel };
+  return { sync, sound, userStart, needsGesture, cancel };
 }
-
 
 // Decide once, before the first request. A phone rotation or entering
 // presentation view must not exchange an active video or lose audio.

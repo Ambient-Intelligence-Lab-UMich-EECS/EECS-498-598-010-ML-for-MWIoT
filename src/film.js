@@ -210,7 +210,22 @@ function showFilm() {
     player.userStart();
     select(current, true);
   };
+  // Keep automatic seeks (loadedmetadata) separate from a viewer's gesture.
+  function choose(chapter) {
+    if (wantsPlay) player.userStart();
+    select(chapter);
+  }
+  function acceptMusic() {
+    if (!player.userStart()) return false;
+    wantsPlay = true;
+    sync();
+    return true;
+  }
   function reflectSound() {
+    const ask = player.needsGesture();
+    sound.classList.toggle('needs-gesture', ask);
+    sound.setAttribute('aria-label', ask ? 'Unmute background music' : 'Background music');
+    film.title = ask ? 'Click for sound' : 'Play or pause';
     hear.hidden = !film.muted;
     sound.setAttribute('aria-pressed', String(!film.muted));
     sound.title = film.muted ? 'Turn on music' : 'Mute music';
@@ -238,6 +253,7 @@ function showFilm() {
     });
   }
   listen(cinema, 'click', () => {
+    if (wantsPlay) acceptMusic();
     setCinema(!box.classList.contains('expanded'));
     update();
   });
@@ -246,14 +262,14 @@ function showFilm() {
   });
   listen(pause, 'click', toggle);
   listen(replay, 'click', replayChapter);
-  listen(box.querySelector('.prev'), 'click', () => select(current - 1));
-  listen(box.querySelector('.next'), 'click', () => select(current + 1));
+  listen(box.querySelector('.prev'), 'click', () => choose(current - 1));
+  listen(box.querySelector('.next'), 'click', () => choose(current + 1));
   for (const [j, tab] of tabs.entries()) {
     tab.setAttribute('role', 'button');
     listen(tab, 'click', (e) => {
       if (e.ctrlKey || e.altKey || e.shiftKey || e.metaKey || e.button) return;
       e.preventDefault();
-      select(j + 1);
+      choose(j + 1);
     });
   }
   function keys(e) {
@@ -261,15 +277,15 @@ function showFilm() {
     const tab = tabs.indexOf(e.target);
     const j = tab < 0 ? current : tab + 1;
     const move = (chapter) => {
-      if (tab < 0) select(chapter);
-      else select(((chapter - 1 + tabs.length) % tabs.length) + 1);
+      if (tab < 0) choose(chapter);
+      else choose(((chapter - 1 + tabs.length) % tabs.length) + 1);
     };
     if (e.key === 'm' || e.key === 'M') sound.click();
     else if (e.key === 'ArrowLeft') move(j - 1);
     else if (e.key === 'ArrowRight') move(j + 1);
-    else if (e.key === 'Home') select(tab < 0 ? 0 : 1);
-    else if (e.key === 'End') select(tab < 0 ? clock.count - 1 : slides.length);
-    else if (e.key === ' ' && tab >= 0) select(tab + 1);
+    else if (e.key === 'Home') choose(tab < 0 ? 0 : 1);
+    else if (e.key === 'End') choose(tab < 0 ? clock.count - 1 : slides.length);
+    else if (e.key === ' ' && tab >= 0) choose(tab + 1);
     else if (e.target === film && e.key === ' ') toggle();
     else if (e.target === film && e.key === 'Enter') replayChapter();
     else return;
@@ -283,21 +299,28 @@ function showFilm() {
     if (event.target.isContentEditable || event.target.closest('input, textarea, select')) return;
     if (visible) keys(event);
   });
-  let start;
+  let start, swiped = false;
   listen(film, 'pointerdown', (e) => {
     if (!e.isPrimary || e.button !== 0) return;
+    swiped = false;
     start = e.clientX;
     film.setPointerCapture(e.pointerId);
   });
   listen(film, 'pointerup', (e) => {
     if (start == null || !e.isPrimary) return;
     const dx = start - e.clientX;
-    if (Math.abs(dx) > 32) select(current + Math.sign(dx));
-    else toggle();
+    swiped = Math.abs(dx) > 32;
+    if (swiped) choose(current + Math.sign(dx));
     start = null;
   });
+  listen(film, 'click', () => {
+    if (!swiped && !acceptMusic()) toggle();
+    swiped = false;
+  });
+  listen(poster, 'click', acceptMusic);
   listen(film, 'pointercancel', () => {
     start = null;
+    swiped = false;
   });
   listen(film, 'error', failed);
   listen(film, 'loadedmetadata', () => {

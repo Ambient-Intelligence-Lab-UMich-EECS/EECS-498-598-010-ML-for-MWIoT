@@ -61,7 +61,7 @@ export function exhibit(modules, active, term) {
         <span class="counter" aria-hidden="true"><b>${number(first.order)}</b> / ${number(modules.length)}</span>
         <div>
           ${home ? '<a class="switch-view" href="preview.html?view=3d" title="Switch to interactive 3D">3D</a>' : ''}
-          ${home ? `<button class="sound" type="button" title="Mute music" aria-label="Background music" aria-keyshortcuts="M" aria-pressed="true">${i('silent')}${i('audible')}</button>` : ''}
+          ${home ? `<button class="sound" type="button" title="Mute music" aria-label="Background music" aria-keyshortcuts="M" aria-pressed="true">${i('silent')}${i('audible')}<span aria-hidden="true">Unmute</span></button>` : ''}
           <button class="explode" type="button" title="Replay this scene" aria-label="Replay this scene">${i('replay')}</button>
           <button class="motion" type="button" title="Pause motion" aria-label="Pause motion">${i('pause')}${i('play')}</button>
           ${home ? `<button class="cinema" type="button" title="Expand film" aria-label="Expand film" aria-expanded="false">${i('expand')}${i('shrink')}</button>` : ''}

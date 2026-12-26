@@ -36,6 +36,7 @@ test('Autoplay requests sound first and uses one media clock', async () => {
   state.sync(true);
   await settle();
   assert.deepEqual(calls, ['sound']);
+  assert.equal(state.needsGesture(), false);
   assert.equal(video.muted, false);
   assert.equal(video.paused, false);
 });
@@ -48,9 +49,31 @@ test('If a browser refuses sound, retry quietly at the same timestamp and allow 
   assert.equal(video.currentTime, 16.25);
   assert.equal(video.muted, true);
   assert.equal(video.paused, false);
-  state.userStart();
+  assert.equal(state.needsGesture(), true);
+  assert.equal(state.userStart(), true);
   assert.equal(video.muted, false);
+  assert.equal(state.needsGesture(), false);
+  assert.equal(state.userStart(), false);
+  assert.equal(video.paused, false);
+  assert.equal(video.currentTime, 16.25);
   assert.equal(calls.at(-1), 'on');
+});
+
+test('A single tap or module selection restores audio after a policy refusal, including during buffering', async () => {
+  let finish;
+  const pending = new Promise((resolve) => { finish = resolve; });
+  const { state, video, calls } = browser('NotAllowedError', pending);
+  state.sync(true);
+  await settle();
+  assert.equal(state.needsGesture(), true);
+  assert.equal(state.userStart(), true);
+  state.sync(true);
+  finish();
+  await settle();
+  assert.equal(state.needsGesture(), false);
+  assert.equal(video.paused, false);
+  assert.equal(video.muted, false);
+  assert.deepEqual(calls, ['sound', 'off', 'silent', 'on', 'sound']);
 });
 
 test('A deliberate mute survives pause, restart, expanded view, and backgrounding', async () => {
@@ -59,7 +82,8 @@ test('A deliberate mute survives pause, restart, expanded view, and backgroundin
   await settle();
   state.sound(false);
   state.sync(false);
-  state.userStart();
+  assert.equal(state.needsGesture(), false);
+  assert.equal(state.userStart(), false);
   state.sync(true);
   await settle();
   assert.deepEqual(calls, ['sound', 'off', 'silent']);
