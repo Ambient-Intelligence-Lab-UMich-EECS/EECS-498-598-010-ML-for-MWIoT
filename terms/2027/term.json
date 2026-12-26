@@ -11,10 +11,13 @@
   "days": "Mon & Wed",
   "piazza": null,
   "opening": "sensing-2027",
-  "openingOnHome": false,
+  "openingOnHome": true,
+  "compactOpening": "sensing-2027-mobile",
+  "shareImage": "course-2027.jpg",
   "url": "https://ambient-intelligence-lab-umich-eecs.github.io/EECS-498-598-010-ML-for-MWIoT/2027/",
   "registrar": "https://ro.umich.edu/sites/default/files/calendar/pdfs/Cal_2026-2027.pdf",
   "listing": "https://drive.google.com/file/d/1ML2ZedFtGdkJU-Vi2UB76OBozTCm3yBr/view?usp=drive_open",
   "calendarStamp": "20261225T205100Z",
-  "calendarRevision": 1
+  "calendarRevision": 1,
+  "presentation": "ambient-intelligence-2027"
 }

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { program, identity } from '../src/film-clock.js';
 import { pages } from '../src/templates.mjs';
 import { catalog } from '../src/module-pages.mjs';
 import { getSections } from '../terms/2027/content.mjs';
@@ -11,13 +12,13 @@ const term = JSON.parse(read('terms/2027/term.json'));
 const modules = JSON.parse(read('terms/2027/modules.json'));
 const preview = read('docs/2027/preview.html');
 
-test('The separate opening includes seven navigable questions, a muted film and a 3D option', () => {
+test('The separate opening includes seven navigable questions, an audible film and a 3D option', () => {
   const home = read('docs/2027/index.html');
   assert.equal(home.includes('<video '), term.openingOnHome);
   assert.ok(home.includes(term.openingOnHome ? 'assets/film.js' : 'assets/viewer.js'));
   assert.match(preview, /<meta name="robots" content="noindex">/);
-  assert.match(preview, /<video muted playsinline loop/);
-  assert.match(preview, /aria-label="Background music"[^>]*aria-pressed="false"/);
+  assert.match(preview, /<video playsinline loop/);
+  assert.match(preview, /aria-label="Background music"[^>]*aria-pressed="true"/);
   assert.match(preview, /aria-label="Expand film"/);
   assert.match(preview, /preview\.html\?view=3d/);
   const slides = [...preview.matchAll(/data-module="([^"]+)"/g)].map((x) => x[1]);
@@ -32,7 +33,7 @@ test('The separate opening includes seven navigable questions, a muted film and 
   }
 });
 
-test('The checked-in film supports streaming, with a video and music track over seven eight-second chapters', () => {
+test('The checked-in film supports streaming, with a video and music track over nine eight-second chapters', () => {
   if (!term.opening) return assert.match(preview, /data-film=""/);
   const basename = 'assets/' + term.opening;
   const video = new URL(preview.match(/data-film="([^"]+)"/)[1], 'https://example.org/course/2027/');
@@ -53,7 +54,7 @@ test('The checked-in film supports streaming, with a video and music track over 
   const units = meta.readUInt32BE(offset);
   const duration =
     meta[header] === 1 ? Number(meta.readBigUInt64BE(offset + 4)) : meta.readUInt32BE(offset + 4);
-  assert.ok(Math.abs(duration / units - modules.length * 8) < 1 / 24);
+  assert.ok(Math.abs(duration / units - (modules.length + 2) * 8) < 1 / 60);
 });
 
 test('Published HTML, module imports and film assets use the revision of the file they load', () => {
@@ -73,7 +74,7 @@ test('Published HTML, module imports and film assets use the revision of the fil
   }
   for (const file of readdirSync('docs/2027').filter((name) => name.endsWith('.html'))) {
     for (const [, name, query] of read('docs/2027/' + file).matchAll(
-      /"\.\.\/assets\/([\w.-]+\.(?:json|js|css|mp4|ply|webp|csv))([^"]*)"/g,
+      /"\.\.\/assets\/([\w.-]+\.(?:json|js|css|mp4|vtt|ply|webp|csv))([^"]*)"/g,
     ))
       verify(name, query);
   }
@@ -114,8 +115,76 @@ test('Changing the opening setting preserves the published timetable and indexab
   const model = make(false);
   const film = make(true);
   assert.match(model, /assets\/viewer\.js/);
+  assert.ok(model.includes('href="preview.html?view=cinema"'));
+  assert.match(model, /Watch film, 1:12/);
   assert.match(film, /assets\/film\.js/);
+  assert.match(film, /Watch film, 1:12/);
   assert.doesNotMatch(film, /noindex|Opening preview/);
   const timetable = (html) => html.match(/<main\b[\s\S]*?<\/main>/)[0];
   assert.equal(timetable(film), timetable(model));
+});
+
+test('Seven instruments and a neural network bookend a 72-second film', () => {
+  const clock = program(modules.map((m) => m.id));
+  assert.equal(clock.duration, 72);
+  assert.equal(clock.cue(null), 0);
+  assert.equal(clock.cue('unknown'), 0);
+  assert.equal(clock.cue('opening'), 0);
+  assert.deepEqual(clock.position(0), { chapter: 0, module: null, fraction: 0, part: 'opening' });
+  assert.equal(clock.cue('closing'), 8);
+  assert.equal(clock.at(8), 64);
+  assert.equal(clock.position(64).part, 'closing');
+  assert.equal(clock.position(72).fraction, 1);
+  assert.equal(clock.position(72).module, null);
+  assert.equal(clock.at(9), 0);
+  assert.equal(clock.wrap(-1), 8);
+  for (const [idx, mod] of modules.entries()) {
+    const chapter = idx + 1;
+    assert.equal(clock.cue(mod.id), chapter);
+    for (const play of [true, false]) {
+      const scene = clock.position(clock.at(chapter, play));
+      assert.equal(scene.module, idx);
+      assert.equal(scene.part, 'scene');
+    }
+    assert.equal(clock.position(8 * chapter - 1 / 60).chapter, chapter - 1);
+    assert.equal(clock.position(8 * chapter).module, idx);
+  }
+});
+
+test('The course name, term, hand gesture and music restart appear in the player', () => {
+  assert.equal(modules[0].question, 'Can sound sense your hand gesture in the air?');
+  assert.ok(preview.includes('Ambient <span>Intelligence</span>'));
+  assert.ok(preview.includes('Play from start with sound'));
+  assert.ok(preview.replace(/<[^>]+>/g, '').includes(term.title));
+  assert.ok(preview.includes('<strong hidden>Ambient <span>Intelligence</span>'));
+  assert.ok(preview.includes(term.code + ' · Winter ' + term.year));
+  assert.doesNotMatch(preview, /One home[,.] Seven senses|Can sound turn a page/i);
+});
+
+
+test('Only the closing shot introduces Ambient Intelligence and the loop returns to the course', () => {
+  for (const f of [0, 0.11, 0.5, 0.8, 0.95, 1]) {
+    assert.deepEqual(identity('opening', f), { signoff: false, opacity: 1 });
+    assert.equal(identity('scene', f).signoff, false);
+  }
+  assert.deepEqual(identity('closing', 0.58), { signoff: true, opacity: 1 });
+  assert.deepEqual(identity('closing', 1), identity('opening', 0));
+  assert.ok(identity('closing', 7.06 / 8).opacity < 0.01);
+});
+
+test('Root, term and film links share the first frame with an absolute, versioned URL', () => {
+  if (!term.shareImage) return;
+  const bytes = readFileSync('docs/assets/' + term.shareImage);
+  const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
+  const address = new URL('../assets/' + term.shareImage + '?v=' + hash, term.url);
+  const rootIsCurrent = !readdirSync('terms').some((year) => Number(year) > term.year);
+  const pages = ['2027/index.html', '2027/preview.html'];
+  if (rootIsCurrent) pages.push('index.html');
+  for (const path of pages) {
+    const page = read('docs/' + path);
+    assert.ok(page.includes('property="og:image" content="' + address.href + '"'));
+    assert.ok(page.includes('property="og:description" content="' + modules[0].question));
+    assert.ok(page.includes('name="twitter:card" content="summary_large_image"'));
+    assert.ok(page.includes('property="og:title" content="' + term.code + ' · ' + term.title + '"'));
+  }
 });

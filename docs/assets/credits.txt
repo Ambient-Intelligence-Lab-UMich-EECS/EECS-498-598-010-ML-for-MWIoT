@@ -1,12 +1,13 @@
-One home, seven senses
+Ambient Intelligence
 EECS 498/598-010 · Winter 2027 · University of Michigan
 
 The modules use original instrument models and application scenes, with props
 from the Ambient Intelligence Lab's Sense2Sim asset library.
 https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim_Assets/
 
-The film includes an original electronic instrumental, Signal Flow,
-created for this course with Sound.
+The 72-second film features Resonant Field, an original score for the course.
+The short classroom excerpts use Signal Flow. The music and transition effects
+were created with Sound.
 
 The robot vacuum and its multi-elevation LiDAR are original 3D models.
 The colored point cloud contains simulated first returns from the Blender
@@ -18,8 +19,8 @@ is amplified on screen. The radar echoes and the joint overlay are
 illustrations derived from the animated character. The smart glasses
 show the last observed location of the keys.
 
-The library files are included unaltered in the web distribution. The scenes
-use custom lighting, sizes, poses, colors, animations and display graphics.
+The six web props retain their original GLB files. The scenes use custom
+lighting, sizes, poses, colors, animations and display graphics.
 The hands are posed for their respective demonstrations. The Blender
 edition includes converted meshes, materials and animation curves.
 
@@ -27,6 +28,27 @@ Creative Commons Attribution 4.0
 https://creativecommons.org/licenses/by/4.0/
 CC0 1.0 Public Domain Dedication
 https://creativecommons.org/publicdomain/zero/1.0/
+
+The Block M is a University of Michigan mark.
+https://design-system.lib.umich.edu/
+
+The opening and closing feature seven models from the same Sense2Sim library.
+We adapted the lenses, finishes, contacts, displays and indicators for animation.
+Particle positions use samples from the seven meshes and the apartment scan.
+
+[S3D-hc_sr04] SenseWeaver lab, written with sand3d
+
+[S3D-livox_mid360] SenseWeaver lab, written with sand3d
+
+[S3D-mpu6050_gy521] SenseWeaver lab, written with sand3d
+
+[S3D-ti_xwr1843boost] SenseWeaver lab, written with sand3d Changes 2026-11-12: meshes merged by material (the same triangles).
+
+[M19] "Compass" by Balen96 (Sketchfab), https://sketchfab.com/3d-models/compass-c7448070b8c544608976f47b43a063ec, CC BY 4.0. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.
+
+[W01] "Wrist watch (smartWatch)" by Mohit Batta (Sketchfab), https://sketchfab.com/3d-models/wrist-watch-smartwatch-c896964ab7274bff810ac5ae9165cf8c, CC BY 4.0. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.
+
+[W26] "Glasses" by AlbertVictory (Sketchfab), https://sketchfab.com/3d-models/glasses-4b8a1e54f3084c63828fe8c324198aec, CC BY 4.0. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.
 
 [X78] "Laptop" by Aullwen (Sketchfab), https://sketchfab.com/3d-models/laptop-7d870e900889481395b4a575b9fa8c3e, CC BY 4.0. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.
 

@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { basename } from 'node:path';
 import { build } from 'esbuild';
 import { catalog } from './module-pages.mjs';
-import { pages } from './templates.mjs';
+import { pages, linkCard } from './templates.mjs';
 import { buildCalendar } from './calendar.mjs';
 
 const assets = 'docs/assets';
@@ -26,17 +26,26 @@ fs.writeFileSync(
   assets + '/site.css',
   ['site', 'modules'].map((name) => fs.readFileSync('src/' + name + '.css', 'utf8')).join('\n'),
 );
-const { outputFiles } = await build({
-  entryPoints: ['src/viewer.js', 'src/carousel.js', 'src/film.js'],
+const options = {
   outdir: assets,
   format: 'esm',
-  splitting: true,
-  chunkNames: 'shared-[name]',
   bundle: true,
   minify: true,
   target: 'es2020',
   write: false,
-});
+};
+// Keep the player and its clock independent of the 3D code. Even a small
+// shared runtime would otherwise load before the first frame of the film.
+const [models, film] = await Promise.all([
+  build({
+    ...options,
+    entryPoints: ['src/viewer.js', 'src/carousel.js'],
+    splitting: true,
+    chunkNames: 'shared-[name]',
+  }),
+  build({ ...options, entryPoints: ['src/film.js'], external: ['./carousel.js'] }),
+]);
+const outputFiles = [...models.outputFiles, ...film.outputFiles];
 
 // Pages and the browser can cache each URL separately. Fingerprint imports
 // before their parents so a changed shared chunk also refreshes both viewers
@@ -62,7 +71,7 @@ function assetURL(name) {
 for (const file of bundles.keys()) assetURL(file);
 function versionAssets(html) {
   return html.replace(
-    /"\.\.\/assets\/([\w.-]+\.(?:css|js|mp4|ply|webp|csv|json))"/g,
+    /"\.\.\/assets\/([\w.-]+\.(?:css|js|mp4|vtt|ply|webp|csv|json))"/g,
     (_, name) => '"../assets/' + assetURL(name) + '"',
   );
 }
@@ -71,12 +80,15 @@ const years = fs
   .filter((y) => /^\d{4}$/.test(y))
   .map(Number)
   .sort((a, b) => b - a);
+let latestCard = '';
 for (const year of years) {
   const data = (file) =>
     JSON.parse(fs.readFileSync('terms/' + year + '/' + file + '.json', 'utf8'));
   const term = data('term'),
     events = data('schedule');
+  if (term.shareImage) term.shareImage = assetURL(term.shareImage);
   const modules = catalog(data('modules'), events);
+  if (year === years[0]) latestCard = linkCard(term, modules);
   const { getSections } = await import('../terms/' + year + '/content.mjs');
   if (term.year !== year) throw new Error('Check the term folder and year');
   const path = 'docs/' + year + '/';
@@ -98,6 +110,7 @@ fs.writeFileSync(
   `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EECS 498/598-010 · University of Michigan</title>
+${latestCard}
 <script>location.replace('./${years[0]}/'+location.search+location.hash)</script>
 <meta http-equiv="refresh" content="0;url=./${years[0]}/"></head>
 <body><a href="./${years[0]}/">Winter ${years[0]} · EECS 498/598-010</a></body></html>\n`,

@@ -7,6 +7,7 @@ import {
   unitHeading,
 } from './module-pages.mjs';
 import { icon as i } from './icons.mjs';
+import { program } from './film-clock.js';
 
 const labels = {
   schedule: 'Schedule',
@@ -21,6 +22,25 @@ const html = (value) =>
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
+// Course links are often shared before a student has visited the site.
+// Use an absolute URL so the main redirect and the term page share a card.
+export function linkCard(term, modules, preview = false) {
+  if (!term.shareImage) return '';
+  const artwork = new URL('../assets/' + term.shareImage, term.url).href;
+  const hook = modules.filter((m) => ['acoustic', 'radio'].includes(m.id))
+    .map((m) => m.question).join(' ');
+  const canonical = preview ? new URL('preview.html?view=cinema', term.url).href : term.url;
+  return `<meta property="og:type" content="website">
+<meta property="og:site_name" content="University of Michigan · Winter ${term.year}">
+<meta property="og:title" content="${html(term.code)} · ${html(term.title)}">
+<meta property="og:description" content="${html(hook)} Explore seven sensing applications with ${html(term.instructor)} at Michigan.">
+<meta property="og:url" content="${html(canonical)}">
+<meta property="og:image" content="${html(artwork)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${html(term.title)} · Seven sensors from a ranging module to smart glasses">
+<meta name="twitter:card" content="summary_large_image">`;
+}
 const two = (v) => String(v).padStart(2, '0');
 const date = (iso, opts) =>
   new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', ...opts });
@@ -96,6 +116,8 @@ function instrument(key) {
 }
 function hero(key, term, modules, active, gallery) {
   const home = key === 'schedule';
+  const runtime = program(modules.map((m) => m.id)).duration;
+  const length = Math.floor(runtime / 60) + ':' + two(runtime % 60);
   const text = {
     syllabus: ['Course syllabus', 'Course goals, prerequisites, grading and class logistics.'],
     assignments: [
@@ -136,6 +158,7 @@ function hero(key, term, modules, active, gallery) {
         </div>
         <div class="hero-links">
           <a href="#schedule" class="primary">View schedule ${i('arrow')}</a>
+          ${term.opening ? `<a class="watch-film" href="preview.html?view=cinema" aria-label="Watch film, ${length}" title="Watch the course film from the beginning">${i('play')}Watch film <small>${length}</small></a>` : ''}
           <span class="piazza">${i('chat')} ${term.piazza ? ext(term.piazza, 'Piazza') : 'Piazza <b>TBD</b>'}</span>
         </div>`
             : `<h1><span class="title-line">${text[0]}</span></h1><p>${text[1]}</p>`
@@ -269,7 +292,7 @@ function article(term, sections) {
 function footer(term) {
   return `<footer><div class="wrap">
     <a class="brand" href="./"><img src="../assets/block-m.svg" alt="Michigan" width="36" height="26"><span>${term.code}</span></a>
-    <div><a href="../assets/credits.txt">3D credits</a>${ext(term.listing, 'Course listing')}${ext(term.registrar, 'Academic calendar')}${ext('https://ambient-intelligence-lab-umich-eecs.github.io/ami_lab_website/', 'Ambient Intelligence Lab')}</div>
+    <div>${term.presentation ? `<a href="../assets/${term.presentation}.mp4" download="EECS-498-598-Winter-${term.year}.mp4" title="Download the course film in 16:9">Film (MP4)</a><a href="../assets/${term.presentation}.en.vtt" download="EECS-498-598-Winter-${term.year}.en.vtt" title="Download English captions for the course film">Captions (VTT)</a>` : ''}<a href="../assets/credits.txt">3D credits</a>${ext(term.listing, 'Course listing')}${ext(term.registrar, 'Academic calendar')}${ext('https://ambient-intelligence-lab-umich-eecs.github.io/ami_lab_website/', 'Ambient Intelligence Lab')}</div>
     <a href="#top" aria-label="Back to top">${i('top')}</a>
   </div></footer>`;
 }
@@ -284,7 +307,7 @@ export function pages(term, years, events, readings, sections, modules) {
       const name = page === 'schedule' ? 'index' : page;
       const film = preview || (home && term.openingOnHome === true);
       const gallery = film || !!active;
-      const title = `${preview ? 'Opening preview · ' : ''}${home ? term.title : active?.name || labels[key]} · ${term.code} · Winter ${term.year}`;
+      const title = `${preview ? 'Course film · ' : ''}${home ? term.title : active?.name || labels[key]} · ${term.code} · Winter ${term.year}`;
       const content = active
         ? moduleBody(active, modules, readings)
         : home
@@ -301,6 +324,7 @@ export function pages(term, years, events, readings, sections, modules) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${html(title)}</title>
 <meta name="description" content="University of Michigan · ${html(term.title)}. Winter ${term.year} course ${(active?.name || labels[key]).toLowerCase()} with ${term.instructor}.">
+${home ? linkCard(term, modules, preview) : ''}
 ${preview ? '<meta name="robots" content="noindex">' : ''}
 <meta name="theme-color" content="#04172f">
 <link rel="icon" href="../assets/block-m.svg" type="image/svg+xml">

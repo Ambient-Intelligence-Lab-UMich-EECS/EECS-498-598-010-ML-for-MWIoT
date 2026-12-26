@@ -9,6 +9,7 @@ const moduleMenu = $('.module-menu');
 const title = $('.hero-copy h1');
 if (
   title &&
+  !document.querySelector('.exhibit video') &&
   matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)').matches
 ) {
   title.setAttribute('aria-label', title.textContent.trim().replace(/\s+/g, ' '));

@@ -42,20 +42,26 @@ export function moduleRail(modules, active) {
   return `<div class="strip"><nav aria-label="${home ? 'Preview a module' : 'All modules'}" class="wrap rail">${links}</nav></div>`;
 }
 
+function courseTitle(title) {
+  const lines = ['Machine Learning for', 'Computational', 'Sensors', 'on Mobile, Wearable and IoT'];
+  if (lines.join(' ') !== title) return title;
+  return lines.map((part, n) => `<span class="${['lead', 'core', 'core', 'scope'][n]}">${part}</span>`).join(' ');
+}
+
 export function exhibit(modules, active, term) {
   const home = !active;
   const first = active || modules[0];
   const slides = home ? modules : [first];
   return `<section class="exhibit" aria-label="${home ? 'Explore seven course modules' : first.name + ' model'}" ${home ? 'aria-roledescription="carousel"' : ''}>
     <div class="viewport">
-      <img class="poster" src="../assets/${home && term.opening ? term.opening : first.id}.webp" alt="${home && term.opening ? 'A connected apartment with seven sensing stations' : first.model}" width="640" height="480" fetchpriority="high">
+      <img class="poster" src="../assets/${home && term.opening ? term.opening : first.id}.webp" alt="${home && term.opening ? 'Seven sensing devices turn into a neural network, then a 3D scan of an apartment' : first.model}" width="640" height="480" fetchpriority="high">
       <canvas aria-label="${first.model}"></canvas>
-      ${home ? `<video muted playsinline loop preload="none" hidden data-film="${term.opening ? '../assets/' + term.opening + '.mp4' : ''}" aria-label="Seven sensing examples, from the instrument to the application"></video>` : ''}
+      ${home ? `<video playsinline loop preload="none" hidden ${term.opening && term.compactOpening ? 'data-compact="../assets/' + term.compactOpening + '.mp4" ' : ''}data-film="${term.opening ? '../assets/' + term.opening + '.mp4' : ''}" aria-label="${term.title}. ${term.code}, Winter ${term.year}."></video>` : ''}
       <div class="view-tools">
         <span class="counter" aria-hidden="true"><b>${number(first.order)}</b> / ${number(modules.length)}</span>
         <div>
           ${home ? '<a class="switch-view" href="preview.html?view=3d" title="Switch to interactive 3D">3D</a>' : ''}
-          ${home ? `<button class="sound" type="button" title="Turn on music" aria-label="Background music" aria-keyshortcuts="M" aria-pressed="false">${i('silent')}${i('audible')}</button>` : ''}
+          ${home ? `<button class="sound" type="button" title="Mute music" aria-label="Background music" aria-keyshortcuts="M" aria-pressed="true">${i('silent')}${i('audible')}</button>` : ''}
           <button class="explode" type="button" title="Replay this scene" aria-label="Replay this scene">${i('replay')}</button>
           <button class="motion" type="button" title="Pause motion" aria-label="Pause motion">${i('pause')}${i('play')}</button>
           ${home ? `<button class="cinema" type="button" title="Expand film" aria-label="Expand film" aria-expanded="false">${i('expand')}${i('shrink')}</button>` : ''}
@@ -65,13 +71,20 @@ export function exhibit(modules, active, term) {
     </div>
     ${home ? `<div class="film-title" aria-hidden="true"><img src="../assets/block-m.svg" alt="" width="32" height="23"><span>${term.code}</span><span>Winter ${term.year}</span></div><div class="film-track" aria-hidden="true"></div>` : ''}
     <div class="captions" aria-live="off" aria-atomic="true">
+      ${home ? `<div class="course-identity" hidden>
+        <span class="mobile-name">University of Michigan</span>
+        <strong hidden>Ambient <span>Intelligence</span></strong>
+        <span class="film-course">${courseTitle(term.title)}</span>
+        <span class="film-edition">${term.code} · Winter ${term.year}</span>
+        <div class="hear-slot"><button type="button" class="hear-film" hidden>${i('audible')}<span>Play from start with sound</span></button></div>
+      </div>` : ''}
       ${slides
         .map(
           (
             m,
             idx,
           ) => `<div class="caption" data-module="${m.id}" data-poster="../assets/${m.id}.webp" data-model="${m.model}" data-label="${m.name}" ${home ? 'role="group" aria-roledescription="slide" aria-label="' + m.order + ' of ' + modules.length + ' · ' + m.name + '"' : ''} ${idx ? 'hidden' : ''}>
-        ${home ? `<span class="mobile-name">${m.name}</span><a href="${route(m)}">${m.question} ${i('upRight')}</a>` : `<span class="drag">${i('rotate')} Drag to rotate</span><span class="scene-name">${m.label} in action</span>`}
+        ${home ? `<span class="mobile-name">${m.name}</span><a href="${route(m)}">${m.question}&#8288;${i('upRight')}</a>` : `<span class="drag">${i('rotate')} Drag to rotate</span><span class="scene-name">${m.label} in action</span>`}
         <p class="devices"><span><small>IN</small>${m.receiver}</span><span><small>OUT</small>${m.source}</span></p>
         <p class="action">${m.action}</p>
         <p class="result">${m.result}</p>
